@@ -28,6 +28,7 @@
 
     {% if template.name == 'index' %}
       {{ 'lyss-landing.css' | asset_url | stylesheet_tag }}
+      <script src="{{ 'lyss-landing.js' | asset_url }}" defer></script>
       <style>
         :root {
           --sf-img-14: url("{{ 'lyss-image-04.webp' | asset_url }}");
@@ -42,7 +43,7 @@
     {{ content_for_header }}
   </head>
 
-  <body class="page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}">
+  <body class="page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}{% if template.name == 'index' %} lyss-home{% endif %}">
     {% render 'skip-to-content-link', href: '#MainContent', text: 'accessibility.skip_to_text' %}
 
     {% unless template.name == 'index' %}

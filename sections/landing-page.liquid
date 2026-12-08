@@ -23,7 +23,7 @@
 {%- assign step_3 = step_items[2] -%}
 {%- assign hero_button_url = section.settings.hero_button_url | default: whatsapp_url -%}
 {%- assign collection_button_url = section.settings.collection_button_url | default: routes.all_products_collection_url -%}
-{%- assign audience_button_url = section.settings.audience_button_url | default: routes.all_products_collection_url -%}
+{%- assign audience_button_url = section.settings.audience_button_url | default: whatsapp_url -%}
 {%- assign cta_button_url = section.settings.cta_button_url | default: whatsapp_url -%}
 <div
   id=site
@@ -81,21 +81,39 @@
         </div>
         <div
           id=e_3647728_1_179064166163273302_m
-          class="element gpc-blocos_bloco_elemento elemento_caixa e_3647728_1_179064166163273302 dm gpc-e e_caixa e_3647728_1_179064166163273302_m gpc-sombra-none gpr8 sf-hidden"
-        ></div>
+          class="element gpc-blocos_bloco_elemento elemento_caixa e_3647728_1_179064166163273302 dm gpc-e e_caixa e_3647728_1_179064166163273302_m gpc-sombra-none gpr8"
+        ><div class="conteudo borda_igual elemento_caixa c e_caixa gpr9"></div></div>
         <div
           id=e_3647728_1_179064169444292259_m
-          class="element gpc-blocos_bloco_elemento elemento_caixa e_3647728_1_179064169444292259 dm gpc-e e_caixa e_3647728_1_179064169444292259_m gpc-sombra-none gpr10 sf-hidden"
-        ></div>
+          class="element gpc-blocos_bloco_elemento elemento_caixa e_3647728_1_179064169444292259 dm gpc-e e_caixa e_3647728_1_179064169444292259_m gpc-sombra-none gpr10"
+        ><div class="conteudo borda_igual elemento_caixa c e_caixa gpr11"></div></div>
         <div
           id=e_3647728_1_179064187545019497
-          class="element gpc-blocos_bloco_elemento elemento_imagem gpc-e e_imagem e_3647728_1_179064187545019497 gpr12 sf-hidden"
+          class="element gpc-blocos_bloco_elemento elemento_imagem gpc-e e_imagem e_3647728_1_179064187545019497 gpr12"
         >
-          <div class="conteudo imagem elemento_imagem c e_imagem gpr13 sf-hidden"><picture class=sf-hidden><source media="(max-width: 800px)"></picture></div>
+          <div class="conteudo imagem elemento_imagem c e_imagem gpr13"><picture>
+            {% if hero_art.settings.image != blank %}
+              {{ hero_art.settings.image | image_url: width: 400 | image_tag: class: 'imagem_fundo', alt: hero_art.settings.image.alt }}
+            {% else %}
+              <img src="{{ 'lyss-image-14.webp' | asset_url }}" alt="" class="imagem_fundo" width="136" height="78">
+            {% endif %}
+          </picture></div>
         </div>
       </div>
     </div>
-    <div id=b_3647728_1_179064158586504648 class="block gpc-b gpr24 sf-hidden"></div>
+    <div id=b_3647728_1_179064158586504648 class="block gpc-b gpr24">
+      <div class="center centralizar">
+        <div id="e_3647728_1_179002317926242806_m" class="element gpc-e e_botao dm">
+          <a class="conteudo borda_igual elemento_botao typography-button-large c e_botao" href="{{ hero_button_url }}" target="_blank" rel="noopener noreferrer"><span>{{ section.settings.hero_button_label | escape }}</span></a>
+        </div>
+        <div id="e_3647728_1_179064176703267442_m" class="element gpc-e e_titulo dm">
+          <div class="conteudo elemento_titulo typography-custom-0 c e_titulo"><h2>{{ section.settings.hero_heading | escape }}</h2></div>
+        </div>
+        <div id="e_3647728_1_179064182164373876_m" class="element gpc-e e_titulo dm">
+          <div class="conteudo elemento_titulo typography-custom-0 c e_titulo"><h2>{{ section.settings.hero_subheading | escape }}</h2></div>
+        </div>
+      </div>
+    </div>
     <div
       id=b_3647728_1_179002589237243521
       class="block gpc-b gpr34"
@@ -146,18 +164,25 @@
             {% if collection_art.settings.image != blank %}
               {{ collection_art.settings.image | image_url: width: 2049 | image_tag: class: 'imagem_fundo', alt: collection_art.settings.image.alt }}
             {% else %}
+              <source media="(max-width: 800px)" srcset="{{ 'lyss-collection-mobile-1.webp' | asset_url }}">
               <img src="{{ 'lyss-image-15.webp' | asset_url }}" alt class=imagem_fundo width=2049 height=1152>
             {% endif %}
           </picture></div>
         </div>
         <div
           id=e_3647728_1_179064207284379619
-          class="element gpc-blocos_bloco_elemento elemento_imagem gpc-e e_imagem e_3647728_1_179064207284379619 gpr33 sf-hidden"
+          class="element gpc-blocos_bloco_elemento elemento_imagem gpc-e e_imagem e_3647728_1_179064207284379619 gpr33"
         >
           <div
-            class="conteudo imagem elemento_imagem c e_imagem sf-hidden"
+            class="conteudo imagem elemento_imagem c e_imagem"
             style="z-index:15;border-color:var(--g-border-none-color);border-style:var(--g-border-none-style);border-width:var(--g-border-none-width);filter:saturate(0.83) brightness(0.99) contrast(1.1);opacity:1;border-radius:var(--g-border-none-radius)"
-          ><picture class=sf-hidden><source media="(max-width: 800px)"></picture></div>
+          ><picture>
+            {% if collection_art.settings.mobile_image_2 != blank %}
+              {{ collection_art.settings.mobile_image_2 | image_url: width: 800 | image_tag: class: 'imagem_fundo', alt: collection_art.settings.mobile_image_2.alt }}
+            {% else %}
+              <img src="{{ 'lyss-collection-mobile-2.webp' | asset_url }}" alt="" class="imagem_fundo" width="327" height="329">
+            {% endif %}
+          </picture></div>
         </div>
       </div>
     </div>
@@ -360,22 +385,16 @@
       {% assign slide_image_fallback = 'lyss-image-07.jpg' %}
       {% assign slide_id = 'gsi_imagem_3647728_1_1790639217111394461790639615467' %}
       {% assign slide_opacity = '0' %}
-      {% assign slide_offset = '-469' %}
       {% case forloop.index %}
         {% when 2 %}
           {% assign slide_image_fallback = 'lyss-image-08.jpg' %}
           {% assign slide_id = 'gsi_imagem_3647728_1_1790639217111394461790639621341' %}
-          {% assign slide_opacity = '1' %}
         {% when 3 %}
           {% assign slide_image_fallback = 'lyss-image-09.jpg' %}
           {% assign slide_id = 'gsi_imagem_3647728_1_1790639217111394461790639623416' %}
-          {% assign slide_opacity = '1' %}
-          {% assign slide_offset = '0' %}
         {% when 4 %}
           {% assign slide_image_fallback = 'lyss-image-10.jpg' %}
           {% assign slide_id = 'gsi_imagem_3647728_1_1790639217111394461790639625530' %}
-          {% assign slide_opacity = '1' %}
-          {% assign slide_offset = '469' %}
         {% when 5 %}
           {% assign slide_image_fallback = 'lyss-image-11.jpg' %}
           {% assign slide_id = 'gsi_imagem_3647728_1_1790639217111394461790639627383' %}
@@ -386,10 +405,13 @@
           {% assign slide_image_fallback = 'lyss-image-13.jpg' %}
           {% assign slide_id = 'gsi_imagem_3647728_1_1790639217111394461790639631692' %}
       {% endcase %}
+      {% if forloop.index == 4 or forloop.first and forloop.length < 4 %}
+        {% assign slide_opacity = '1' %}
+      {% endif %}
       <div
         id={{ slide_id }}
-        class="imagem efeito{% if forloop.index == 3 %} ativo{% endif %}"
-        style="background-image: url('{% if block.settings.image != blank %}{{ block.settings.image | image_url: width: 1600 }}{% else %}{{ slide_image_fallback | asset_url }}{% endif %}'); width: 100%; opacity: {{ slide_opacity }}; transition: linear; transform: matrix(1, 0, 0, 1, {{ slide_offset }}, 0)"
+        class="imagem efeito{% if slide_opacity == '1' %} ativo{% endif %}"
+        style="background-image: url('{% if block.settings.image != blank %}{{ block.settings.image | image_url: width: 1600 }}{% else %}{{ slide_image_fallback | asset_url }}{% endif %}'); width: 100%; opacity: {{ slide_opacity }}"
         posicao="{{ forloop.index0 }}"
         {{ block.shopify_attributes }}
       ></div>
@@ -733,7 +755,7 @@
       "type": "url",
       "id": "collection_button_url",
       "label": "Link do botão da coleção",
-      "info": "Destino aberto pelo botão da seção da coleção."
+      "info": "Se estiver vazio, o botão abre o catálogo de todos os produtos."
     },
     {
       "type": "text",
@@ -841,7 +863,13 @@
           "type": "image_picker",
           "id": "image",
           "label": "Imagem",
-          "info": "Se ficar vazio, a imagem atual da página inicial será mantida."
+          "info": "Imagem no computador e primeira imagem no celular. Se ficar vazia, serão usadas as imagens originais."
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image_2",
+          "label": "Segunda imagem no celular",
+          "info": "Se ficar vazia, será usada a montagem original para celular."
         }
       ]
     },

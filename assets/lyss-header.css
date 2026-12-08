@@ -6,14 +6,13 @@
 
 #header-component .header__row--top {
   box-sizing: border-box;
-  height: 82px;
-  border-top: 3px solid #bba87e;
+  height: 134px;
   color: #fff;
 }
 
 #header-component .header__row--top .header__columns {
   box-sizing: border-box;
-  height: 79px;
+  height: 134px;
 }
 
 #header-component .header__column--right {
@@ -33,12 +32,28 @@
 
 #header-component .lyss-header-logo {
   display: inline-flex;
-  width: 92px;
-  height: 54px;
+  width: 136px;
+  height: 78px;
   align-items: center;
   justify-content: flex-start;
   flex: 0 0 auto;
   padding: 0;
+}
+
+.lyss-home #header-component:not([data-sticky-state='active']) .lyss-header-logo,
+.lyss-home .lyss-preview-header__logo {
+  visibility: hidden;
+}
+
+.lyss-home #header-component[data-sticky-state='active'] .header__row--top,
+.lyss-home #header-component[data-sticky-state='active'] .lyss-mobile-menu {
+  background: #615b58;
+}
+
+@media screen and (min-width: 750px) {
+  #header-component .header__column--left .lyss-header-logo {
+    margin-left: max(0px, calc((100vw - 980px) / 2 + 78px - var(--page-margin, 0px)));
+  }
 }
 
 #header-component .lyss-header-logo__image {
@@ -115,7 +130,7 @@
   }
 
   #header-component .header__row--top .header__columns {
-    height: 67px;
+    height: 70px;
   }
 
   #header-component .header__navigation-bar-row {
@@ -140,18 +155,23 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  height: 82px;
+  height: 134px;
   padding: 0 clamp(1.25rem, 3.5vw, 3.5rem);
-  border-top: 3px solid #bba87e;
-  background: rgba(255, 255, 255, 0.05);
+  background: transparent;
   color: #fff;
 }
 
 .lyss-preview-header__logo {
   display: flex;
-  width: 92px;
-  height: 54px;
+  width: 136px;
+  height: 78px;
   align-items: center;
+}
+
+@media screen and (min-width: 750px) {
+  .lyss-preview-header__logo {
+    margin-left: max(0px, calc((100vw - 980px) / 2 + 78px - clamp(1.25rem, 3.5vw, 3.5rem)));
+  }
 }
 
 .lyss-preview-header__logo img {
@@ -253,10 +273,17 @@
 .lyss-catalog-hero__content {
   position: relative;
   z-index: 1;
-  width: min(100%, 1440px);
+  box-sizing: border-box;
+  width: 100%;
   margin: auto;
   padding: calc(var(--header-group-height, 80px) + 4rem) clamp(2.4rem, 8vw, 12rem) 5rem;
   color: #fff;
+}
+
+@media screen and (min-width: 750px) {
+  .lyss-catalog-hero__content {
+    padding-left: max(clamp(1.25rem, 3.5vw, 3.5rem), calc((100% - 980px) / 2 + 78px));
+  }
 }
 
 .lyss-catalog-hero__content h1 {
