@@ -1,0 +1,70 @@
+{% if page.handle == 'trocas-e-devolucoes' or page.handle == 'privacidade-e-cookies' %}
+  <div class="lyss-legal">
+    <header class="lyss-legal__header">
+      {% if section.settings.eyebrow != blank %}<p>{{ section.settings.eyebrow | escape }}</p>{% endif %}
+      <h1>{{ page.title | escape }}</h1>
+      {% if section.settings.intro != blank %}<div>{{ section.settings.intro }}</div>{% endif %}
+    </header>
+    <div class="lyss-legal__body rte">{{ page.content }}</div>
+  </div>
+{% endif %}
+
+{% stylesheet %}
+  .lyss-legal {
+    background: #f7f5f0;
+    color: #342d28;
+    font-family: var(--font-body--family, sans-serif);
+    font-size: 16px;
+    line-height: 1.75;
+  }
+  .lyss-legal__header {
+    padding: 64px 24px;
+    background: #e9e3d8;
+    text-align: center;
+  }
+  .lyss-legal__header > p {
+    margin: 0 0 12px;
+    color: #806533;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .lyss-legal__header h1 {
+    margin: 0;
+    color: inherit;
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 5vw, 60px);
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+  }
+  .lyss-legal__header > div { max-width: 620px; margin: 16px auto 0; }
+  .lyss-legal__body { width: min(100% - 48px, 800px); margin: 0 auto; padding: 56px 0 80px; }
+  .lyss-legal__body h2, .lyss-legal__body h3 {
+    margin: 40px 0 16px;
+    color: #614d1f;
+    font-family: Georgia, serif;
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+  .lyss-legal__body p { margin: 0 0 20px; }
+  .lyss-legal__body a { color: #614d1f; text-decoration: underline; overflow-wrap: anywhere; }
+  @media screen and (max-width: 749px) {
+    .lyss-legal__header { padding: 48px 24px; }
+    .lyss-legal__body { padding: 40px 0 56px; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Páginas de políticas",
+  "enabled_on": { "templates": ["page"] },
+  "settings": [
+    { "type": "paragraph", "content": "Edite o título e o texto de cada política em Loja virtual > Páginas. Estas configurações de aparência são compartilhadas pelas duas políticas." },
+    { "type": "text", "id": "eyebrow", "label": "Chamada", "default": "Informações Lyss" },
+    { "type": "richtext", "id": "intro", "label": "Texto de apresentação" }
+  ]
+}
+{% endschema %}

@@ -1,5 +1,4 @@
-
-
+{% unless page.handle == 'sobre-a-lyss' or page.handle == 'trocas-e-devolucoes' or page.handle == 'privacidade-e-cookies' %}
 {% liquid
   if section.settings.background_color != blank
     render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
@@ -26,6 +25,7 @@
     {% content_for 'blocks' %}
   </div>
 </div>
+{% endunless %}
 
 {% schema %}
 {

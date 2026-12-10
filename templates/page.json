@@ -32,6 +32,22 @@
           "type": "page-content",
           "settings": {},
           "blocks": {}
+        },
+        "lyss_about": {
+          "type": "lyss-about-page",
+          "blocks": {
+            "intro": { "type": "intro", "settings": {} },
+            "story": { "type": "story", "settings": {} },
+            "purpose": { "type": "purpose", "settings": {} },
+            "values": { "type": "values", "settings": {} },
+            "invitation": { "type": "invitation", "settings": {} }
+          },
+          "block_order": ["intro", "story", "purpose", "values", "invitation"],
+          "settings": {}
+        },
+        "lyss_legal": {
+          "type": "lyss-legal-page",
+          "settings": {}
         }
       },
       "block_order": [
@@ -48,6 +64,8 @@
     }
   },
   "order": [
-    "main"
+    "main",
+    "lyss_about",
+    "lyss_legal"
   ]
 }

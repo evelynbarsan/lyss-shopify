@@ -80,6 +80,11 @@
   background: #615b58;
 }
 
+.lyss-solid-header #header-component:not([transparent]) .header__row--top,
+.lyss-solid-header #header-component:not([transparent]) .lyss-mobile-menu {
+  background: #615b58;
+}
+
 @media screen and (min-width: 770px) {
   #header-component .header__column--left .lyss-header-logo {
     margin-left: max(0px, calc(max(0px, (100vw - 980px) / 2) + 78px - var(--page-margin, 0px)));
@@ -484,7 +489,7 @@
 .lyss-catalog-hero {
   position: relative;
   display: flex;
-  min-height: var(--catalog-hero-height, 608px);
+  min-height: var(--catalog-hero-height, 320px);
   overflow: hidden;
   isolation: isolate;
 }
@@ -514,7 +519,7 @@
   box-sizing: border-box;
   width: 100%;
   margin: auto;
-  padding: calc(var(--header-group-height, 80px) + 4rem) clamp(2.4rem, 8vw, 12rem) 5rem;
+  padding: 48px clamp(2.4rem, 8vw, 12rem);
   color: #fff;
 }
 
@@ -545,7 +550,7 @@
 
 @media screen and (max-width: 769px) {
   .lyss-catalog-hero {
-    min-height: min(var(--catalog-hero-height, 608px), 537px);
+    min-height: min(var(--catalog-hero-height, 320px), 537px);
   }
 
   .lyss-catalog-hero__image {
@@ -553,7 +558,7 @@
   }
 
   .lyss-catalog-hero__content {
-    padding: calc(var(--header-group-height, 70px) + 24px) 24px 32px;
+    padding: 32px 24px;
   }
 
   .lyss-catalog-hero__content h1 {
