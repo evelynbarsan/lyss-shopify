@@ -1,5 +1,6 @@
 function updateLyssDesktopScale() {
   document.documentElement.style.setProperty('--lyss-desktop-scale', String(Math.min(document.documentElement.clientWidth / 980, 1)));
+  document.documentElement.style.setProperty('--lyss-mobile-scale', String(Math.min(document.documentElement.clientWidth / 360, 1)));
 }
 
 updateLyssDesktopScale();

@@ -55,6 +55,7 @@
         >
           <div class="conteudo elemento_titulo typography-custom-0 c e_titulo" style=z-index:7;text-align:left;text-shadow:none;opacity:1><h2 style=color:var(--g-color-secondary)>{{ section.settings.hero_subheading | escape }}</h2></div>
         </div>
+        {% if section.settings.show_hero_button %}
         <div
           id=e_3647728_1_179002317926242806_d
           class="element gpc-blocos_bloco_elemento elemento_botao e_3647728_1_179002317926242806 dd gpc-e e_botao e_3647728_1_179002317926242806_d gpc-sombra-medium gpr4"
@@ -64,6 +65,7 @@
   rel="noopener noreferrer"
   href="{{ hero_button_url }}"
 ><span class=gpr6>{{ section.settings.hero_button_label | escape }}</span></a></div>
+        {% endif %}
         <div
           id=e_3647728_1_179002364158606223
           class="element gpc-blocos_bloco_elemento elemento_imagem gpc-e e_imagem e_3647728_1_179002364158606223 gpr7"
@@ -102,11 +104,13 @@
         </div>
       </div>
     </div>
-    <div id=b_3647728_1_179064158586504648 class="block gpc-b gpr24">
+    <div id=b_3647728_1_179064158586504648 class="block gpc-b gpr24{% unless section.settings.show_hero_button %} lyss-hero--without-button{% endunless %}">
       <div class="center centralizar">
+        {% if section.settings.show_hero_button %}
         <div id="e_3647728_1_179002317926242806_m" class="element gpc-blocos_bloco_elemento elemento_botao gpc-e e_botao dm">
           <a class="conteudo borda_igual elemento_botao typography-button-large c e_botao" href="{{ hero_button_url }}" target="_blank" rel="noopener noreferrer"><span>{{ section.settings.hero_button_label | escape }}</span></a>
         </div>
+        {% endif %}
         <div id="e_3647728_1_179064176703267442_m" class="element gpc-e e_titulo dm">
           <div class="conteudo elemento_titulo typography-custom-0 c e_titulo"><h2 {{ hero_heading_style }}>{{ section.settings.hero_heading | escape }}</h2></div>
         </div>
@@ -117,7 +121,7 @@
     </div>
     <div
       id=b_3647728_1_179002589237243521
-      class="block gpc-b gpr34"
+      class="block gpc-b gpr34{% unless section.settings.show_collection_button %} lyss-collection--without-button{% endunless %}"
       {% if collection_background.settings.image != blank %}
         style="--sf-img-1: url('{{ collection_background.settings.image | image_url: width: 2400 }}')"
       {% endif %}
@@ -134,6 +138,7 @@
             style=z-index:1;opacity:1;border-bottom-width:4px;border-bottom-style:solid;border-bottom-color:var(--g-color-primary);border-image-source:none
           ></div>
         </div>
+        {% if section.settings.show_collection_button %}
         <div
           id=e_3647728_1_179002833960221445
           class="element gpc-blocos_bloco_elemento elemento_botao gpc-e e_botao e_3647728_1_179002833960221445 gpc-sombra-medium gpr27"
@@ -141,6 +146,7 @@
   class="conteudo borda_igual elemento_botao typography-button-large c e_botao link_externo botao_conversao gpr28"
   href="{{ collection_button_url }}"
 ><span class=gpr29>{{ section.settings.collection_button_label | escape }}</span></a></div>
+        {% endif %}
         <div
           id=e_3647728_1_179063572783141908
           class="element gpc-blocos_bloco_elemento elemento_titulo gpc-e e_titulo e_3647728_1_179063572783141908 gpr30"
@@ -199,7 +205,7 @@
     </div>
     <div
       id=b_3647728_1_179002860046306606
-      class="block gpc-b gpr57"
+      class="block gpc-b gpr57{% unless section.settings.show_audience_button %} lyss-audience--without-button{% endunless %}"
       {% if audience_background.settings.image != blank %}
         style="--sf-img-2: url('{{ audience_background.settings.image | image_url: width: 2400 }}')"
       {% endif %}
@@ -273,6 +279,7 @@
         >
           <div class="conteudo borda_igual elemento_caixa c e_caixa gpr52"></div>
         </div>
+        {% if section.settings.show_audience_button %}
         <div
           id=e_3647728_1_179063738534002826
           class="element gpc-blocos_bloco_elemento elemento_botao gpc-e e_botao e_3647728_1_179063738534002826 gpc-sombra-medium gpr53"
@@ -280,6 +287,7 @@
   class="conteudo borda_igual elemento_botao typography-button-large c e_botao link_externo botao_conversao gpr54"
   href="{{ audience_button_url }}"
 ><span class=gpr55>{{ section.settings.audience_button_label | escape }}</span></a></div>
+        {% endif %}
         <div
           id=e_3647728_1_179064105953489017
           class="element gpc-blocos_bloco_elemento elemento_caixa gpc-e e_caixa e_3647728_1_179064105953489017 gpr56"
@@ -620,7 +628,7 @@
         </div>
       </div>
     </div>
-    <div id=b_3647728_1_179003113323226941 class="block gpc-b gpr123">
+    <div id=b_3647728_1_179003113323226941 class="block gpc-b gpr123{% unless section.settings.show_cta_button %} lyss-cta--without-button{% endunless %}">
       <div class=overlay style=background:var(--g-color-card);opacity:0></div>
       <div class="center centralizar">
         <div
@@ -635,6 +643,7 @@
         >
           <div class="conteudo elemento_titulo typography-headings-h2 c e_titulo gpr118"><h2 style=color:var(--g-color-base)>{{ section.settings.cta_body | escape }}</h2></div>
         </div>
+        {% if section.settings.show_cta_button %}
         <div
           id=e_3647728_1_179003163415253406
           class="element gpc-blocos_bloco_elemento elemento_botao gp-group-mubum8koehh7cr gpc-e e_botao e_3647728_1_179003163415253406 gpc-sombra-medium gpr119"
@@ -644,6 +653,7 @@
   rel="noopener noreferrer"
   href="{{ cta_button_url }}"
 ><span class=gpr121>{{ section.settings.cta_button_label | escape }}</span></a></div>
+        {% endif %}
         <div
           id=e_3647728_1_179064061367800696
           class="element gpc-blocos_bloco_elemento elemento_imagem gpc-e e_imagem e_3647728_1_179064061367800696 gpr122"
@@ -699,6 +709,12 @@
       "default": "Peças com modelagem moderna, feitas para quem trabalha com presença."
     },
     {
+      "type": "checkbox",
+      "id": "show_hero_button",
+      "label": "Mostrar botão do início",
+      "default": true
+    },
+    {
       "type": "text",
       "id": "hero_button_label",
       "label": "Botão do início",
@@ -724,6 +740,12 @@
       "default": "Modelos, cores e detalhes para todos os estilos."
     },
     {
+      "type": "checkbox",
+      "id": "show_collection_button",
+      "label": "Mostrar botão da coleção",
+      "default": true
+    },
+    {
       "type": "text",
       "id": "collection_button_label",
       "label": "Botão da coleção",
@@ -741,6 +763,12 @@
       "id": "audience_heading",
       "label": "Título do público",
       "default": "Feito para quem representa a profissão com estilo."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_audience_button",
+      "label": "Mostrar botão do público",
+      "default": true
     },
     {
       "type": "text",
@@ -778,6 +806,12 @@
       "id": "cta_body",
       "label": "Texto da chamada final",
       "default": "Fale agora com a Lyss Jalecos e garanta o jaleco ou scrub da sua turma ou clínica. Condições especiais também para pedidos em atacado."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cta_button",
+      "label": "Mostrar botão da chamada final",
+      "default": true
     },
     {
       "type": "text",
