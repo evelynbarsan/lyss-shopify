@@ -319,7 +319,21 @@
     font-size: 14px;
   }
 
-  .lyss-mobile-nav__account-button {
+  .lyss-mobile-nav__account-component {
+    display: block;
+    width: 100%;
+  }
+
+  .lyss-mobile-nav__account-component:not(:defined) {
+    display: none;
+  }
+
+  .lyss-mobile-nav__account-component:defined + .lyss-mobile-nav__account-button {
+    display: none;
+  }
+
+  .lyss-mobile-nav__account-button,
+  .lyss-mobile-nav__account-component::part(signed-out-avatar) {
     display: flex;
     box-sizing: border-box;
     width: 100%;
@@ -339,7 +353,10 @@
 
   .lyss-mobile-nav__account-button:hover,
   .lyss-mobile-nav__account-button:focus-visible,
-  .lyss-mobile-nav__account-button:active {
+  .lyss-mobile-nav__account-button:active,
+  .lyss-mobile-nav__account-component::part(signed-out-avatar):hover,
+  .lyss-mobile-nav__account-component::part(signed-out-avatar):focus-visible,
+  .lyss-mobile-nav__account-component::part(signed-out-avatar):active {
     background: #806b3e;
     color: #fff;
     text-decoration: none;

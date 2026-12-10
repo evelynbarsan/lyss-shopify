@@ -98,7 +98,7 @@
   endif
 
   capture actions
-    render 'header-actions', display_style: section.settings.actions_display_style, section: section
+    render 'header-actions', customer_account_menu: section.settings.customer_account_menu, display_style: section.settings.actions_display_style, section: section
   endcapture
 
   if shop.customer_accounts_enabled
@@ -504,10 +504,13 @@
         <h2 id="lyss-mobile-nav-title">Boas-vindas!</h2>
         {% if shop.customer_accounts_enabled %}
           {% if customer %}
-            <a class="lyss-mobile-nav__account-button" href="{{ routes.account_url }}"{% if request.design_mode %} target="_blank" rel="noopener" aria-label="Minha conta (abre em nova aba)"{% endif %}>Minha conta</a>
+            <a class="lyss-mobile-nav__account-button" href="{{ routes.account_url }}">Minha conta</a>
           {% else %}
             <p>Faça seu login ou cadastro</p>
-            <a class="lyss-mobile-nav__account-button" href="{{ routes.account_login_url }}"{% if request.design_mode %} target="_blank" rel="noopener" aria-label="Entrar (abre em nova aba)"{% endif %}>Entrar</a>
+            <shopify-account class="lyss-mobile-nav__account-component" menu="{{ section.settings.customer_account_menu | default: 'customer-account-main-menu' | escape }}">
+              <span slot="signed-out-avatar">Entrar</span>
+            </shopify-account>
+            <a class="lyss-mobile-nav__account-button" href="{{ routes.account_login_url }}">Entrar</a>
           {% endif %}
         {% endif %}
       </div>
@@ -1375,6 +1378,12 @@
     {
       "type": "paragraph",
       "content": "t:content.manage_customer_accounts"
+    },
+    {
+      "type": "link_list",
+      "id": "customer_account_menu",
+      "label": "t:settings.customer_account_menu",
+      "default": "customer-account-main-menu"
     },
     {
       "type": "header",

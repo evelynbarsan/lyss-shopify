@@ -6,6 +6,7 @@
   @param {object} [section] - The section object providing settings such as actions_font.
   @param {block} [block] - The block object, used for Shopify editor attributes.
   @param {string} [display_style] - Controls display mode for header actions: 'icon' or 'text'.
+  @param {string} [customer_account_menu] - Menu shown in the Shopify account component.
 
   @example
   {% render 'header-actions', section: section %}
@@ -80,30 +81,38 @@
         assign account_actions_style = '--header-actions-font-family: ' | append: font_family_safe | append: '; --header-actions-font-weight: ' | append: font_obj.weight | append: ';'
       endif
     %}
-    <a
+    <div
       class="account-button account-button--enabled header-actions__action{% if display_style == 'text' %} account-button--text{% endif %} color-custom-popover"
-      href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}"
-      aria-label="{{ 'content.account_title' | t | escape }}{% if request.design_mode %} (abre em nova aba){% endif %}"
-      {% if request.design_mode %}target="_blank" rel="noopener"{% endif %}
       {% if account_actions_style != blank %}
         style="{{ account_actions_style }}"
       {% endif %}
     >
-      <span
-        class="account-button__text header-actions__text-style {% if display_style == 'icon' %}hidden{% else %}mobile:hidden{% endif %}"
+      <shopify-account class="account-button__component" menu="{{ customer_account_menu | default: 'customer-account-main-menu' | escape }}">
+        {% if customer %}
+          <div class="account-button__fallback"></div>
+        {% else %}
+          <span slot="signed-out-avatar" class="account-button__text header-actions__text-style {% if display_style == 'icon' %}hidden{% else %}mobile:hidden{% endif %}">
+            {{ 'content.account_title' | t }}
+          </span>
+          <span slot="signed-out-avatar" class="{% if display_style != 'icon' %}desktop:hidden{% endif %}" aria-hidden="true">
+            {{ account_icon }}
+          </span>
+        {% endif %}
+      </shopify-account>
+      <a
+        class="account-button__fallback-link"
+        href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}"
+        aria-label="{{ 'content.account_title' | t | escape }}"
       >
-        {{ 'content.account_title' | t }}
-      </span>
-      <span class="{% if display_style != 'icon' %}desktop:hidden{% endif %}" aria-hidden="true">
-        {{ account_icon }}
-      </span>
-    </a>
+        <span class="header-actions__text-style {% if display_style == 'icon' %}hidden{% else %}mobile:hidden{% endif %}">{{ 'content.account_title' | t }}</span>
+        <span class="{% if display_style != 'icon' %}desktop:hidden{% endif %}" aria-hidden="true">{{ account_icon }}</span>
+      </a>
+    </div>
   {% else %}
     <a
       href="{{ routes.account_url }}"
       class="header-actions__action account-button"
-      aria-label="{{ 'content.account_title' | t | escape }}{% if request.design_mode %} (abre em nova aba){% endif %}"
-      {% if request.design_mode %}target="_blank" rel="noopener"{% endif %}
+      aria-label="{{ 'content.account_title' | t | escape }}"
     >
       {{ account_icon }}
     </a>
@@ -158,6 +167,51 @@
     color: var(--color-account-icon);
     transition: color var(--header-content-transition-timing);
     -webkit-font-smoothing: antialiased;
+  }
+
+  shopify-account {
+    --shopify-account-font-heading: var(--font-heading--family);
+    --shopify-account-font-heading-weight: var(--font-heading--weight);
+    --shopify-account-font-body: var(--font-body--family);
+    --shopify-account-font-body-weight: var(--font-body--weight);
+    --shopify-account-radius-base: var(--style-border-radius-popover);
+    --shopify-account-radius-button: var(--style-border-radius-buttons-primary);
+    --shopify-account-radius-button-small: var(--style-border-radius-buttons-primary);
+    --shopify-account-radius-input: var(--style-border-radius-buttons-primary);
+    --shopify-account-color-background: var(--color-background);
+    --shopify-account-color-text: var(--color-foreground);
+    --shopify-account-color-accent: var(--color-primary-button-background);
+    --shopify-account-color-accent-text: var(--color-primary-button-text);
+    --shopify-account-dialog-position-top: calc(var(--account-dialog-top, var(--header-height, 0px)) + 10px);
+  }
+
+  .account-button__component:not(:defined) {
+    display: none;
+  }
+
+  .account-button__component:defined + .account-button__fallback-link {
+    display: none;
+  }
+
+  .account-button__component,
+  .account-button__fallback-link {
+    align-items: center;
+    color: inherit;
+  }
+
+  .account-button__fallback-link {
+    display: flex;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    text-decoration: none;
+  }
+
+  .account-button__fallback {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: var(--shopify-account-color-accent, #0a142f);
   }
 
   .cart-actions summary {
