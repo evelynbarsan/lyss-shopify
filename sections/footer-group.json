@@ -11,6 +11,65 @@
   "type": "footer",
   "name": "t:names.footer",
   "sections": {
+    "footer_utilities_3ckcHF": {
+      "type": "footer-utilities",
+      "blocks": {
+        "footer_copyright_J7GgAQ": {
+          "type": "footer-copyright",
+          "settings": {
+            "show_powered_by": true,
+            "text_color": "",
+            "font_size": "0.75rem",
+            "case": "none"
+          },
+          "blocks": {}
+        },
+        "footer_policy_list_4DTHqp": {
+          "type": "footer-policy-list",
+          "settings": {
+            "text_color": "",
+            "font_size": "0.75rem",
+            "case": "none"
+          },
+          "blocks": {}
+        },
+        "social_links_4pq997": {
+          "type": "social-links",
+          "settings": {
+            "icon_color": "",
+            "facebook_url": "",
+            "instagram_url": "",
+            "youtube_url": "",
+            "tiktok_url": "",
+            "twitter_url": "",
+            "threads_url": "",
+            "linkedin_url": "",
+            "bluesky_url": "",
+            "snapchat_url": "",
+            "pinterest_url": "",
+            "tumblr_url": "",
+            "vimeo_url": "",
+            "custom_url": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "footer_copyright_J7GgAQ",
+        "footer_policy_list_4DTHqp",
+        "social_links_4pq997"
+      ],
+      "name": "t:names.policies_and_links",
+      "settings": {
+        "section_width": "page-width",
+        "gap": 24,
+        "background_color": "{{ settings.color_palette.foreground }}",
+        "divider_thickness": 1,
+        "divider_color": "",
+        "padding-block-start": 20,
+        "padding-block-end": 20
+      }
+    },
     "media_with_content_RqxiU3": {
       "type": "media-with-content",
       "blocks": {
@@ -19,6 +78,7 @@
           "static": true,
           "settings": {
             "media_type": "image",
+            "link": "",
             "video_loop": true,
             "video_autoplay": false,
             "image_position": "cover",
@@ -50,6 +110,7 @@
                 "letter_spacing": "normal",
                 "case": "none",
                 "wrap": "pretty",
+                "text_color": "",
                 "background": false,
                 "background_color": "#00000026",
                 "corner_radius": 0,
@@ -66,6 +127,8 @@
               "settings": {
                 "width": "fill",
                 "custom_width": 100,
+                "heading": "",
+                "heading_text_color": "",
                 "heading_preset": "h3",
                 "border_style": "all",
                 "input_style": "custom",
@@ -76,6 +139,10 @@
                 "input_border_color": "{{ settings.color_palette.foreground }}",
                 "input_type_preset": "paragraph",
                 "style_class": "button",
+                "custom_button_background": "{{ settings.color_palette.foreground }}",
+                "custom_button_text": "{{ settings.color_palette.background }}",
+                "custom_button_border": "{{ settings.color_palette.background }}",
+                "link_text_color": "",
                 "display_type": "arrow",
                 "label": "Sign up",
                 "integrated_button": false,
@@ -118,6 +185,8 @@
             "show_as_accordion": false,
             "accordion_icon": "caret",
             "accordion_dividers": false,
+            "background_color": "",
+            "text_color": "",
             "heading_preset": "h3",
             "link_preset": "paragraph",
             "padding-block-start": 0,
@@ -136,6 +205,8 @@
             "show_as_accordion": false,
             "accordion_icon": "caret",
             "accordion_dividers": false,
+            "background_color": "",
+            "text_color": "",
             "heading_preset": "h3",
             "link_preset": "paragraph",
             "padding-block-start": 0,
@@ -155,6 +226,8 @@
             "show_as_accordion": false,
             "accordion_icon": "caret",
             "accordion_dividers": false,
+            "background_color": "",
+            "text_color": "",
             "heading_preset": "h3",
             "link_preset": "paragraph",
             "padding-block-start": 0,
@@ -182,17 +255,21 @@
             "height": "fill",
             "custom_height": 100,
             "background_media": "none",
+            "background_color": "",
             "video_position": "cover",
             "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
             "toggle_overlay": false,
             "overlay_color": "#00000026",
             "overlay_style": "solid",
             "gradient_direction": "to top",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "link": "",
             "open_in_new_tab": false,
+            "placeholder": "",
             "padding-block-start": 0,
             "padding-block-end": 4,
             "padding-inline-start": 0,
@@ -208,10 +285,12 @@
                 "alignment": "left",
                 "type_preset": "h3",
                 "font": "var(--font-body--family)",
+                "font_size": "1rem",
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
                 "wrap": "pretty",
+                "text_color": "",
                 "background": false,
                 "background_color": "#00000026",
                 "corner_radius": 0,
@@ -226,10 +305,20 @@
               "type": "social-links",
               "name": "t:names.social_media_links",
               "settings": {
+                "icon_color": "",
                 "facebook_url": "https://facebook.com",
                 "instagram_url": "https://instagram.com",
+                "youtube_url": "",
                 "tiktok_url": "https://tiktok.com",
-                "twitter_url": "https://x.com"
+                "twitter_url": "https://x.com",
+                "threads_url": "",
+                "linkedin_url": "",
+                "bluesky_url": "",
+                "snapchat_url": "",
+                "pinterest_url": "",
+                "tumblr_url": "",
+                "vimeo_url": "",
+                "custom_url": ""
               },
               "blocks": {}
             }
@@ -262,6 +351,7 @@
           "type": "footer-copyright",
           "settings": {
             "show_powered_by": true,
+            "text_color": "",
             "font_size": "0.75rem",
             "case": "none"
           },
@@ -271,6 +361,7 @@
           "type": "footer-policy-list",
           "name": "t:names.policy_list",
           "settings": {
+            "text_color": "",
             "font_size": "0.75rem",
             "case": "none"
           },
@@ -284,14 +375,16 @@
       "settings": {
         "section_width": "page-width",
         "gap": 24,
-        "divider_thickness": 1,
         "background_color": "{{ settings.color_palette.color2 }}",
+        "divider_thickness": 1,
+        "divider_color": "",
         "padding-block-start": 20,
         "padding-block-end": 18
       }
     }
   },
   "order": [
+    "footer_utilities_3ckcHF",
     "media_with_content_RqxiU3",
     "footer",
     "utilities"
