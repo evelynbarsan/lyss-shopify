@@ -19,6 +19,10 @@
   gap: clamp(0.5rem, 1.5vw, 1.5rem);
 }
 
+#header-component .header-actions__action {
+  align-items: center;
+}
+
 @media screen and (min-width: 770px) {
   #header-component[data-menu-style='menu'] .header__column--right .search-action:not(.search-action--text):has(~ header-actions:not(.header-actions--text)) {
     margin-inline-end: calc(var(--gap-md) - clamp(0.5rem, 1.5vw, 1.5rem));
