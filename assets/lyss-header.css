@@ -87,7 +87,7 @@
 @media screen and (min-width: 770px) {
   .lyss-solid-header #header-component .header__row--top,
   .lyss-solid-header #header-component .header__row--top .header__columns {
-    height: var(--lyss-solid-header-height, 100px);
+    height: var(--lyss-solid-header-height, 84px);
   }
 
   #header-component .header__column--left .lyss-header-logo {
@@ -105,7 +105,7 @@
   }
 
   body.lyss-solid-header #header-component .lyss-header-logo {
-    top: calc((var(--lyss-solid-header-height, 100px) - 58px) / 2);
+    top: calc((var(--lyss-solid-header-height, 84px) - 58px) / 2);
   }
 }
 

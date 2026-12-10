@@ -209,14 +209,8 @@
   assign top_row_color = section.settings.background_color_top
   assign bottom_row_color = section.settings.background_color_bottom
 
-  if transparent == blank
-    if template.name == 'collection'
-      assign top_row_color = section.settings.lyss_solid_header_color
-    elsif template.name == 'page'
-      if page.handle == 'sobre-a-lyss' or page.handle == 'trocas-e-devolucoes' or page.handle == 'privacidade-e-cookies'
-        assign top_row_color = section.settings.lyss_solid_header_color
-      endif
-    endif
+  if transparent == blank and template.name != 'index'
+    assign top_row_color = section.settings.lyss_solid_header_color
   endif
 
   if top_row_color != blank and top_row_color.alpha != 1
@@ -366,7 +360,7 @@
     data-header-rows="single"
   {% endif %}
   style="
-    --lyss-solid-header-height: {{ section.settings.lyss_solid_header_height | default: 100 }}px;
+    --lyss-solid-header-height: {{ section.settings.lyss_solid_header_height | default: 84 }}px;
     --color-background-top-row: rgba({{ top_row_color.rgba | default: settings.page_background_color.rgba }});
     --color-background-bottom-row: rgba({{ section.settings.background_color_bottom.rgba | default: settings.page_background_color.rgba }});
     {% if transparent and text_color_transparent != blank %}
@@ -1592,12 +1586,12 @@
       "type": "range",
       "id": "lyss_solid_header_height",
       "label": "Altura do cabeçalho nas páginas Lyss",
-      "info": "No computador, para o catálogo e as páginas informativas.",
+      "info": "No computador, para as páginas fora da página inicial.",
       "min": 76,
       "max": 134,
       "step": 2,
       "unit": "px",
-      "default": 100
+      "default": 84
     },
     {
       "type": "select",
@@ -1776,7 +1770,7 @@
       "type": "color",
       "id": "lyss_solid_header_color",
       "label": "Fundo do cabeçalho nas páginas Lyss",
-      "default": "#615b58"
+      "default": "#614d1f"
     },
     {
       "type": "color",
