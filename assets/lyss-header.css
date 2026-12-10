@@ -85,6 +85,11 @@
 }
 
 @media screen and (min-width: 770px) {
+  .lyss-solid-header #header-component .header__row--top,
+  .lyss-solid-header #header-component .header__row--top .header__columns {
+    height: var(--lyss-solid-header-height, 100px);
+  }
+
   #header-component .header__column--left .lyss-header-logo {
     margin-left: max(0px, calc(max(0px, (100vw - 980px) / 2) + 78px - var(--page-margin, 0px)));
   }
@@ -97,6 +102,10 @@
     width: 100px;
     height: 58px;
     margin: 0;
+  }
+
+  .lyss-solid-header #header-component .lyss-header-logo {
+    top: calc((var(--lyss-solid-header-height, 100px) - 58px) / 2);
   }
 }
 

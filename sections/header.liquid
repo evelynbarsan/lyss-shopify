@@ -366,6 +366,7 @@
     data-header-rows="single"
   {% endif %}
   style="
+    --lyss-solid-header-height: {{ section.settings.lyss_solid_header_height | default: 100 }}px;
     --color-background-top-row: rgba({{ top_row_color.rgba | default: settings.page_background_color.rgba }});
     --color-background-bottom-row: rgba({{ section.settings.background_color_bottom.rgba | default: settings.page_background_color.rgba }});
     {% if transparent and text_color_transparent != blank %}
@@ -1586,6 +1587,17 @@
         }
       ],
       "default": "standard"
+    },
+    {
+      "type": "range",
+      "id": "lyss_solid_header_height",
+      "label": "Altura do cabeçalho nas páginas Lyss",
+      "info": "No computador, para o catálogo e as páginas informativas.",
+      "min": 76,
+      "max": 134,
+      "step": 2,
+      "unit": "px",
+      "default": 100
     },
     {
       "type": "select",
