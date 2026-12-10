@@ -47,6 +47,13 @@
   height: var(--lyss-header-icon-size);
 }
 
+#header-component .search-action .svg-wrapper > svg,
+#header-component .account-button__icon,
+#header-component .header-actions__cart-icon .svg-wrapper > svg,
+.lyss-preview-header__actions svg {
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.65));
+}
+
 #header-component .lyss-header-logo {
   display: inline-flex;
   width: 136px;
