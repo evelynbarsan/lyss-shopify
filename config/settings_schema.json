@@ -65,10 +65,10 @@
         "default": {
           "background": "#ffffff",
           "foreground": "#242424",
-          "color1": "#E7D3A8",
-          "color2": "#a3bac6",
-          "color3": "#bba87e",
-          "color4": "#F1EDE8"
+          "color1": "#b5a78a",
+          "color2": "#cec7b8",
+          "color3": "#94583c",
+          "color4": "#cec7b8"
         }
       }
     ]
@@ -1297,7 +1297,7 @@
         "type": "color",
         "id": "palette_primary_button_background",
         "label": "t:settings.background",
-        "default": "#101827",
+        "default": "#614d1f",
         "alpha": true
       },
       {
@@ -1311,7 +1311,7 @@
         "type": "color",
         "id": "palette_primary_button_border",
         "label": "t:settings.borders",
-        "default": "#101827",
+        "default": "#614d1f",
         "alpha": true
       },
       {
@@ -1381,14 +1381,14 @@
         "type": "color",
         "id": "palette_secondary_button_text",
         "label": "t:settings.text",
-        "default": "#101827",
+        "default": "#614d1f",
         "alpha": true
       },
       {
         "type": "color",
         "id": "palette_secondary_button_border",
         "label": "t:settings.borders",
-        "default": "#a3bac6",
+        "default": "#b5a78a",
         "alpha": true
       },
       {
@@ -1645,7 +1645,7 @@
         "type": "color",
         "id": "drawer_border_color",
         "label": "t:settings.border_color",
-        "default": "{{ settings.color_palette.foreground }}",
+        "default": "{{ settings.color_palette.color1 }}",
         "alpha": true
       }
     ]
@@ -1694,7 +1694,7 @@
         "type": "color",
         "id": "palette_input_border",
         "label": "t:settings.borders",
-        "default": "{{ settings.color_palette.foreground }}"
+        "default": "{{ settings.color_palette.color1 }}"
       },
       {
         "type": "range",
@@ -2052,7 +2052,7 @@
         "type": "color",
         "id": "palette_variant_border",
         "label": "t:settings.borders",
-        "default": "{{ settings.color_palette.foreground }}",
+        "default": "{{ settings.color_palette.color1 }}",
         "alpha": true
       },
       {
@@ -2063,7 +2063,7 @@
         "type": "color",
         "id": "palette_selected_variant_background",
         "label": "t:settings.background",
-        "default": "{{ settings.color_palette.foreground }}",
+        "default": "#614d1f",
         "alpha": true
       },
       {
@@ -2077,7 +2077,7 @@
         "type": "color",
         "id": "palette_selected_variant_border",
         "label": "t:settings.borders",
-        "default": "{{ settings.color_palette.foreground }}",
+        "default": "#614d1f",
         "alpha": true
       },
       {

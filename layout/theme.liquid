@@ -25,6 +25,7 @@
     {%- render 'color-palette' -%}
 
     {{ 'lyss-header.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'lyss-mobile-menu.js' | asset_url }}" defer></script>
 
     {% if template.name == 'index' %}
       {{ 'lyss-landing.css' | asset_url | stylesheet_tag }}

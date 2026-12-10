@@ -492,6 +492,32 @@
       {{ navigation_bar }}
     </div>
   {% endif %}
+  <div class="lyss-mobile-nav">
+    <button class="lyss-mobile-nav__toggle" type="button" aria-label="Abrir menu" aria-haspopup="dialog" aria-controls="lyss-mobile-nav-panel">
+      {{ 'icon-menu.svg' | inline_asset_content }}
+    </button>
+    <dialog id="lyss-mobile-nav-panel" class="lyss-mobile-nav__panel" aria-labelledby="lyss-mobile-nav-title">
+      <button class="lyss-mobile-nav__close" type="button" aria-label="Fechar menu">
+        {{ 'icon-close.svg' | inline_asset_content }}
+      </button>
+      <div class="lyss-mobile-nav__welcome">
+        <h2 id="lyss-mobile-nav-title">Boas-vindas!</h2>
+        {% if shop.customer_accounts_enabled %}
+          {% if customer %}
+            <a class="lyss-mobile-nav__account-button" href="{{ routes.account_url }}">Minha conta</a>
+          {% else %}
+            <p>Faça seu login ou cadastro</p>
+            <a class="lyss-mobile-nav__account-button" href="{{ routes.account_login_url }}">Entrar</a>
+            <a class="lyss-mobile-nav__account-button lyss-mobile-nav__account-button--secondary" href="{{ routes.account_register_url }}">Cadastrar</a>
+          {% endif %}
+        {% endif %}
+      </div>
+      <nav class="lyss-mobile-nav__links" aria-label="Navegação móvel">
+        <a href="{{ routes.root_url }}">Início</a>
+        <a href="{{ routes.all_products_collection_url }}">Catálogo</a>
+      </nav>
+    </dialog>
+  </div>
 </header-component>
 
 <script

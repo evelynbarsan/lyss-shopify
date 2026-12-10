@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Prévia do catálogo — Lyss Jalecos</title>
-  <link rel="stylesheet" href="./assets/lyss-header.css?v=3">
+  <link rel="stylesheet" href="./assets/lyss-header.css?v=9">
+  <script src="./assets/lyss-mobile-menu.js?v=4" defer></script>
   <style>
     *,
     *::before,
@@ -60,6 +61,26 @@
       <a href="/cart" aria-label="Sacola">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
       </a>
+    </div>
+    <div class="lyss-mobile-nav">
+      <button class="lyss-mobile-nav__toggle" type="button" aria-label="Abrir menu" aria-haspopup="dialog" aria-controls="lyss-mobile-nav-panel">
+        <svg aria-hidden="true" viewBox="0 0 14 14" fill="none"><path d="M1 3.5H13M1 10.5H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+      </button>
+      <dialog id="lyss-mobile-nav-panel" class="lyss-mobile-nav__panel" aria-labelledby="lyss-mobile-nav-title">
+        <button class="lyss-mobile-nav__close" type="button" aria-label="Fechar menu">
+          <svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+        </button>
+        <div class="lyss-mobile-nav__welcome">
+          <h2 id="lyss-mobile-nav-title">Boas-vindas!</h2>
+          <p>Faça seu login ou cadastro</p>
+          <a class="lyss-mobile-nav__account-button" href="/account/login">Entrar</a>
+          <a class="lyss-mobile-nav__account-button lyss-mobile-nav__account-button--secondary" href="/account/register">Cadastrar</a>
+        </div>
+        <nav class="lyss-mobile-nav__links" aria-label="Navegação móvel">
+          <a href="./preview.html">Início</a>
+          <a href="#catalog-results">Catálogo</a>
+        </nav>
+      </dialog>
     </div>
   </header>
 

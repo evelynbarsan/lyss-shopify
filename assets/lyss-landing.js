@@ -1,3 +1,10 @@
+function updateLyssDesktopScale() {
+  document.documentElement.style.setProperty('--lyss-desktop-scale', String(Math.min(document.documentElement.clientWidth / 980, 1)));
+}
+
+updateLyssDesktopScale();
+window.addEventListener('resize', updateLyssDesktopScale);
+
 function initializeLyssCarousel(carousel) {
   if (carousel.classList.contains('lyss-carousel-ready')) return;
 
@@ -83,8 +90,9 @@ function initializeLyssCarousel(carousel) {
   }, { signal });
   track.addEventListener('pointermove', (event) => {
     if (!pointerStart || !event.isPrimary) return;
-    const deltaX = event.clientX - pointerStart.x;
-    const deltaY = event.clientY - pointerStart.y;
+    const scale = track.clientWidth / track.getBoundingClientRect().width;
+    const deltaX = (event.clientX - pointerStart.x) * scale;
+    const deltaY = (event.clientY - pointerStart.y) * scale;
     if (!pointerStart.horizontal) {
       if (Math.abs(deltaX) < 6 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
       pointerStart.horizontal = true;

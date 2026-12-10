@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Prévia da página inicial — Lyss Jalecos</title>
-  <link rel="stylesheet" href="./assets/lyss-header.css?v=3">
-  <link rel="stylesheet" href="./assets/lyss-landing.css?v=4">
-  <script src="./assets/lyss-landing.js?v=6" defer></script>
+  <link rel="stylesheet" href="./assets/lyss-header.css?v=9">
+  <link rel="stylesheet" href="./assets/lyss-landing.css?v=12">
+  <script src="./assets/lyss-landing.js?v=7" defer></script>
+  <script src="./assets/lyss-mobile-menu.js?v=4" defer></script>
   <style>
     :root {
       --sf-img-14: url("./assets/lyss-image-04.webp");
@@ -32,6 +33,26 @@
     <a href="/cart" aria-label="Sacola">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
     </a>
+  </div>
+  <div class="lyss-mobile-nav">
+    <button class="lyss-mobile-nav__toggle" type="button" aria-label="Abrir menu" aria-haspopup="dialog" aria-controls="lyss-mobile-nav-panel">
+      <svg aria-hidden="true" viewBox="0 0 14 14" fill="none"><path d="M1 3.5H13M1 10.5H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+    </button>
+    <dialog id="lyss-mobile-nav-panel" class="lyss-mobile-nav__panel" aria-labelledby="lyss-mobile-nav-title">
+      <button class="lyss-mobile-nav__close" type="button" aria-label="Fechar menu">
+        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+      </button>
+      <div class="lyss-mobile-nav__welcome">
+        <h2 id="lyss-mobile-nav-title">Boas-vindas!</h2>
+        <p>Faça seu login ou cadastro</p>
+        <a class="lyss-mobile-nav__account-button" href="/account/login">Entrar</a>
+        <a class="lyss-mobile-nav__account-button lyss-mobile-nav__account-button--secondary" href="/account/register">Cadastrar</a>
+      </div>
+      <nav class="lyss-mobile-nav__links" aria-label="Navegação móvel">
+        <a href="./preview.html">Início</a>
+        <a href="./catalog-preview.html">Catálogo</a>
+      </nav>
+    </dialog>
   </div>
 </header>
 <div id=site>
@@ -87,7 +108,7 @@
     </div>
     <div id=b_3647728_1_179064158586504648 class="block gpc-b gpr24">
       <div class="center centralizar">
-        <div id="e_3647728_1_179002317926242806_m" class="element gpc-e e_botao dm">
+        <div id="e_3647728_1_179002317926242806_m" class="element gpc-blocos_bloco_elemento elemento_botao gpc-e e_botao dm">
           <a class="conteudo borda_igual elemento_botao typography-button-large c e_botao" href="https://wa.me/5547988185859?text=Ol%C3%A1!%20Vim%20pelo%20an%C3%BAncio%20do%20google%20ads%20e%20quero%20saber%20mais!" target="_blank" rel="noopener noreferrer"><span>Quero fazer meu orçamento</span></a>
         </div>
         <div id="e_3647728_1_179064176703267442_m" class="element gpc-e e_titulo dm">
@@ -136,7 +157,7 @@
           <div
             class="conteudo imagem elemento_imagem c e_imagem"
             style="z-index:15;border-color:var(--g-border-none-color);border-style:var(--g-border-none-style);border-width:var(--g-border-none-width);filter:saturate(0.83) brightness(0.99) contrast(1.1);opacity:1;border-radius:var(--g-border-none-radius)"
-          ><picture><source media="(max-width: 800px)" srcset="./assets/lyss-collection-mobile-1.webp"><img src="./assets/lyss-image-15.webp" alt class=imagem_fundo width=2049 height=1152></picture></div>
+          ><picture><source media="(max-width: 769px)" srcset="./assets/lyss-collection-mobile-1.webp"><img src="./assets/lyss-image-15.webp" alt class=imagem_fundo width=2049 height=1152></picture></div>
         </div>
         <div
           id=e_3647728_1_179064207284379619

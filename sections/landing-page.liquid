@@ -103,7 +103,7 @@
     </div>
     <div id=b_3647728_1_179064158586504648 class="block gpc-b gpr24">
       <div class="center centralizar">
-        <div id="e_3647728_1_179002317926242806_m" class="element gpc-e e_botao dm">
+        <div id="e_3647728_1_179002317926242806_m" class="element gpc-blocos_bloco_elemento elemento_botao gpc-e e_botao dm">
           <a class="conteudo borda_igual elemento_botao typography-button-large c e_botao" href="{{ hero_button_url }}" target="_blank" rel="noopener noreferrer"><span>{{ section.settings.hero_button_label | escape }}</span></a>
         </div>
         <div id="e_3647728_1_179064176703267442_m" class="element gpc-e e_titulo dm">
@@ -161,10 +161,10 @@
             class="conteudo imagem elemento_imagem c e_imagem"
             style="z-index:15;border-color:var(--g-border-none-color);border-style:var(--g-border-none-style);border-width:var(--g-border-none-width);filter:saturate(0.83) brightness(0.99) contrast(1.1);opacity:1;border-radius:var(--g-border-none-radius)"
           ><picture>
+            <source media="(max-width: 769px)" srcset="{% if collection_art.settings.mobile_image_1 != blank %}{{ collection_art.settings.mobile_image_1 | image_url: width: 800 }}{% else %}{{ 'lyss-collection-mobile-1.webp' | asset_url }}{% endif %}">
             {% if collection_art.settings.image != blank %}
               {{ collection_art.settings.image | image_url: width: 2049 | image_tag: class: 'imagem_fundo', alt: collection_art.settings.image.alt }}
             {% else %}
-              <source media="(max-width: 800px)" srcset="{{ 'lyss-collection-mobile-1.webp' | asset_url }}">
               <img src="{{ 'lyss-image-15.webp' | asset_url }}" alt class=imagem_fundo width=2049 height=1152>
             {% endif %}
           </picture></div>
@@ -862,8 +862,14 @@
         {
           "type": "image_picker",
           "id": "image",
-          "label": "Imagem",
-          "info": "Imagem no computador e primeira imagem no celular. Se ficar vazia, serão usadas as imagens originais."
+          "label": "Imagem no computador",
+          "info": "Se ficar vazia, será usada a montagem original para computador."
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image_1",
+          "label": "Primeira imagem no celular",
+          "info": "Se ficar vazia, será usada a montagem original para celular."
         },
         {
           "type": "image_picker",
