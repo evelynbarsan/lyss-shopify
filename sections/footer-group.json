@@ -13,13 +13,13 @@
   "sections": {
     "media_with_content_RqxiU3": {
       "type": "media-with-content",
-      "disabled": true,
       "blocks": {
         "media": {
           "type": "_media-without-appearance",
           "static": true,
           "settings": {
             "media_type": "image",
+            "link": "",
             "video_loop": true,
             "video_autoplay": false,
             "image_position": "cover",
@@ -51,6 +51,7 @@
                 "letter_spacing": "normal",
                 "case": "none",
                 "wrap": "pretty",
+                "text_color": "",
                 "background": false,
                 "background_color": "#00000026",
                 "corner_radius": 0,
@@ -67,6 +68,8 @@
               "settings": {
                 "width": "fill",
                 "custom_width": 100,
+                "heading": "",
+                "heading_text_color": "",
                 "heading_preset": "h3",
                 "border_style": "all",
                 "input_style": "custom",
@@ -77,6 +80,10 @@
                 "input_border_color": "{{ settings.color_palette.foreground }}",
                 "input_type_preset": "paragraph",
                 "style_class": "button",
+                "custom_button_background": "{{ settings.color_palette.foreground }}",
+                "custom_button_text": "{{ settings.color_palette.background }}",
+                "custom_button_border": "{{ settings.color_palette.background }}",
+                "link_text_color": "",
                 "display_type": "arrow",
                 "label": "Sign up",
                 "integrated_button": false,
@@ -95,6 +102,7 @@
           ]
         }
       },
+      "disabled": true,
       "name": "t:names.media_with_text",
       "settings": {
         "media_position": "left",
@@ -109,7 +117,6 @@
     },
     "footer": {
       "type": "footer",
-      "disabled": true,
       "blocks": {
         "menu_8tJbUk": {
           "type": "menu",
@@ -120,6 +127,8 @@
             "show_as_accordion": false,
             "accordion_icon": "caret",
             "accordion_dividers": false,
+            "background_color": "",
+            "text_color": "",
             "heading_preset": "h3",
             "link_preset": "paragraph",
             "padding-block-start": 0,
@@ -138,6 +147,8 @@
             "show_as_accordion": false,
             "accordion_icon": "caret",
             "accordion_dividers": false,
+            "background_color": "",
+            "text_color": "",
             "heading_preset": "h3",
             "link_preset": "paragraph",
             "padding-block-start": 0,
@@ -157,6 +168,8 @@
             "show_as_accordion": false,
             "accordion_icon": "caret",
             "accordion_dividers": false,
+            "background_color": "",
+            "text_color": "",
             "heading_preset": "h3",
             "link_preset": "paragraph",
             "padding-block-start": 0,
@@ -184,17 +197,21 @@
             "height": "fill",
             "custom_height": 100,
             "background_media": "none",
+            "background_color": "",
             "video_position": "cover",
             "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
             "toggle_overlay": false,
             "overlay_color": "#00000026",
             "overlay_style": "solid",
             "gradient_direction": "to top",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "link": "",
             "open_in_new_tab": false,
+            "placeholder": "",
             "padding-block-start": 0,
             "padding-block-end": 4,
             "padding-inline-start": 0,
@@ -210,10 +227,12 @@
                 "alignment": "left",
                 "type_preset": "h3",
                 "font": "var(--font-body--family)",
+                "font_size": "1rem",
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
                 "wrap": "pretty",
+                "text_color": "",
                 "background": false,
                 "background_color": "#00000026",
                 "corner_radius": 0,
@@ -228,10 +247,20 @@
               "type": "social-links",
               "name": "t:names.social_media_links",
               "settings": {
+                "icon_color": "",
                 "facebook_url": "https://facebook.com",
                 "instagram_url": "https://instagram.com",
+                "youtube_url": "",
                 "tiktok_url": "https://tiktok.com",
-                "twitter_url": "https://x.com"
+                "twitter_url": "https://x.com",
+                "threads_url": "",
+                "linkedin_url": "",
+                "bluesky_url": "",
+                "snapchat_url": "",
+                "pinterest_url": "",
+                "tumblr_url": "",
+                "vimeo_url": "",
+                "custom_url": ""
               },
               "blocks": {}
             }
@@ -248,6 +277,7 @@
         "menu_6jWwP4",
         "group_hAzkCn"
       ],
+      "disabled": true,
       "name": "t:names.footer",
       "settings": {
         "section_width": "page-width",
@@ -259,12 +289,12 @@
     },
     "utilities": {
       "type": "footer-utilities",
-      "disabled": true,
       "blocks": {
         "copyright": {
           "type": "footer-copyright",
           "settings": {
             "show_powered_by": true,
+            "text_color": "",
             "font_size": "0.75rem",
             "case": "none"
           },
@@ -274,6 +304,7 @@
           "type": "footer-policy-list",
           "name": "t:names.policy_list",
           "settings": {
+            "text_color": "",
             "font_size": "0.75rem",
             "case": "none"
           },
@@ -284,11 +315,13 @@
         "copyright",
         "footer_policy_list_rfGrqz"
       ],
+      "disabled": true,
       "settings": {
         "section_width": "page-width",
         "gap": 24,
-        "divider_thickness": 1,
         "background_color": "{{ settings.color_palette.color2 }}",
+        "divider_thickness": 1,
+        "divider_color": "",
         "padding-block-start": 20,
         "padding-block-end": 18
       }
@@ -296,13 +329,58 @@
     "lyss_footer": {
       "type": "lyss-footer",
       "blocks": {
-        "logo": { "type": "logo", "settings": {} },
-        "pages": { "type": "pages", "settings": {} },
-        "social": { "type": "social", "settings": {} },
-        "copyright": { "type": "copyright", "settings": {} }
+        "logo": {
+          "type": "logo",
+          "settings": {
+            "width": 120,
+            "width_mobile": 120
+          }
+        },
+        "pages": {
+          "type": "pages",
+          "settings": {
+            "heading": "Informações",
+            "show_about": true,
+            "about_label": "Sobre nós",
+            "about_link": "/pages/sobre-a-lyss",
+            "show_policy": true,
+            "policy_label": "Trocas e devoluções",
+            "policy_link": "/pages/trocas-e-devolucoes",
+            "show_privacy": true,
+            "privacy_label": "Privacidade e cookies",
+            "privacy_link": "shopify://policies/privacy-policy"
+          }
+        },
+        "social": {
+          "type": "social",
+          "settings": {
+            "heading": "Fale com a gente",
+            "show_whatsapp": true,
+            "whatsapp_label": "WhatsApp",
+            "show_instagram": true,
+            "instagram_label": "Instagram",
+            "instagram_url": "",
+            "show_google": true,
+            "google_url": "",
+            "google_label": "Avalie no Google"
+          }
+        },
+        "copyright": {
+          "type": "copyright",
+          "settings": {
+            "text": "Lyss Jalecos. Todos os direitos reservados."
+          }
+        }
       },
-      "block_order": ["logo", "pages", "social", "copyright"],
-      "settings": {}
+      "block_order": [
+        "logo",
+        "pages",
+        "social",
+        "copyright"
+      ],
+      "settings": {
+        "whatsapp_number": "+55 47 98818-5859"
+      }
     }
   },
   "order": [
