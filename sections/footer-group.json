@@ -348,7 +348,7 @@
             "policy_link": "/pages/trocas-e-devolucoes",
             "show_privacy": true,
             "privacy_label": "Privacidade e cookies",
-            "privacy_link": "shopify://policies/privacy-policy"
+            "privacy_link": "/pages/privacidade-e-cookies"
           }
         },
         "social": {
