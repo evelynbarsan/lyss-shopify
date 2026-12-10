@@ -80,6 +80,16 @@
   #header-component .header__column--left .lyss-header-logo {
     margin-left: max(0px, calc(max(0px, (100vw - 980px) / 2) + 78px - var(--page-margin, 0px)));
   }
+
+  body:not(.lyss-home) #header-component .lyss-header-logo,
+  body:not(.lyss-home) .lyss-preview-header__logo {
+    position: absolute;
+    inset-inline-start: max(clamp(1.25rem, 3.5vw, 3.5rem), calc((100% - 980px) / 2 + 78px));
+    top: 38px;
+    width: 100px;
+    height: 58px;
+    margin: 0;
+  }
 }
 
 #header-component .lyss-header-logo__image {
@@ -158,6 +168,17 @@
 }
 
 @media screen and (max-width: 769px) {
+  body:not(.lyss-home) #header-component .lyss-header-logo,
+  body:not(.lyss-home) .lyss-preview-header__logo {
+    position: absolute;
+    grid-area: auto;
+    inset-inline-start: 24px;
+    top: 11px;
+    width: 82px;
+    height: 48px;
+    margin: 0;
+  }
+
   #header-component .header__row {
     position: static;
   }
@@ -294,13 +315,7 @@
     font-size: 14px;
   }
 
-  .lyss-mobile-nav__account-component {
-    display: block;
-    width: 100%;
-  }
-
-  .lyss-mobile-nav__account-button,
-  .lyss-mobile-nav__account-component::part(signed-out-avatar) {
+  .lyss-mobile-nav__account-button {
     display: flex;
     box-sizing: border-box;
     width: 100%;
@@ -318,39 +333,12 @@
     text-decoration: none;
   }
 
-  .lyss-mobile-nav__account-component:not(:defined) {
-    display: none;
-  }
-
-  .lyss-mobile-nav__account-component:defined + .lyss-mobile-nav__account-button {
-    display: none;
-  }
-
-  .lyss-mobile-nav__account-button--secondary,
-  .lyss-mobile-nav__account-component--secondary::part(signed-out-avatar) {
-    background: #fff;
-    color: #614d1f;
-  }
-
   .lyss-mobile-nav__account-button:hover,
   .lyss-mobile-nav__account-button:focus-visible,
-  .lyss-mobile-nav__account-button:active,
-  .lyss-mobile-nav__account-component::part(signed-out-avatar):hover,
-  .lyss-mobile-nav__account-component::part(signed-out-avatar):focus-visible,
-  .lyss-mobile-nav__account-component::part(signed-out-avatar):active {
+  .lyss-mobile-nav__account-button:active {
     background: #806b3e;
     color: #fff;
     text-decoration: none;
-  }
-
-  .lyss-mobile-nav__account-button--secondary:hover,
-  .lyss-mobile-nav__account-button--secondary:focus-visible,
-  .lyss-mobile-nav__account-button--secondary:active,
-  .lyss-mobile-nav__account-component--secondary::part(signed-out-avatar):hover,
-  .lyss-mobile-nav__account-component--secondary::part(signed-out-avatar):focus-visible,
-  .lyss-mobile-nav__account-component--secondary::part(signed-out-avatar):active {
-    background: #f1ede8;
-    color: #614d1f;
   }
 
   .lyss-mobile-nav__links {

@@ -63,7 +63,6 @@
         <div
           id=e_3647728_1_179002364158606223
           class="element gpc-blocos_bloco_elemento elemento_imagem gpc-e e_imagem e_3647728_1_179002364158606223 gpr7"
-          {{ hero_art.shopify_attributes }}
         >
           <div
             class="conteudo imagem elemento_imagem c e_imagem"
@@ -87,6 +86,7 @@
         <div
           id=e_3647728_1_179064187545019497
           class="element gpc-blocos_bloco_elemento elemento_imagem gpc-e e_imagem e_3647728_1_179064187545019497 gpr12"
+          {{ hero_art.shopify_attributes }}
         >
           <div class="conteudo imagem elemento_imagem c e_imagem gpr13"><picture>
             {% if hero_logo != blank %}
@@ -157,18 +157,27 @@
           <div
             class="conteudo imagem elemento_imagem c e_imagem"
             style="z-index:15;border-color:var(--g-border-none-color);border-style:var(--g-border-none-style);border-width:var(--g-border-none-width);filter:saturate(0.83) brightness(0.99) contrast(1.1);opacity:1;border-radius:var(--g-border-none-radius)"
-          ><picture>
-            <source media="(max-width: 769px)" srcset="{% if collection_art.settings.mobile_image_1 != blank %}{{ collection_art.settings.mobile_image_1 | image_url: width: 800 }}{% else %}{{ 'lyss-collection-mobile-1.webp' | asset_url }}{% endif %}">
+          ><picture class="lyss-collection-art--desktop">
             {% if collection_art.settings.image != blank %}
               {{ collection_art.settings.image | image_url: width: 2049 | image_tag: class: 'imagem_fundo', alt: collection_art.settings.image.alt }}
             {% else %}
               <img src="{{ 'lyss-image-15.webp' | asset_url }}" alt class=imagem_fundo width=2049 height=1152>
             {% endif %}
+          </picture>
+          <picture class="lyss-collection-art--mobile">
+            {% assign mobile_collection_image = collection_art.settings.mobile_image_1 | default: collection_art.settings.image %}
+            {% if mobile_collection_image != blank %}
+              {{ mobile_collection_image | image_url: width: 800 | image_tag: class: 'imagem_fundo', alt: mobile_collection_image.alt }}
+            {% else %}
+              <img src="{{ 'lyss-collection-mobile-1.webp' | asset_url }}" alt="" class="imagem_fundo" width="323" height="323">
+            {% endif %}
           </picture></div>
         </div>
+        {% if collection_art.settings.mobile_image_2 != blank or collection_art.settings.mobile_image_1 == blank and collection_art.settings.image == blank %}
         <div
           id=e_3647728_1_179064207284379619
           class="element gpc-blocos_bloco_elemento elemento_imagem gpc-e e_imagem e_3647728_1_179064207284379619 gpr33"
+          {{ collection_art.shopify_attributes }}
         >
           <div
             class="conteudo imagem elemento_imagem c e_imagem"
@@ -181,6 +190,7 @@
             {% endif %}
           </picture></div>
         </div>
+        {% endif %}
       </div>
     </div>
     <div
@@ -792,14 +802,14 @@
     },
     {
       "type": "hero_art",
-      "name": "Imagem do início",
+      "name": "Logo do início",
       "limit": 1,
       "settings": [
         {
           "type": "image_picker",
           "id": "image",
-          "label": "Imagem",
-          "info": "Se ficar vazia, usa a logo das configurações do tema ou a imagem original."
+          "label": "Logo",
+          "info": "Logo exibida na página inicial no celular. Se ficar vazia, usa a logo das configurações do tema ou a original."
         }
       ]
     },
@@ -831,13 +841,13 @@
           "type": "image_picker",
           "id": "mobile_image_1",
           "label": "Primeira imagem no celular",
-          "info": "Se ficar vazia, será usada a montagem original para celular."
+          "info": "Se ficar vazia, usa a imagem de computador ou, se não houver imagem escolhida, a montagem original."
         },
         {
           "type": "image_picker",
           "id": "mobile_image_2",
           "label": "Segunda imagem no celular",
-          "info": "Se ficar vazia, será usada a montagem original para celular."
+          "info": "Opcional. A montagem original só aparece se nenhuma imagem personalizada tiver sido escolhida."
         }
       ]
     },

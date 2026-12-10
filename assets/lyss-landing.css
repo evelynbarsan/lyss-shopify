@@ -1380,7 +1380,8 @@ a:hover {
 .gpc-blocos_bloco_elemento.elemento_imagem .conteudo {
   overflow: hidden;
   border: 0px solid #a3bac6;
-  float: left
+  float: left;
+  white-space: normal
 }
 .gpc-blocos_bloco_elemento.elemento_linha_horizontal .conteudo {
   width: 100%;
@@ -2747,17 +2748,28 @@ a:hover {
 }
 
 #b_3647728_1_179063885209621186 :is(.gpr82, .gpr83, .gpr84, .gpr85, .gpr86) .lyss-feature-icon--default {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
   border: 1px solid #eee9df;
   border-radius: 50%;
   background: #fff;
+}
+
+#b_3647728_1_179063885209621186 :is(.gpr82, .gpr83, .gpr84, .gpr85, .gpr86) .lyss-feature-icon--default svg {
+  display: block;
+  width: 70%;
+  height: 70%;
 }
 
 #b_3647728_1_179063885209621186 :is(.gpr82, .gpr83, .gpr84, .gpr85, .gpr86) picture img {
   object-fit: contain;
 }
 
-#b_3647728_1_179063885209621186 :is(.gpr82, .gpr83, .gpr84, .gpr85, .gpr86) .lyss-feature-icon--default img {
-  padding: 15%;
+.gp-page .gpc-e.e_imagem .c .lyss-collection-art--mobile {
+  display: none;
 }
 
 #e_3647728_1_179064187545019497 .c picture img,
@@ -2780,6 +2792,63 @@ a:hover {
   #e_3647728_1_179064187545019497 {
     left: 50%;
     transform: translateX(-50%);
+  }
+
+  #b_3647728_1_179002589237243521 {
+    height: auto;
+  }
+
+  #b_3647728_1_179002589237243521 > .center {
+    display: flex;
+    width: min(100%, 360px);
+    height: auto;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 16px 34px;
+  }
+
+  #b_3647728_1_179002589237243521 > .center > .element {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+  }
+
+  #b_3647728_1_179002589237243521 #e_3647728_1_179002756585740351 {
+    order: 0;
+    width: 54px;
+  }
+
+  #e_3647728_1_179063572783141908 { order: 1; }
+  #e_3647728_1_179063588008845704 { order: 2; }
+  #e_3647728_1_179063627483948551 { order: 3; }
+  #e_3647728_1_179064207284379619 { order: 4; }
+
+  #b_3647728_1_179002589237243521 #e_3647728_1_179002833960221445 {
+    order: 5;
+    height: 47px;
+  }
+
+  #b_3647728_1_179002589237243521 .elemento_imagem .conteudo {
+    height: auto;
+    float: none;
+  }
+
+  #b_3647728_1_179002589237243521 .elemento_imagem .c picture {
+    height: auto;
+  }
+
+  #b_3647728_1_179002589237243521 .elemento_imagem .c picture img {
+    height: auto;
+  }
+
+  .gp-page .gpc-e.e_imagem .c .lyss-collection-art--desktop {
+    display: none;
+  }
+
+  .gp-page .gpc-e.e_imagem .c .lyss-collection-art--mobile {
+    display: block;
   }
 }
 

@@ -4,7 +4,9 @@
     {{ icon | image_url: width: 400 | image_tag: class: 'imagem_fundo', alt: '' }}
   </picture>
 {% else %}
-  <picture class="lyss-feature-icon--default">
-    <img src="{{ 'lyss-feature-check.svg' | asset_url }}" class="imagem_fundo" alt="" width="24" height="24">
-  </picture>
+  <span class="lyss-feature-icon--default" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" focusable="false">
+      <path d="M5 12.5 10 17l9-10" stroke="#bba87e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </span>
 {% endif %}

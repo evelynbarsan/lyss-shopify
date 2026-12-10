@@ -98,7 +98,7 @@
   endif
 
   capture actions
-    render 'header-actions', customer_account_menu: section.settings.customer_account_menu, display_style: section.settings.actions_display_style, section: section
+    render 'header-actions', display_style: section.settings.actions_display_style, section: section
   endcapture
 
   if shop.customer_accounts_enabled
@@ -507,14 +507,7 @@
             <a class="lyss-mobile-nav__account-button" href="{{ routes.account_url }}">Minha conta</a>
           {% else %}
             <p>Faça seu login ou cadastro</p>
-            <shopify-account class="lyss-mobile-nav__account-component" menu="{{ section.settings.customer_account_menu | escape }}">
-              <span slot="signed-out-avatar">Entrar</span>
-            </shopify-account>
             <a class="lyss-mobile-nav__account-button" href="{{ routes.account_login_url }}">Entrar</a>
-            <shopify-account class="lyss-mobile-nav__account-component lyss-mobile-nav__account-component--secondary" menu="{{ section.settings.customer_account_menu | escape }}">
-              <span slot="signed-out-avatar">Cadastrar</span>
-            </shopify-account>
-            <a class="lyss-mobile-nav__account-button lyss-mobile-nav__account-button--secondary" href="{{ routes.account_register_url }}">Cadastrar</a>
           {% endif %}
         {% endif %}
       </div>
@@ -950,7 +943,7 @@
         grid-area: leftB;
       }
 
-      &:not(:has(shopify-account)) .search-action {
+      &:not(:has(.account-button--enabled)) .search-action {
         grid-area: rightA;
       }
 
@@ -994,7 +987,7 @@
       grid-area: leftB;
     }
 
-    &:not(:has(shopify-account)) .search-action {
+    &:not(:has(.account-button--enabled)) .search-action {
       grid-area: rightA;
     }
 
@@ -1382,12 +1375,6 @@
     {
       "type": "paragraph",
       "content": "t:content.manage_customer_accounts"
-    },
-    {
-      "type": "link_list",
-      "id": "customer_account_menu",
-      "label": "t:settings.customer_account_menu",
-      "default": "customer-account-main-menu"
     },
     {
       "type": "header",
