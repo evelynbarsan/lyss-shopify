@@ -64,12 +64,6 @@
         {% when 'social' %}
           <div class="lyss-footer__column" {{ block.shopify_attributes }}>
             <h2>{{ block.settings.heading | escape }}</h2>
-            {% if block.settings.show_whatsapp and whatsapp_number != blank %}
-              <a class="lyss-footer__whatsapp" href="https://wa.me/{{ whatsapp_number | escape }}" target="_blank" rel="noopener noreferrer" aria-label="{{ block.settings.whatsapp_label | escape }}: {{ section.settings.whatsapp_number | escape }}">
-                <svg class="lyss-footer__social-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false">{% render 'icon', icon: 'whatsapp' %}</svg>
-                <span>{{ section.settings.whatsapp_number | escape }}</span>
-              </a>
-            {% endif %}
             {% capture social_links %}
               {% if block.settings.show_instagram %}
                 {% if block.settings.instagram_url != blank %}
@@ -84,8 +78,9 @@
               {% endif %}
               {% if block.settings.show_google %}
                 {% capture google_icon %}
-                  <svg class="lyss-footer__social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false">
-                    <path d="M19.5 7A9 9 0 1 0 21 12h-9" />
+                  <svg class="lyss-footer__social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="10" stroke-width="1.5" />
+                    <path d="M16 9a5 5 0 1 0 1 3h-5" stroke-width="2" />
                   </svg>
                 {% endcapture %}
                 {% if block.settings.google_url != blank %}
@@ -96,8 +91,25 @@
               {% endif %}
             {% endcapture %}
             {% assign social_links = social_links | strip %}
-            {% if social_links != blank %}
-              <div class="lyss-footer__social-links">{{ social_links }}</div>
+            {% assign show_whatsapp = false %}
+            {% if block.settings.show_whatsapp and whatsapp_number != blank %}
+              {% assign show_whatsapp = true %}
+            {% endif %}
+            {% if show_whatsapp or social_links != blank %}
+              <div class="lyss-footer__contact">
+                {% if show_whatsapp %}
+                  <a class="lyss-footer__whatsapp" href="https://wa.me/{{ whatsapp_number | escape }}" target="_blank" rel="noopener noreferrer" aria-label="{{ block.settings.whatsapp_label | escape }}: {{ section.settings.whatsapp_number | escape }}">
+                    <svg class="lyss-footer__social-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false">{% render 'icon', icon: 'whatsapp' %}</svg>
+                    <span>{{ section.settings.whatsapp_number | escape }}</span>
+                  </a>
+                  {% if social_links != blank %}
+                    <span class="lyss-footer__contact-divider" aria-hidden="true"></span>
+                  {% endif %}
+                {% endif %}
+                {% if social_links != blank %}
+                  <div class="lyss-footer__social-links">{{ social_links }}</div>
+                {% endif %}
+              </div>
             {% endif %}
           </div>
         {% when 'copyright' %}
@@ -123,7 +135,7 @@
     margin: 0 auto;
     padding: 48px clamp(24px, 5vw, 72px) 24px;
     display: grid;
-    grid-template-columns: 1.3fr 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(270px, 2fr);
     gap: 32px;
   }
 
@@ -169,6 +181,7 @@
     text-decoration: underline;
   }
 
+  .lyss-footer__contact,
   .lyss-footer__whatsapp,
   .lyss-footer__social-links {
     display: flex;
@@ -176,12 +189,24 @@
     gap: 8px;
   }
 
+  .lyss-footer__contact {
+    flex-wrap: wrap;
+  }
+
   .lyss-footer__whatsapp {
     min-height: 44px;
+    white-space: nowrap;
   }
 
   .lyss-footer__social-links {
-    gap: 16px;
+    gap: 0;
+  }
+
+  .lyss-footer__contact-divider {
+    width: 1px;
+    height: 24px;
+    background: currentColor;
+    flex: 0 0 1px;
   }
 
   .lyss-footer__social-link {
@@ -190,10 +215,6 @@
     justify-content: center;
     min-width: 44px;
     min-height: 44px;
-  }
-
-  .lyss-footer__social-link--unset {
-    opacity: 0.5;
   }
 
   .lyss-footer__social-icon {
@@ -221,6 +242,11 @@
 
     .lyss-footer__column {
       align-items: center;
+      width: 100%;
+    }
+
+    .lyss-footer__contact {
+      justify-content: center;
     }
 
     .lyss-footer__brand a {
