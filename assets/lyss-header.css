@@ -80,9 +80,8 @@
   background: #615b58;
 }
 
-.lyss-solid-header #header-component:not([transparent]) .header__row--top,
 .lyss-solid-header #header-component:not([transparent]) .lyss-mobile-menu {
-  background: #615b58;
+  background: var(--color-background-top-row);
 }
 
 @media screen and (min-width: 770px) {

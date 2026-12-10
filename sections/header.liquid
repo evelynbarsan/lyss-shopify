@@ -209,6 +209,16 @@
   assign top_row_color = section.settings.background_color_top
   assign bottom_row_color = section.settings.background_color_bottom
 
+  if transparent == blank
+    if template.name == 'collection'
+      assign top_row_color = section.settings.lyss_solid_header_color
+    elsif template.name == 'page'
+      if page.handle == 'sobre-a-lyss' or page.handle == 'trocas-e-devolucoes' or page.handle == 'privacidade-e-cookies'
+        assign top_row_color = section.settings.lyss_solid_header_color
+      endif
+    endif
+  endif
+
   if top_row_color != blank and top_row_color.alpha != 1
     assign top_transparent = true
   endif
@@ -336,7 +346,7 @@
 <header-component
   id="header-component"
   class="{{ class }}"
-  data-theme-color="rgb({{ section.settings.background_color_top.rgb | default: settings.page_background_color.rgb }})"
+  data-theme-color="rgb({{ top_row_color.rgb | default: settings.page_background_color.rgb }})"
   data-bubble-style="{{ section.settings.bubble_style }}"
   {% if transparent %}
     transparent="{{ transparent }}"
@@ -356,7 +366,7 @@
     data-header-rows="single"
   {% endif %}
   style="
-    --color-background-top-row: rgba({{ section.settings.background_color_top.rgba | default: settings.page_background_color.rgba }});
+    --color-background-top-row: rgba({{ top_row_color.rgba | default: settings.page_background_color.rgba }});
     --color-background-bottom-row: rgba({{ section.settings.background_color_bottom.rgba | default: settings.page_background_color.rgba }});
     {% if transparent and text_color_transparent != blank %}
       --color-transparent-text: {{ text_color_transparent }};
@@ -1749,6 +1759,12 @@
       "id": "background_color_top",
       "label": "t:settings.top_row_background",
       "placeholder": "t:settings.default"
+    },
+    {
+      "type": "color",
+      "id": "lyss_solid_header_color",
+      "label": "Fundo do cabeçalho nas páginas Lyss",
+      "default": "#615b58"
     },
     {
       "type": "color",
