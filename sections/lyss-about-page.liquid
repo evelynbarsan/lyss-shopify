@@ -1,9 +1,15 @@
 {% if page.handle == 'sobre-a-lyss' %}
   <div class="lyss-about">
     {% for block in section.blocks %}
+      {% capture block_style %}
+        {% if block.settings.background_color != blank %}--lyss-block-background: {{ block.settings.background_color }};{% endif %}
+        {% if block.settings.text_color != blank %}--lyss-block-color: {{ block.settings.text_color }};{% endif %}
+        {% if block.settings.body_font != 'default' and block.settings.body_font != blank %}--lyss-block-font: var(--font-{{ block.settings.body_font }}--family);{% endif %}
+        {% if block.settings.heading_font != 'default' and block.settings.heading_font != blank %}--lyss-block-heading-font: var(--font-{{ block.settings.heading_font }}--family);{% endif %}
+      {% endcapture %}
       {% case block.type %}
         {% when 'intro' %}
-          <section class="lyss-about__intro lyss-about__inset" {{ block.shopify_attributes }}>
+          <section class="lyss-about__intro lyss-about__inset" style="{{ block_style | strip }}" {{ block.shopify_attributes }}>
             <div class="lyss-about__intro-copy">
               {% if block.settings.eyebrow != blank %}<p class="lyss-about__eyebrow">{{ block.settings.eyebrow | escape }}</p>{% endif %}
               <h1>{{ block.settings.heading | escape }}</h1>
@@ -21,7 +27,7 @@
             </div>
           </section>
         {% when 'story' %}
-          <section class="lyss-about__story lyss-about__inset" {{ block.shopify_attributes }}>
+          <section class="lyss-about__story lyss-about__inset" style="{{ block_style | strip }}" {{ block.shopify_attributes }}>
             <div>
               {% if block.settings.eyebrow != blank %}<p class="lyss-about__eyebrow">{{ block.settings.eyebrow | escape }}</p>{% endif %}
               <h2>{{ block.settings.heading | escape }}</h2>
@@ -29,13 +35,13 @@
             <div class="lyss-about__story-copy rte">{{ page.content }}</div>
           </section>
         {% when 'purpose' %}
-          <section class="lyss-about__purpose" {{ block.shopify_attributes }}>
+          <section class="lyss-about__purpose" style="{{ block_style | strip }}" {{ block.shopify_attributes }}>
             {% if block.settings.eyebrow != blank %}<p class="lyss-about__eyebrow">{{ block.settings.eyebrow | escape }}</p>{% endif %}
             <h2>{{ block.settings.heading | escape }}</h2>
             {% if block.settings.text != blank %}<div>{{ block.settings.text }}</div>{% endif %}
           </section>
         {% when 'values' %}
-          <section class="lyss-about__values lyss-about__inset" {{ block.shopify_attributes }}>
+          <section class="lyss-about__values lyss-about__inset" style="{{ block_style | strip }}" {{ block.shopify_attributes }}>
             {% if block.settings.eyebrow != blank %}<p class="lyss-about__eyebrow">{{ block.settings.eyebrow | escape }}</p>{% endif %}
             <h2>{{ block.settings.heading | escape }}</h2>
             <div class="lyss-about__value-grid">
@@ -46,7 +52,7 @@
             </div>
           </section>
         {% when 'invitation' %}
-          <section class="lyss-about__invitation lyss-about__inset" {{ block.shopify_attributes }}>
+          <section class="lyss-about__invitation lyss-about__inset" style="{{ block_style | strip }}" {{ block.shopify_attributes }}>
             <div>
               {% if block.settings.eyebrow != blank %}<p class="lyss-about__eyebrow">{{ block.settings.eyebrow | escape }}</p>{% endif %}
               <h2>{{ block.settings.heading | escape }}</h2>
@@ -71,10 +77,15 @@
     line-height: 1.65;
   }
   .lyss-about__inset { padding: clamp(40px, 6vw, 88px); }
+  .lyss-about section {
+    background-color: var(--lyss-block-background, transparent);
+    color: var(--lyss-block-color, inherit);
+    font-family: var(--lyss-block-font, inherit);
+  }
   .lyss-about h1, .lyss-about h2 {
     margin: 0;
     color: inherit;
-    font-family: Georgia, serif;
+    font-family: var(--lyss-block-heading-font, Georgia, serif);
     font-weight: 400;
     letter-spacing: -0.035em;
     line-height: 1.1;
@@ -83,7 +94,7 @@
   .lyss-about h2 { font-size: clamp(32px, 3.5vw, 48px); }
   .lyss-about p { margin: 0 0 1em; }
   .lyss-about__eyebrow {
-    color: #8b6d38;
+    color: var(--lyss-block-color, #8b6d38);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.16em;
@@ -101,7 +112,7 @@
     gap: 24px;
     padding: 8px 0;
     border-bottom: 1px solid currentColor;
-    color: #614d1f;
+    color: var(--lyss-block-color, #614d1f);
     font-size: 14px;
     text-decoration: none;
   }
@@ -115,13 +126,13 @@
   }
   .lyss-about__story-copy { max-width: 600px; }
   .lyss-about__story-copy p:first-child { margin-top: 0; }
-  .lyss-about__purpose {
+  .lyss-about .lyss-about__purpose {
     padding: clamp(56px, 7vw, 100px) 24px;
-    background: #614d1f;
-    color: #fff;
+    background: var(--lyss-block-background, #614d1f);
+    color: var(--lyss-block-color, #fff);
     text-align: center;
   }
-  .lyss-about__purpose .lyss-about__eyebrow { color: #eee3cb; }
+  .lyss-about__purpose .lyss-about__eyebrow { color: var(--lyss-block-color, #eee3cb); }
   .lyss-about__purpose > div { max-width: 560px; margin: 22px auto 0; }
   .lyss-about__values h2 { max-width: 650px; }
   .lyss-about__value-grid {
@@ -136,7 +147,7 @@
     padding: 28px;
     border-right: 1px solid #ded7c9;
     border-bottom: 1px solid #ded7c9;
-    font-family: Georgia, serif;
+    font-family: var(--lyss-block-heading-font, Georgia, serif);
     font-size: 20px;
   }
   .lyss-about__invitation {
@@ -184,7 +195,11 @@
         { "type": "richtext", "id": "text", "label": "Texto", "default": "<p>Peças pensadas para unir personalidade e elegância em cada momento da sua jornada.</p>" },
         { "type": "image_picker", "id": "image", "label": "Imagem" },
         { "type": "text", "id": "link_label", "label": "Texto do link", "default": "Conheça a coleção" },
-        { "type": "url", "id": "link", "label": "Destino do link", "default": "/collections/all" }
+        { "type": "url", "id": "link", "label": "Destino do link", "default": "/collections/all" },
+        { "type": "color", "id": "background_color", "label": "Cor de fundo" },
+        { "type": "color", "id": "text_color", "label": "Cor dos textos" },
+        { "type": "select", "id": "body_font", "label": "Fonte dos textos", "default": "default", "options": [{"value":"default","label":"Padrão"},{"value":"body","label":"Corpo"},{"value":"heading","label":"Título"},{"value":"subheading","label":"Subtítulo"},{"value":"accent","label":"Destaque"}] },
+        { "type": "select", "id": "heading_font", "label": "Fonte dos títulos", "default": "default", "options": [{"value":"default","label":"Padrão"},{"value":"body","label":"Corpo"},{"value":"heading","label":"Título"},{"value":"subheading","label":"Subtítulo"},{"value":"accent","label":"Destaque"}] }
       ]
     },
     {
@@ -193,7 +208,11 @@
       "limit": 1,
       "settings": [
         { "type": "text", "id": "eyebrow", "label": "Chamada", "default": "Nossa história" },
-        { "type": "text", "id": "heading", "label": "Título", "default": "Feita para quem cuida." }
+        { "type": "text", "id": "heading", "label": "Título", "default": "Feita para quem cuida." },
+        { "type": "color", "id": "background_color", "label": "Cor de fundo" },
+        { "type": "color", "id": "text_color", "label": "Cor dos textos" },
+        { "type": "select", "id": "body_font", "label": "Fonte dos textos", "default": "default", "options": [{"value":"default","label":"Padrão"},{"value":"body","label":"Corpo"},{"value":"heading","label":"Título"},{"value":"subheading","label":"Subtítulo"},{"value":"accent","label":"Destaque"}] },
+        { "type": "select", "id": "heading_font", "label": "Fonte dos títulos", "default": "default", "options": [{"value":"default","label":"Padrão"},{"value":"body","label":"Corpo"},{"value":"heading","label":"Título"},{"value":"subheading","label":"Subtítulo"},{"value":"accent","label":"Destaque"}] }
       ]
     },
     {
@@ -202,7 +221,11 @@
       "settings": [
         { "type": "text", "id": "eyebrow", "label": "Chamada", "default": "O que nos inspira" },
         { "type": "text", "id": "heading", "label": "Título", "default": "Vista sua essência." },
-        { "type": "richtext", "id": "text", "label": "Texto", "default": "<p>Para jornadas cheias de significado, peças que acompanham você com estilo e personalidade.</p>" }
+        { "type": "richtext", "id": "text", "label": "Texto", "default": "<p>Para jornadas cheias de significado, peças que acompanham você com estilo e personalidade.</p>" },
+        { "type": "color", "id": "background_color", "label": "Cor de fundo" },
+        { "type": "color", "id": "text_color", "label": "Cor dos textos" },
+        { "type": "select", "id": "body_font", "label": "Fonte dos textos", "default": "default", "options": [{"value":"default","label":"Padrão"},{"value":"body","label":"Corpo"},{"value":"heading","label":"Título"},{"value":"subheading","label":"Subtítulo"},{"value":"accent","label":"Destaque"}] },
+        { "type": "select", "id": "heading_font", "label": "Fonte dos títulos", "default": "default", "options": [{"value":"default","label":"Padrão"},{"value":"body","label":"Corpo"},{"value":"heading","label":"Título"},{"value":"subheading","label":"Subtítulo"},{"value":"accent","label":"Destaque"}] }
       ]
     },
     {
@@ -214,7 +237,11 @@
         { "type": "text", "id": "value_1", "label": "Valor 1", "default": "Cuidado" },
         { "type": "text", "id": "value_2", "label": "Valor 2", "default": "Personalidade" },
         { "type": "text", "id": "value_3", "label": "Valor 3", "default": "Elegância" },
-        { "type": "text", "id": "value_4", "label": "Valor 4", "default": "Confiança" }
+        { "type": "text", "id": "value_4", "label": "Valor 4", "default": "Confiança" },
+        { "type": "color", "id": "background_color", "label": "Cor de fundo" },
+        { "type": "color", "id": "text_color", "label": "Cor dos textos" },
+        { "type": "select", "id": "body_font", "label": "Fonte dos textos", "default": "default", "options": [{"value":"default","label":"Padrão"},{"value":"body","label":"Corpo"},{"value":"heading","label":"Título"},{"value":"subheading","label":"Subtítulo"},{"value":"accent","label":"Destaque"}] },
+        { "type": "select", "id": "heading_font", "label": "Fonte dos títulos", "default": "default", "options": [{"value":"default","label":"Padrão"},{"value":"body","label":"Corpo"},{"value":"heading","label":"Título"},{"value":"subheading","label":"Subtítulo"},{"value":"accent","label":"Destaque"}] }
       ]
     },
     {
@@ -224,7 +251,11 @@
         { "type": "text", "id": "eyebrow", "label": "Chamada", "default": "Essa história também é sua" },
         { "type": "text", "id": "heading", "label": "Título", "default": "Vamos continuar juntas?" },
         { "type": "text", "id": "link_label", "label": "Texto do botão", "default": "Explore a coleção" },
-        { "type": "url", "id": "link", "label": "Destino do botão", "default": "/collections/all" }
+        { "type": "url", "id": "link", "label": "Destino do botão", "default": "/collections/all" },
+        { "type": "color", "id": "background_color", "label": "Cor de fundo" },
+        { "type": "color", "id": "text_color", "label": "Cor dos textos" },
+        { "type": "select", "id": "body_font", "label": "Fonte dos textos", "default": "default", "options": [{"value":"default","label":"Padrão"},{"value":"body","label":"Corpo"},{"value":"heading","label":"Título"},{"value":"subheading","label":"Subtítulo"},{"value":"accent","label":"Destaque"}] },
+        { "type": "select", "id": "heading_font", "label": "Fonte dos títulos", "default": "default", "options": [{"value":"default","label":"Padrão"},{"value":"body","label":"Corpo"},{"value":"heading","label":"Título"},{"value":"subheading","label":"Subtítulo"},{"value":"accent","label":"Destaque"}] }
       ]
     }
   ]

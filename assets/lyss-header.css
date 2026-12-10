@@ -104,7 +104,7 @@
     margin: 0;
   }
 
-  .lyss-solid-header #header-component .lyss-header-logo {
+  body.lyss-solid-header #header-component .lyss-header-logo {
     top: calc((var(--lyss-solid-header-height, 100px) - 58px) / 2);
   }
 }
