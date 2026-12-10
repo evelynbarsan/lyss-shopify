@@ -5,7 +5,11 @@
     {% for block in section.blocks %}
       {% case block.type %}
         {% when 'logo' %}
-          <div class="lyss-footer__brand" {{ block.shopify_attributes }}>
+          <div
+            class="lyss-footer__brand"
+            style="--lyss-footer-logo-width: {{ block.settings.width }}px; --lyss-footer-logo-width-mobile: {{ block.settings.width_mobile }}px;"
+            {{ block.shopify_attributes }}
+          >
             <a href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} - início">
               {% if block.settings.image != blank %}
                 {{ block.settings.image | image_url: width: 600 | image_tag: class: 'lyss-footer__logo', alt: shop.name }}
@@ -30,7 +34,9 @@
               assign policy_url = shop.refund_policy.url
             endif
             assign show_pages = false
-            if policy_url != blank or request.design_mode
+            if block.settings.show_policy and policy_url != blank
+              assign show_pages = true
+            elsif request.design_mode
               assign show_pages = true
             elsif block.settings.show_about and about_url != blank
               assign show_pages = true
@@ -46,28 +52,34 @@
                   <span>Selecione a página Sobre nós.</span>
                 {% endif %}
               {% endif %}
-              {% if policy_url != blank %}
-                <a href="{{ policy_url }}">{{ block.settings.policy_label | escape }}</a>
-              {% elsif request.design_mode %}
-                <span>Selecione a página de trocas e devoluções.</span>
+              {% if block.settings.show_policy %}
+                {% if policy_url != blank %}
+                  <a href="{{ policy_url }}">{{ block.settings.policy_label | escape }}</a>
+                {% elsif request.design_mode %}
+                  <span>Selecione a página de trocas e devoluções.</span>
+                {% endif %}
               {% endif %}
             </nav>
           {% endif %}
         {% when 'social' %}
           <div class="lyss-footer__column" {{ block.shopify_attributes }}>
             <h2>{{ block.settings.heading | escape }}</h2>
-            {% if whatsapp_number != blank %}
-              <a href="https://wa.me/{{ whatsapp_number | escape }}" target="_blank" rel="noopener noreferrer">WhatsApp: {{ section.settings.whatsapp_number | escape }}</a>
+            {% if block.settings.show_whatsapp and whatsapp_number != blank %}
+              <a href="https://wa.me/{{ whatsapp_number | escape }}" target="_blank" rel="noopener noreferrer">{{ block.settings.whatsapp_label | escape }}: {{ section.settings.whatsapp_number | escape }}</a>
             {% endif %}
-            {% if block.settings.instagram_url != blank %}
-              <a href="{{ block.settings.instagram_url }}" target="_blank" rel="noopener noreferrer">Instagram</a>
-            {% elsif request.design_mode %}
-              <span>Adicione o link do Instagram.</span>
+            {% if block.settings.show_instagram %}
+              {% if block.settings.instagram_url != blank %}
+                <a href="{{ block.settings.instagram_url }}" target="_blank" rel="noopener noreferrer">{{ block.settings.instagram_label | escape }}</a>
+              {% elsif request.design_mode %}
+                <span>Adicione o link do Instagram.</span>
+              {% endif %}
             {% endif %}
-            {% if block.settings.google_url != blank %}
-              <a href="{{ block.settings.google_url }}" target="_blank" rel="noopener noreferrer">{{ block.settings.google_label | escape }}</a>
-            {% elsif request.design_mode %}
-              <span>Adicione o link de avaliações do Google.</span>
+            {% if block.settings.show_google %}
+              {% if block.settings.google_url != blank %}
+                <a href="{{ block.settings.google_url }}" target="_blank" rel="noopener noreferrer">{{ block.settings.google_label | escape }}</a>
+              {% elsif request.design_mode %}
+                <span>Adicione o link de avaliações do Google.</span>
+              {% endif %}
             {% endif %}
           </div>
         {% when 'copyright' %}
@@ -100,7 +112,7 @@
 
   .lyss-footer__brand a {
     display: block;
-    max-width: 120px;
+    max-width: var(--lyss-footer-logo-width);
     width: 100%;
   }
 
@@ -158,6 +170,7 @@
 
     .lyss-footer__brand a {
       margin: 0 auto;
+      max-width: var(--lyss-footer-logo-width-mobile);
     }
 
     .lyss-footer__copyright {
@@ -190,6 +203,26 @@
           "id": "image",
           "label": "Logo do rodapé",
           "info": "Se estiver vazia, usa a logo do tema ou a logo original da Lyss."
+        },
+        {
+          "type": "range",
+          "id": "width",
+          "label": "Largura da logo no computador",
+          "min": 60,
+          "max": 300,
+          "step": 10,
+          "unit": "px",
+          "default": 120
+        },
+        {
+          "type": "range",
+          "id": "width_mobile",
+          "label": "Largura da logo no celular",
+          "min": 60,
+          "max": 300,
+          "step": 10,
+          "unit": "px",
+          "default": 120
         }
       ]
     },
@@ -202,6 +235,7 @@
         { "type": "checkbox", "id": "show_about", "label": "Exibir Sobre nós", "default": false },
         { "type": "text", "id": "about_label", "label": "Texto do link Sobre nós", "default": "Sobre nós" },
         { "type": "url", "id": "about_link", "label": "Página Sobre nós" },
+        { "type": "checkbox", "id": "show_policy", "label": "Exibir trocas e devoluções", "default": true },
         { "type": "text", "id": "policy_label", "label": "Texto do link de trocas", "default": "Trocas e devoluções" },
         { "type": "url", "id": "policy_link", "label": "Página de trocas e devoluções" },
         { "type": "paragraph", "content": "Crie as páginas no admin da Shopify e selecione seus links aqui. A política da loja será usada se não houver uma página selecionada." }
@@ -213,7 +247,12 @@
       "limit": 1,
       "settings": [
         { "type": "text", "id": "heading", "label": "Título", "default": "Fale com a gente" },
+        { "type": "checkbox", "id": "show_whatsapp", "label": "Exibir WhatsApp", "default": true },
+        { "type": "text", "id": "whatsapp_label", "label": "Texto do WhatsApp", "default": "WhatsApp" },
+        { "type": "checkbox", "id": "show_instagram", "label": "Exibir Instagram", "default": true },
+        { "type": "text", "id": "instagram_label", "label": "Texto do Instagram", "default": "Instagram" },
         { "type": "url", "id": "instagram_url", "label": "Link do Instagram" },
+        { "type": "checkbox", "id": "show_google", "label": "Exibir Google", "default": true },
         { "type": "url", "id": "google_url", "label": "Link de avaliações do Google" },
         { "type": "text", "id": "google_label", "label": "Texto do link do Google", "default": "Avalie no Google" }
       ]
