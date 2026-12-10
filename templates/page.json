@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -18,6 +27,7 @@
             "letter_spacing": "normal",
             "case": "none",
             "wrap": "pretty",
+            "text_color": "",
             "background": false,
             "background_color": "#00000026",
             "corner_radius": 0,
@@ -30,7 +40,9 @@
         },
         "page-content": {
           "type": "page-content",
-          "settings": {},
+          "settings": {
+            "text_color": ""
+          },
           "blocks": {}
         }
       },
@@ -47,22 +59,96 @@
       }
     },
     "lyss_about": {
-        "type": "lyss-about-page",
-        "name": "Sobre a Lyss",
-        "blocks": {
-          "intro": { "type": "intro", "settings": {} },
-          "story": { "type": "story", "settings": {} },
-          "purpose": { "type": "purpose", "settings": {} },
-          "values": { "type": "values", "settings": {} },
-          "invitation": { "type": "invitation", "settings": {} }
+      "type": "lyss-about-page",
+      "blocks": {
+        "intro": {
+          "type": "intro",
+          "settings": {
+            "eyebrow": "O universo Lyss",
+            "heading": "Estilo para acompanhar sua história.",
+            "text": "<p>Peças pensadas para unir personalidade e elegância em cada momento da sua jornada.</p>",
+            "link_label": "Conheça a coleção",
+            "link": "shopify://collections/all",
+            "background_color": "",
+            "text_color": "",
+            "body_font": "default",
+            "heading_font": "default"
+          }
         },
-        "block_order": ["intro", "story", "purpose", "values", "invitation"],
-        "settings": {}
+        "story": {
+          "type": "story",
+          "settings": {
+            "eyebrow": "Nossa história",
+            "heading": "Feita para quem cuida.",
+            "background_color": "",
+            "text_color": "",
+            "body_font": "default",
+            "heading_font": "default"
+          }
+        },
+        "purpose": {
+          "type": "purpose",
+          "settings": {
+            "eyebrow": "O que nos inspira",
+            "heading": "Vista sua essência.",
+            "text": "<p>Para jornadas cheias de significado, peças que acompanham você com estilo e personalidade.</p>",
+            "background_color": "#614D1F",
+            "text_color": "",
+            "body_font": "default",
+            "heading_font": "default"
+          }
+        },
+        "values": {
+          "type": "values",
+          "settings": {
+            "eyebrow": "Nossa essência",
+            "heading": "O que nos inspira todos os dias.",
+            "value_1": "Cuidado",
+            "value_2": "Personalidade",
+            "value_3": "Elegância",
+            "value_4": "Confiança",
+            "background_color": "",
+            "text_color": "",
+            "body_font": "default",
+            "heading_font": "default"
+          }
+        },
+        "invitation": {
+          "type": "invitation",
+          "settings": {
+            "eyebrow": "Essa história também é sua",
+            "heading": "Vamos continuar juntas?",
+            "link_label": "Explore a coleção",
+            "link": "shopify://collections/all",
+            "background_color": "",
+            "text_color": "",
+            "body_font": "default",
+            "heading_font": "default"
+          }
+        }
+      },
+      "block_order": [
+        "intro",
+        "story",
+        "purpose",
+        "values",
+        "invitation"
+      ],
+      "name": "Sobre a Lyss",
+      "settings": {}
     },
     "lyss_legal": {
-        "type": "lyss-legal-page",
-        "name": "Páginas de políticas",
-        "settings": {}
+      "type": "lyss-legal-page",
+      "name": "Páginas de políticas",
+      "settings": {
+        "eyebrow": "Informações Lyss",
+        "intro": "",
+        "background_color": "",
+        "header_color": "",
+        "text_color": "",
+        "body_font": "default",
+        "heading_font": "default"
+      }
     }
   },
   "order": [

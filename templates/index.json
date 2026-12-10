@@ -1,24 +1,65 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
       "type": "landing-page",
       "blocks": {
-        "hero_bg": { "type": "hero_background", "settings": {} },
-        "hero_art": { "type": "hero_art", "settings": {} },
-        "collection_bg": { "type": "collection_background", "settings": {} },
-        "collection_art": { "type": "collection_art", "settings": {} },
-        "audience_bg": { "type": "audience_background", "settings": {} },
+        "hero_bg": {
+          "type": "hero_background",
+          "settings": {}
+        },
+        "hero_art": {
+          "type": "hero_art",
+          "settings": {}
+        },
+        "collection_bg": {
+          "type": "collection_background",
+          "settings": {}
+        },
+        "collection_art": {
+          "type": "collection_art",
+          "settings": {}
+        },
+        "audience_bg": {
+          "type": "audience_background",
+          "settings": {}
+        },
         "audience_1": {
           "type": "audience_item",
-          "settings": { "title": "Turmas de faculdade da área da saúde" }
+          "settings": {
+            "title": "Turmas de faculdade da área da saúde"
+          }
         },
-        "audience_2": { "type": "audience_item", "settings": { "title": "Clínicas médicas" } },
-        "audience_3": { "type": "audience_item", "settings": { "title": "Clínicas veterinárias" } },
+        "audience_2": {
+          "type": "audience_item",
+          "settings": {
+            "title": "Clínicas médicas"
+          }
+        },
+        "audience_3": {
+          "type": "audience_item",
+          "settings": {
+            "title": "Clínicas veterinárias"
+          }
+        },
         "audience_4": {
           "type": "audience_item",
-          "settings": { "title": "Clínicas de estética e beleza" }
+          "settings": {
+            "title": "Clínicas de estética e beleza"
+          }
         },
-        "feature_pattern": { "type": "feature_pattern", "settings": {} },
+        "feature_pattern": {
+          "type": "feature_pattern",
+          "settings": {}
+        },
         "benefit_1": {
           "type": "benefit_item",
           "settings": {
@@ -75,14 +116,52 @@
             "description": "Aprovado o orçamento, sua encomenda entra em produção."
           }
         },
-        "gallery_1": { "type": "gallery_image", "settings": {} },
-        "gallery_2": { "type": "gallery_image", "settings": {} },
-        "gallery_3": { "type": "gallery_image", "settings": {} },
-        "gallery_4": { "type": "gallery_image", "settings": {} },
-        "gallery_5": { "type": "gallery_image", "settings": {} },
-        "gallery_6": { "type": "gallery_image", "settings": {} },
-        "gallery_7": { "type": "gallery_image", "settings": {} },
-        "cta_art": { "type": "cta_art", "settings": {} }
+        "gallery_1": {
+          "type": "gallery_image",
+          "settings": {
+            "original_image": "auto"
+          }
+        },
+        "gallery_2": {
+          "type": "gallery_image",
+          "settings": {
+            "original_image": "auto"
+          }
+        },
+        "gallery_3": {
+          "type": "gallery_image",
+          "settings": {
+            "original_image": "auto"
+          }
+        },
+        "gallery_4": {
+          "type": "gallery_image",
+          "settings": {
+            "original_image": "auto"
+          }
+        },
+        "gallery_5": {
+          "type": "gallery_image",
+          "settings": {
+            "original_image": "auto"
+          }
+        },
+        "gallery_6": {
+          "type": "gallery_image",
+          "settings": {
+            "original_image": "auto"
+          }
+        },
+        "gallery_7": {
+          "type": "gallery_image",
+          "settings": {
+            "original_image": "auto"
+          }
+        },
+        "cta_art": {
+          "type": "cta_art",
+          "settings": {}
+        }
       },
       "block_order": [
         "hero_bg",
@@ -112,7 +191,26 @@
         "gallery_7",
         "cta_art"
       ],
-      "settings": {}
+      "settings": {
+        "hero_heading": "Estilo e atitude para quem veste a própria profissão.",
+        "hero_heading_font": "original",
+        "hero_subheading": "Peças com modelagem moderna, feitas para quem trabalha com presença.",
+        "hero_button_label": "Quero fazer meu orçamento",
+        "hero_button_url": "",
+        "collection_heading": "Conheça a coleção.",
+        "collection_subheading": "Modelos, cores e detalhes para todos os estilos.",
+        "collection_button_label": "Quero ver os modelos",
+        "collection_button_url": "",
+        "audience_heading": "Feito para quem representa a profissão com estilo.",
+        "audience_button_label": "Quero ver os modelos",
+        "audience_button_url": "",
+        "features_heading": "Por que escolher a Lyss Jalecos",
+        "steps_heading": "Como funciona o seu pedido?",
+        "cta_heading": "Vista-se com estilo.",
+        "cta_body": "Fale agora com a Lyss Jalecos e garanta o jaleco ou scrub da sua turma ou clínica. Condições especiais também para pedidos em atacado.",
+        "cta_button_label": "Quero fazer meu pedido",
+        "cta_button_url": ""
+      }
     }
   },
   "order": [
