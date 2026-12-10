@@ -7,10 +7,8 @@
 {%- assign collection_art = section.blocks | where: 'type', 'collection_art' | first -%}
 {%- assign audience_background = section.blocks | where: 'type', 'audience_background' | first -%}
 {%- assign cta_art = section.blocks | where: 'type', 'cta_art' | first -%}
-{%- assign final_art = section.blocks | where: 'type', 'final_art' | first -%}
 {%- assign feature_pattern = section.blocks | where: 'type', 'feature_pattern' | first -%}
 {%- assign hero_logo = hero_art.settings.image | default: settings.logo -%}
-{%- assign final_logo = final_art.settings.image | default: settings.logo -%}
 {%- assign audience_items = section.blocks | where: 'type', 'audience_item' -%}
 {%- assign benefit_items = section.blocks | where: 'type', 'benefit_item' -%}
 {%- assign step_items = section.blocks | where: 'type', 'step_item' -%}
@@ -647,27 +645,6 @@
         </div>
       </div>
     </div>
-    <div id=b_3647728_1_179003179913333066 class="block gpc-b gpr125">
-      <div class=overlay style=background:var(--g-color-card);opacity:0></div>
-      <div class="center centralizar">
-        <div
-          id=e_3647728_1_179003181372266611
-          class="element gpc-blocos_bloco_elemento elemento_imagem gpc-e e_imagem e_3647728_1_179003181372266611 gpr124"
-          {{ final_art.shopify_attributes }}
-        >
-          <div
-            class="conteudo imagem elemento_imagem c e_imagem"
-            style="z-index:15;border-color:var(--g-border-none-color);border-style:var(--g-border-none-style);border-width:var(--g-border-none-width);filter:hue-rotate(0deg) saturate(1) brightness(1) contrast(1) invert(0) sepia(0) blur(0px) grayscale(0);opacity:1;border-radius:var(--g-border-none-radius)"
-          ><picture>
-            {% if final_logo != blank %}
-              {{ final_logo | image_url: width: 2049 | image_tag: class: 'imagem_fundo', alt: final_logo.alt }}
-            {% else %}
-              <img src="{{ 'lyss-image-18.webp' | asset_url }}" class=imagem_fundo alt width=2049 height=1152>
-            {% endif %}
-          </picture></div>
-        </div>
-      </div>
-    </div>
   </div>
 </div>
 {% schema %}
@@ -878,19 +855,6 @@
       ]
     },
     {
-      "type": "final_art",
-      "name": "Imagem de encerramento",
-      "limit": 1,
-      "settings": [
-        {
-          "type": "image_picker",
-          "id": "image",
-          "label": "Imagem",
-          "info": "Se ficar vazia, usa a logo das configurações do tema ou a imagem original."
-        }
-      ]
-    },
-    {
       "type": "feature_pattern",
       "name": "Padrão dos diferenciais",
       "limit": 1,
@@ -989,7 +953,6 @@
         { "type": "collection_art" },
         { "type": "audience_background" },
         { "type": "cta_art" },
-        { "type": "final_art" },
         { "type": "feature_pattern" },
         { "type": "audience_item", "settings": { "title": "Turmas de faculdade da área da saúde" } },
         { "type": "audience_item", "settings": { "title": "Clínicas médicas" } },

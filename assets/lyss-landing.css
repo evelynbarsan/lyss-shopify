@@ -1349,34 +1349,6 @@ a:hover {
   background-position: 56.2% 20.6%;
   background-attachment: scroll
 }
-#e_3647728_1_179003181372266611 .c .imagem_fundo {
-  position: relative
-}
-#e_3647728_1_179003181372266611 .c picture img {
-  object-fit: cover
-}
-#e_3647728_1_179003181372266611 {
-  left: 440px;
-  top: 11px;
-  z-index: 5;
-  height: 56px;
-  width: 99px
-}
-#b_3647728_1_179003179913333066 {
-  height: 75px;
-  background: var(--g-color-base);
-  border-top-width: var(--g-border-none-width);
-  border-bottom-width: var(--g-border-none-width);
-  border-top-style: var(--g-border-none-style);
-  border-bottom-style: var(--g-border-none-style);
-  border-top-color: var(--g-border-none-color);
-  border-bottom-color: var(--g-border-none-color);
-  border-left-width: 0px;
-  border-right-width: 0px;
-  border-radius: 0px;
-  overflow: visible;
-  filter: none
-}
 .gpc-blocos_bloco_elemento.elemento_imagem .conteudo {
   overflow: hidden;
   border: 0px solid #a3bac6;
@@ -2425,28 +2397,6 @@ a:hover {
     background-position: 56.2% 20.6%;
     background-attachment: scroll
   }
-  #e_3647728_1_179003181372266611 {
-    left: 152px;
-    top: 4px;
-    z-index: 5;
-    height: 32px;
-    width: 56px
-  }
-  #b_3647728_1_179003179913333066 {
-    height: 40px;
-    background: var(--g-color-base);
-    border-top-width: var(--g-border-none-width);
-    border-bottom-width: var(--g-border-none-width);
-    border-top-style: var(--g-border-none-style);
-    border-bottom-style: var(--g-border-none-style);
-    border-top-color: var(--g-border-none-color);
-    border-bottom-color: var(--g-border-none-color);
-    border-left-width: 0px;
-    border-right-width: 0px;
-    border-radius: 0px;
-    overflow: visible;
-    filter: none
-  }
   .typography-headings-h2,.typography-headings-h2 * {
     font-family: "Open Sans","Open Sans Fallback","Open Sans Fallback Android",sans-serif;
     font-style: normal;
@@ -2773,7 +2723,6 @@ a:hover {
 }
 
 #e_3647728_1_179064187545019497 .c picture img,
-#e_3647728_1_179003181372266611 .c picture img,
 #e_3647728_1_179063627483948551 .c picture img,
 #e_3647728_1_179064207284379619 .c picture img {
   display: block;
@@ -2781,11 +2730,6 @@ a:hover {
   height: 100%;
   object-fit: contain;
   object-position: center;
-}
-
-#e_3647728_1_179003181372266611 {
-  left: 50%;
-  transform: translateX(-50%);
 }
 
 @media (max-width: 769px) {

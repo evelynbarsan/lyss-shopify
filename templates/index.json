@@ -82,8 +82,7 @@
         "gallery_5": { "type": "gallery_image", "settings": {} },
         "gallery_6": { "type": "gallery_image", "settings": {} },
         "gallery_7": { "type": "gallery_image", "settings": {} },
-        "cta_art": { "type": "cta_art", "settings": {} },
-        "final_art": { "type": "final_art", "settings": {} }
+        "cta_art": { "type": "cta_art", "settings": {} }
       },
       "block_order": [
         "hero_bg",
@@ -111,8 +110,7 @@
         "gallery_5",
         "gallery_6",
         "gallery_7",
-        "cta_art",
-        "final_art"
+        "cta_art"
       ],
       "settings": {}
     }
