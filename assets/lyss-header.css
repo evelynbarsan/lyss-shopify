@@ -31,6 +31,11 @@
   transform: scale(1.25);
 }
 
+#header-component .header-actions__cart-icon .svg-wrapper > svg,
+.lyss-preview-header__actions a:last-child svg {
+  transform: scale(1.1);
+}
+
 #header-component .account-button__icon {
   width: var(--lyss-header-icon-size);
   height: var(--lyss-header-icon-size);
