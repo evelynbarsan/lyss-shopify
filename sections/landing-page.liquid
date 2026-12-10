@@ -1,6 +1,12 @@
 {%- assign whatsapp_phone = settings.whatsapp_number | default: '5547988185859' | remove: '+' | remove: ' ' | remove: '-' -%}
 {%- assign whatsapp_message = settings.whatsapp_message | default: 'Olá! Vim pelo anúncio do google ads e quero saber mais!' | url_encode -%}
 {%- assign whatsapp_url = 'https://wa.me/' | append: whatsapp_phone | append: '?text=' | append: whatsapp_message -%}
+{%- capture hero_heading_style -%}
+  {%- case section.settings.hero_heading_font -%}
+    {%- when 'body', 'heading', 'subheading', 'accent' -%}
+      style="font-family: var(--font-{{ section.settings.hero_heading_font }}--family)"
+  {%- endcase -%}
+{%- endcapture -%}
 {%- assign hero_background = section.blocks | where: 'type', 'hero_background' | first -%}
 {%- assign hero_art = section.blocks | where: 'type', 'hero_art' | first -%}
 {%- assign collection_background = section.blocks | where: 'type', 'collection_background' | first -%}
@@ -41,7 +47,7 @@
           id=e_3647728_1_179002020522660889
           class="element gpc-blocos_bloco_elemento elemento_titulo gpc-e e_titulo e_3647728_1_179002020522660889 gpr1"
         >
-          <div class="conteudo elemento_titulo typography-custom-0 c e_titulo" style=z-index:7;text-align:left;text-shadow:none;opacity:1><h2 class="gpr2{% if section.settings.hero_heading_font == 'serif' %} lyss-hero-heading--serif{% endif %}">{{ section.settings.hero_heading | escape }}</h2></div>
+          <div class="conteudo elemento_titulo typography-custom-0 c e_titulo" style=z-index:7;text-align:left;text-shadow:none;opacity:1><h2 class="gpr2" {{ hero_heading_style }}>{{ section.settings.hero_heading | escape }}</h2></div>
         </div>
         <div
           id=e_3647728_1_179002315894121373
@@ -102,7 +108,7 @@
           <a class="conteudo borda_igual elemento_botao typography-button-large c e_botao" href="{{ hero_button_url }}" target="_blank" rel="noopener noreferrer"><span>{{ section.settings.hero_button_label | escape }}</span></a>
         </div>
         <div id="e_3647728_1_179064176703267442_m" class="element gpc-e e_titulo dm">
-          <div class="conteudo elemento_titulo typography-custom-0 c e_titulo"><h2{% if section.settings.hero_heading_font == 'serif' %} class="lyss-hero-heading--serif"{% endif %}>{{ section.settings.hero_heading | escape }}</h2></div>
+          <div class="conteudo elemento_titulo typography-custom-0 c e_titulo"><h2 {{ hero_heading_style }}>{{ section.settings.hero_heading | escape }}</h2></div>
         </div>
         <div id="e_3647728_1_179064182164373876_m" class="element gpc-e e_titulo dm">
           <div class="conteudo elemento_titulo typography-custom-0 c e_titulo"><h2>{{ section.settings.hero_subheading | escape }}</h2></div>
@@ -678,8 +684,11 @@
       "id": "hero_heading_font",
       "label": "Fonte do título principal",
       "options": [
-        { "value": "serif", "label": "Serifada (como a página Sobre)" },
-        { "value": "original", "label": "Original (Open Sans)" }
+        { "value": "original", "label": "Original (Open Sans)" },
+        { "value": "body", "label": "Corpo" },
+        { "value": "heading", "label": "Título" },
+        { "value": "subheading", "label": "Subtítulo" },
+        { "value": "accent", "label": "Destaque" }
       ],
       "default": "original"
     },

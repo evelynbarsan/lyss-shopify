@@ -1540,11 +1540,6 @@ a:hover {
   font-size: calc(16px*var(--gp-typo-scale,1)*var(--gp-text-unzoom,1));
   line-height: 1
 }
-.typography-custom-0 .lyss-hero-heading--serif {
-  font-family: Georgia, serif;
-  font-weight: 400;
-  letter-spacing: -0.035em;
-}
 @media (max-width: 769px) {
   .gp-page .block>.center {
     width: 360px
