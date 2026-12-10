@@ -348,7 +348,9 @@
             "policy_link": "/pages/trocas-e-devolucoes",
             "show_privacy": true,
             "privacy_label": "Privacidade e cookies",
-            "privacy_link": "/pages/privacidade-e-cookies"
+            "privacy_link": "/pages/privacidade-e-cookies",
+            "text_color": "",
+            "font": "default"
           }
         },
         "social": {
@@ -359,16 +361,20 @@
             "whatsapp_label": "WhatsApp",
             "show_instagram": true,
             "instagram_label": "Instagram",
-            "instagram_url": "",
+            "instagram_url": "https://www.instagram.com/suhellen_rabello",
             "show_google": true,
             "google_url": "",
-            "google_label": "Avalie no Google"
+            "google_label": "Avalie no Google",
+            "text_color": "",
+            "font": "default"
           }
         },
         "copyright": {
           "type": "copyright",
           "settings": {
-            "text": "Lyss Jalecos. Todos os direitos reservados."
+            "text": "Lyss Jalecos. Todos os direitos reservados.",
+            "text_color": "",
+            "font": "default"
           }
         }
       },
