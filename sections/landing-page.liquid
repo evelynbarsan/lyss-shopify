@@ -41,7 +41,7 @@
           id=e_3647728_1_179002020522660889
           class="element gpc-blocos_bloco_elemento elemento_titulo gpc-e e_titulo e_3647728_1_179002020522660889 gpr1"
         >
-          <div class="conteudo elemento_titulo typography-custom-0 c e_titulo" style=z-index:7;text-align:left;text-shadow:none;opacity:1><h2 class=gpr2>{{ section.settings.hero_heading | escape }}</h2></div>
+          <div class="conteudo elemento_titulo typography-custom-0 c e_titulo" style=z-index:7;text-align:left;text-shadow:none;opacity:1><h2 class="gpr2{% if section.settings.hero_heading_font == 'serif' %} lyss-hero-heading--serif{% endif %}">{{ section.settings.hero_heading | escape }}</h2></div>
         </div>
         <div
           id=e_3647728_1_179002315894121373
@@ -102,7 +102,7 @@
           <a class="conteudo borda_igual elemento_botao typography-button-large c e_botao" href="{{ hero_button_url }}" target="_blank" rel="noopener noreferrer"><span>{{ section.settings.hero_button_label | escape }}</span></a>
         </div>
         <div id="e_3647728_1_179064176703267442_m" class="element gpc-e e_titulo dm">
-          <div class="conteudo elemento_titulo typography-custom-0 c e_titulo"><h2>{{ section.settings.hero_heading | escape }}</h2></div>
+          <div class="conteudo elemento_titulo typography-custom-0 c e_titulo"><h2{% if section.settings.hero_heading_font == 'serif' %} class="lyss-hero-heading--serif"{% endif %}>{{ section.settings.hero_heading | escape }}</h2></div>
         </div>
         <div id="e_3647728_1_179064182164373876_m" class="element gpc-e e_titulo dm">
           <div class="conteudo elemento_titulo typography-custom-0 c e_titulo"><h2>{{ section.settings.hero_subheading | escape }}</h2></div>
@@ -672,6 +672,16 @@
       "id": "hero_heading",
       "label": "Título principal",
       "default": "Estilo e atitude para quem veste a própria profissão."
+    },
+    {
+      "type": "select",
+      "id": "hero_heading_font",
+      "label": "Fonte do título principal",
+      "options": [
+        { "value": "serif", "label": "Serifada (como a página Sobre)" },
+        { "value": "original", "label": "Original (Open Sans)" }
+      ],
+      "default": "serif"
     },
     {
       "type": "text",
