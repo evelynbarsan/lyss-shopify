@@ -32,24 +32,6 @@
           "type": "page-content",
           "settings": {},
           "blocks": {}
-        },
-        "lyss_about": {
-          "type": "lyss-about-page",
-          "name": "Sobre a Lyss",
-          "blocks": {
-            "intro": { "type": "intro", "settings": {} },
-            "story": { "type": "story", "settings": {} },
-            "purpose": { "type": "purpose", "settings": {} },
-            "values": { "type": "values", "settings": {} },
-            "invitation": { "type": "invitation", "settings": {} }
-          },
-          "block_order": ["intro", "story", "purpose", "values", "invitation"],
-          "settings": {}
-        },
-        "lyss_legal": {
-          "type": "lyss-legal-page",
-          "name": "Páginas de políticas",
-          "settings": {}
         }
       },
       "block_order": [
@@ -62,6 +44,24 @@
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 40,
         "padding-block-end": 80
+      },
+      "lyss_about": {
+        "type": "lyss-about-page",
+        "name": "Sobre a Lyss",
+        "blocks": {
+          "intro": { "type": "intro", "settings": {} },
+          "story": { "type": "story", "settings": {} },
+          "purpose": { "type": "purpose", "settings": {} },
+          "values": { "type": "values", "settings": {} },
+          "invitation": { "type": "invitation", "settings": {} }
+        },
+        "block_order": ["intro", "story", "purpose", "values", "invitation"],
+        "settings": {}
+      },
+      "lyss_legal": {
+        "type": "lyss-legal-page",
+        "name": "Páginas de políticas",
+        "settings": {}
       }
     }
   },
