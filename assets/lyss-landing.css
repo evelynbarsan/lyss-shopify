@@ -2785,3 +2785,10 @@ a:hover {
     color: var(--g-color-neutral-dark);
   }
 }
+
+/* Desktop uses the real header logo on the home page, so the baked-in hero copy is hidden. */
+@media all and (min-width:801px) {
+  #e_3647728_1_179002364158606223 {
+    display: none
+  }
+}

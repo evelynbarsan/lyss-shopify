@@ -25,6 +25,12 @@
   height: var(--lyss-header-icon-size);
 }
 
+/* The search glyph fills less of its viewBox than the account and cart glyphs, so it is scaled up to match them. */
+#header-component .search-action .svg-wrapper > svg,
+.lyss-preview-header__actions a:first-child svg {
+  transform: scale(1.25);
+}
+
 #header-component .account-button__icon {
   width: var(--lyss-header-icon-size);
   height: var(--lyss-header-icon-size);
@@ -40,9 +46,11 @@
   padding: 0;
 }
 
-.lyss-home #header-component:not([data-sticky-state='active']) .lyss-header-logo,
-.lyss-home .lyss-preview-header__logo {
-  visibility: hidden;
+@media screen and (max-width: 800px) {
+  .lyss-home #header-component:not([data-sticky-state='active']) .lyss-header-logo,
+  .lyss-home .lyss-preview-header__logo {
+    visibility: hidden;
+  }
 }
 
 .lyss-home #header-component[data-sticky-state='active'] .header__row--top,
