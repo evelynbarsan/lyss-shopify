@@ -516,9 +516,9 @@
 }
 
 .lyss-catalog-hero__overlay {
-  background:
+  background: var(--catalog-hero-overlay,
     linear-gradient(90deg, rgba(16, 24, 39, 0.34), rgba(16, 24, 39, 0.12) 48%, transparent 82%),
-    linear-gradient(180deg, rgba(16, 24, 39, 0.18), transparent 38%);
+    linear-gradient(180deg, rgba(16, 24, 39, 0.18), transparent 38%));
 }
 
 .lyss-catalog-hero__content {
@@ -528,7 +528,8 @@
   width: 100%;
   margin: auto;
   padding: 48px clamp(2.4rem, 8vw, 12rem);
-  color: #fff;
+  color: var(--catalog-hero-text, #fff);
+  font-family: var(--catalog-hero-font, inherit);
 }
 
 @media screen and (min-width: 750px) {
@@ -546,6 +547,10 @@
   overflow-wrap: anywhere;
   word-break: normal;
   text-shadow: 0 2px 18px rgba(16, 24, 39, 0.28);
+}
+
+.lyss-catalog-hero--custom-font .lyss-catalog-hero__content h1 {
+  font-family: var(--catalog-hero-font);
 }
 
 .lyss-catalog-hero__description {

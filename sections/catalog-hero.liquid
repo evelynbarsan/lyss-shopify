@@ -6,8 +6,8 @@
 %}
 
 <section
-  class="lyss-catalog-hero"
-  style="--catalog-hero-height: {{ section.settings.height }}px;"
+  class="lyss-catalog-hero{% if section.settings.font != 'default' and section.settings.font != blank %} lyss-catalog-hero--custom-font{% endif %}"
+  style="--catalog-hero-height: {{ section.settings.height }}px;{% if section.settings.text_color != blank %} --catalog-hero-text: {{ section.settings.text_color }};{% endif %}{% if section.settings.font != 'default' and section.settings.font != blank %} --catalog-hero-font: var(--font-{{ section.settings.font }}--family);{% endif %}{% if section.settings.overlay_color != blank %} --catalog-hero-overlay: {{ section.settings.overlay_color }};{% endif %}"
   aria-labelledby="CatalogHeroHeading-{{ section.id }}"
 >
   {% if section.settings.image != blank %}
@@ -66,6 +66,15 @@
       "info": "Texto sobreposto à imagem do banner.",
       "default": "Produtos"
     },
+    { "type": "color", "id": "text_color", "label": "Cor do texto" },
+    { "type": "color", "id": "overlay_color", "label": "Cor sobre a imagem", "alpha": true },
+    { "type": "select", "id": "font", "label": "Fonte do texto", "default": "default", "options": [
+      { "value": "default", "label": "Padrão" },
+      { "value": "body", "label": "Corpo" },
+      { "value": "heading", "label": "Título" },
+      { "value": "subheading", "label": "Subtítulo" },
+      { "value": "accent", "label": "Destaque" }
+    ] },
     {
       "type": "range",
       "id": "height",

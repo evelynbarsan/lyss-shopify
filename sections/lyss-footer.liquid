@@ -1,8 +1,12 @@
 {% assign whatsapp_number = section.settings.whatsapp_number | remove: '+' | remove: ' ' | remove: '-' | remove: '(' | remove: ')' | remove: '.' %}
 
-<div class="lyss-footer">
+<div class="lyss-footer" style="{% if section.settings.background_color != blank %}--lyss-footer-background: {{ section.settings.background_color }};{% endif %}">
   <div class="lyss-footer__content">
     {% for block in section.blocks %}
+      {% capture block_style %}
+        {% if block.settings.text_color != blank %}--lyss-footer-block-color: {{ block.settings.text_color }};{% endif %}
+        {% if block.settings.font != 'default' and block.settings.font != blank %}--lyss-footer-block-font: var(--font-{{ block.settings.font }}--family);{% endif %}
+      {% endcapture %}
       {% case block.type %}
         {% when 'logo' %}
           <div
@@ -51,7 +55,7 @@
             endif
           %}
           {% if show_pages %}
-            <nav class="lyss-footer__column" aria-label="{{ block.settings.heading | escape }}" {{ block.shopify_attributes }}>
+            <nav class="lyss-footer__column{% if block.settings.font != 'default' and block.settings.font != blank %} lyss-footer__column--custom-font{% endif %}" style="{{ block_style | strip }}" aria-label="{{ block.settings.heading | escape }}" {{ block.shopify_attributes }}>
               <h2>{{ block.settings.heading | escape }}</h2>
               {% if block.settings.show_about %}
                 {% if about_url != blank %}
@@ -77,7 +81,7 @@
             </nav>
           {% endif %}
         {% when 'social' %}
-          <div class="lyss-footer__column" {{ block.shopify_attributes }}>
+          <div class="lyss-footer__column{% if block.settings.font != 'default' and block.settings.font != blank %} lyss-footer__column--custom-font{% endif %}" style="{{ block_style | strip }}" {{ block.shopify_attributes }}>
             <h2>{{ block.settings.heading | escape }}</h2>
             {% capture social_links %}
               {% if block.settings.show_instagram %}
@@ -128,7 +132,7 @@
             {% endif %}
           </div>
         {% when 'copyright' %}
-          <div class="lyss-footer__copyright" {{ block.shopify_attributes }}>
+          <div class="lyss-footer__copyright" style="{{ block_style | strip }}" {{ block.shopify_attributes }}>
             &copy; {{ 'now' | date: '%Y' }} {{ block.settings.text | escape }}
           </div>
       {% endcase %}
@@ -138,7 +142,7 @@
 
 {% stylesheet %}
   .lyss-footer {
-    background: #f7f5f0;
+    background: var(--lyss-footer-background, #f7f5f0);
     color: #614d1f;
     font-family: var(--font-body--family, sans-serif);
     font-size: 14px;
@@ -176,6 +180,8 @@
     align-items: flex-start;
     gap: 12px;
     min-width: 0;
+    color: var(--lyss-footer-block-color, inherit);
+    font-family: var(--lyss-footer-block-font, inherit);
   }
 
   .lyss-footer__column h2 {
@@ -183,6 +189,10 @@
     color: inherit;
     font-size: 16px;
     font-weight: 600;
+  }
+
+  .lyss-footer__column--custom-font h2 {
+    font-family: var(--lyss-footer-block-font);
   }
 
   .lyss-footer__column a,
@@ -246,7 +256,10 @@
     padding-top: 20px;
     font-size: 12.8px;
     text-align: center;
-  }
+    color: var(--lyss-footer-block-color, inherit);
+    font-family: var(--lyss-footer-block-font, inherit);
+  },
+  { "type": "color", "id": "background_color", "label": "Cor de fundo" }
 
   @media screen and (max-width: 749px) {
     .lyss-footer__content {
@@ -338,7 +351,9 @@
         { "type": "checkbox", "id": "show_privacy", "label": "Exibir privacidade e cookies", "default": true },
         { "type": "text", "id": "privacy_label", "label": "Texto do link de privacidade", "default": "Privacidade e cookies" },
         { "type": "url", "id": "privacy_link", "label": "Página de privacidade e cookies" },
-        { "type": "paragraph", "content": "Crie as páginas no admin da Shopify e selecione seus links aqui. A política da loja será usada se não houver uma página selecionada." }
+        { "type": "paragraph", "content": "Crie as páginas no admin da Shopify e selecione seus links aqui. A política da loja será usada se não houver uma página selecionada." },
+        { "type": "color", "id": "text_color", "label": "Cor dos textos" },
+        { "type": "select", "id": "font", "label": "Fonte", "default": "default", "options": [{"value":"default","label":"Padrão"},{"value":"body","label":"Corpo"},{"value":"heading","label":"Título"},{"value":"subheading","label":"Subtítulo"},{"value":"accent","label":"Destaque"}] }
       ]
     },
     {
@@ -354,7 +369,9 @@
         { "type": "url", "id": "instagram_url", "label": "Link do Instagram" },
         { "type": "checkbox", "id": "show_google", "label": "Exibir Google", "default": true },
         { "type": "url", "id": "google_url", "label": "Link de avaliações do Google" },
-        { "type": "text", "id": "google_label", "label": "Rótulo acessível do Google", "default": "Avalie no Google" }
+        { "type": "text", "id": "google_label", "label": "Rótulo acessível do Google", "default": "Avalie no Google" },
+        { "type": "color", "id": "text_color", "label": "Cor dos textos e ícones" },
+        { "type": "select", "id": "font", "label": "Fonte", "default": "default", "options": [{"value":"default","label":"Padrão"},{"value":"body","label":"Corpo"},{"value":"heading","label":"Título"},{"value":"subheading","label":"Subtítulo"},{"value":"accent","label":"Destaque"}] }
       ]
     },
     {
@@ -362,7 +379,9 @@
       "name": "Copyright",
       "limit": 1,
       "settings": [
-        { "type": "text", "id": "text", "label": "Texto após o ano", "default": "Lyss Jalecos. Todos os direitos reservados." }
+        { "type": "text", "id": "text", "label": "Texto após o ano", "default": "Lyss Jalecos. Todos os direitos reservados." },
+        { "type": "color", "id": "text_color", "label": "Cor do texto" },
+        { "type": "select", "id": "font", "label": "Fonte", "default": "default", "options": [{"value":"default","label":"Padrão"},{"value":"body","label":"Corpo"},{"value":"heading","label":"Título"},{"value":"subheading","label":"Subtítulo"},{"value":"accent","label":"Destaque"}] }
       ]
     }
   ],
