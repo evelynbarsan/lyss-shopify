@@ -23,6 +23,7 @@ function initializeLyssCarousel(carousel) {
   let current = Math.max(0, slides.findIndex((slide) => slide.classList.contains('ativo')));
   let paused = false;
   let focused = false;
+  let editing = false;
   let pointerStart = null;
   let animationTimer;
 
@@ -125,8 +126,19 @@ function initializeLyssCarousel(carousel) {
     track.classList.remove('lyss-carousel-dragging');
   }, { signal });
   resetSlides();
+  carousel.addEventListener('shopify:block:select', (event) => {
+    const index = slides.indexOf(event.target);
+    if (index < 0) return;
+    clearTimeout(animationTimer);
+    editing = true;
+    current = index;
+    resetSlides();
+  }, { signal });
+  carousel.addEventListener('shopify:block:deselect', () => {
+    editing = false;
+  }, { signal });
   const timer = setInterval(() => {
-    if (!paused && !pointerStart && !focused && !document.hidden) move(1);
+    if (!paused && !editing && !pointerStart && !focused && !document.hidden) move(1);
   }, 4000);
   carousel.closest('.shopify-section')?.addEventListener('shopify:section:unload', () => {
     clearInterval(timer);

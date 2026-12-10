@@ -387,27 +387,38 @@
   ></div>
   <div class=gsi_imagens>
     {% for block in gallery_images %}
-      {% assign slide_image_fallback = 'lyss-image-07.jpg' %}
+      {% assign original_image = block.settings.original_image | default: 'auto' %}
+      {% if original_image == 'auto' %}
+        {% case block.id %}
+          {% when 'gallery_2' %}{% assign original_image = '08' %}
+          {% when 'gallery_3' %}{% assign original_image = '09' %}
+          {% when 'gallery_4' %}{% assign original_image = '10' %}
+          {% when 'gallery_5' %}{% assign original_image = '11' %}
+          {% when 'gallery_6' %}{% assign original_image = '12' %}
+          {% when 'gallery_7' %}{% assign original_image = '13' %}
+          {% when 'gallery_1' %}{% assign original_image = '07' %}
+          {% else %}
+            {% assign original_image = forloop.index | plus: 6 %}
+            {% if original_image < 10 %}
+              {% assign original_image = original_image | prepend: '0' %}
+            {% endif %}
+        {% endcase %}
+      {% endif %}
+      {% assign slide_image_fallback = 'lyss-image-' | append: original_image | append: '.jpg' %}
       {% assign slide_id = 'gsi_imagem_3647728_1_1790639217111394461790639615467' %}
       {% assign slide_opacity = '0' %}
       {% case forloop.index %}
         {% when 2 %}
-          {% assign slide_image_fallback = 'lyss-image-08.jpg' %}
           {% assign slide_id = 'gsi_imagem_3647728_1_1790639217111394461790639621341' %}
         {% when 3 %}
-          {% assign slide_image_fallback = 'lyss-image-09.jpg' %}
           {% assign slide_id = 'gsi_imagem_3647728_1_1790639217111394461790639623416' %}
         {% when 4 %}
-          {% assign slide_image_fallback = 'lyss-image-10.jpg' %}
           {% assign slide_id = 'gsi_imagem_3647728_1_1790639217111394461790639625530' %}
         {% when 5 %}
-          {% assign slide_image_fallback = 'lyss-image-11.jpg' %}
           {% assign slide_id = 'gsi_imagem_3647728_1_1790639217111394461790639627383' %}
         {% when 6 %}
-          {% assign slide_image_fallback = 'lyss-image-12.jpg' %}
           {% assign slide_id = 'gsi_imagem_3647728_1_1790639217111394461790639629721' %}
         {% when 7 %}
-          {% assign slide_image_fallback = 'lyss-image-13.jpg' %}
           {% assign slide_id = 'gsi_imagem_3647728_1_1790639217111394461790639631692' %}
       {% endcase %}
       {% if forloop.index == 4 or forloop.first and forloop.length < 4 %}
@@ -939,6 +950,23 @@
           "id": "image",
           "label": "Imagem",
           "info": "Se ficar vazio, a imagem atual da galeria será mantida."
+        },
+        {
+          "type": "select",
+          "id": "original_image",
+          "label": "Imagem original",
+          "info": "Usada quando nenhuma imagem personalizada é selecionada.",
+          "default": "auto",
+          "options": [
+            { "value": "auto", "label": "Automática" },
+            { "value": "07", "label": "Imagem 1" },
+            { "value": "08", "label": "Imagem 2" },
+            { "value": "09", "label": "Imagem 3" },
+            { "value": "10", "label": "Imagem 4" },
+            { "value": "11", "label": "Imagem 5" },
+            { "value": "12", "label": "Imagem 6" },
+            { "value": "13", "label": "Imagem 7" }
+          ]
         }
       ]
     }
@@ -1014,13 +1042,13 @@
             "description": "Aprovado o orçamento, sua encomenda entra em produção."
           }
         },
-        { "type": "gallery_image" },
-        { "type": "gallery_image" },
-        { "type": "gallery_image" },
-        { "type": "gallery_image" },
-        { "type": "gallery_image" },
-        { "type": "gallery_image" },
-        { "type": "gallery_image" }
+        { "type": "gallery_image", "settings": { "original_image": "07" } },
+        { "type": "gallery_image", "settings": { "original_image": "08" } },
+        { "type": "gallery_image", "settings": { "original_image": "09" } },
+        { "type": "gallery_image", "settings": { "original_image": "10" } },
+        { "type": "gallery_image", "settings": { "original_image": "11" } },
+        { "type": "gallery_image", "settings": { "original_image": "12" } },
+        { "type": "gallery_image", "settings": { "original_image": "13" } }
       ]
     }
   ]
