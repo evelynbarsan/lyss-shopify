@@ -1,0 +1,237 @@
+{% assign whatsapp_number = section.settings.whatsapp_number | remove: '+' | remove: ' ' | remove: '-' | remove: '(' | remove: ')' | remove: '.' %}
+
+<div class="lyss-footer">
+  <div class="lyss-footer__content">
+    {% for block in section.blocks %}
+      {% case block.type %}
+        {% when 'logo' %}
+          <div class="lyss-footer__brand" {{ block.shopify_attributes }}>
+            <a href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} - início">
+              {% if block.settings.image != blank %}
+                {{ block.settings.image | image_url: width: 600 | image_tag: class: 'lyss-footer__logo', alt: shop.name }}
+              {% elsif settings.logo != blank %}
+                {{ settings.logo | image_url: width: 600 | image_tag: class: 'lyss-footer__logo', alt: shop.name }}
+              {% else %}
+                <img class="lyss-footer__logo" src="{{ 'lyss-image-18.webp' | asset_url }}" width="99" height="56" alt="{{ shop.name | escape }}" loading="lazy">
+              {% endif %}
+            </a>
+          </div>
+        {% when 'pages' %}
+          {% liquid
+            assign about_url = block.settings.about_link
+            if about_url == blank and pages['sobre-nos'] != blank
+              assign about_url = pages['sobre-nos'].url
+            endif
+            assign policy_url = block.settings.policy_link
+            if policy_url == blank and pages['trocas-e-devolucoes'] != blank
+              assign policy_url = pages['trocas-e-devolucoes'].url
+            endif
+            if policy_url == blank and shop.refund_policy != blank
+              assign policy_url = shop.refund_policy.url
+            endif
+            assign show_pages = false
+            if policy_url != blank or request.design_mode
+              assign show_pages = true
+            elsif block.settings.show_about and about_url != blank
+              assign show_pages = true
+            endif
+          %}
+          {% if show_pages %}
+            <nav class="lyss-footer__column" aria-label="{{ block.settings.heading | escape }}" {{ block.shopify_attributes }}>
+              <h2>{{ block.settings.heading | escape }}</h2>
+              {% if block.settings.show_about %}
+                {% if about_url != blank %}
+                  <a href="{{ about_url }}">{{ block.settings.about_label | escape }}</a>
+                {% elsif request.design_mode %}
+                  <span>Selecione a página Sobre nós.</span>
+                {% endif %}
+              {% endif %}
+              {% if policy_url != blank %}
+                <a href="{{ policy_url }}">{{ block.settings.policy_label | escape }}</a>
+              {% elsif request.design_mode %}
+                <span>Selecione a página de trocas e devoluções.</span>
+              {% endif %}
+            </nav>
+          {% endif %}
+        {% when 'social' %}
+          <div class="lyss-footer__column" {{ block.shopify_attributes }}>
+            <h2>{{ block.settings.heading | escape }}</h2>
+            {% if whatsapp_number != blank %}
+              <a href="https://wa.me/{{ whatsapp_number | escape }}" target="_blank" rel="noopener noreferrer">WhatsApp: {{ section.settings.whatsapp_number | escape }}</a>
+            {% endif %}
+            {% if block.settings.instagram_url != blank %}
+              <a href="{{ block.settings.instagram_url }}" target="_blank" rel="noopener noreferrer">Instagram</a>
+            {% elsif request.design_mode %}
+              <span>Adicione o link do Instagram.</span>
+            {% endif %}
+            {% if block.settings.google_url != blank %}
+              <a href="{{ block.settings.google_url }}" target="_blank" rel="noopener noreferrer">{{ block.settings.google_label | escape }}</a>
+            {% elsif request.design_mode %}
+              <span>Adicione o link de avaliações do Google.</span>
+            {% endif %}
+          </div>
+        {% when 'copyright' %}
+          <div class="lyss-footer__copyright" {{ block.shopify_attributes }}>
+            &copy; {{ 'now' | date: '%Y' }} {{ block.settings.text | escape }}
+          </div>
+      {% endcase %}
+    {% endfor %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .lyss-footer {
+    background: #f7f5f0;
+    color: #614d1f;
+  }
+
+  .lyss-footer__content {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 48px clamp(24px, 5vw, 72px) 24px;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 32px;
+  }
+
+  .lyss-footer__brand {
+    width: 100%;
+  }
+
+  .lyss-footer__brand a {
+    display: block;
+    max-width: 180px;
+    width: 100%;
+  }
+
+  .lyss-footer__logo {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .lyss-footer__column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .lyss-footer__column h2 {
+    margin: 0 0 4px;
+    color: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .lyss-footer__column a,
+  .lyss-footer__column span {
+    color: inherit;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+  }
+
+  .lyss-footer__column a:hover {
+    text-decoration: underline;
+  }
+
+  .lyss-footer__copyright {
+    grid-column: 1 / -1;
+    border-top: 1px solid #cec7b8;
+    padding-top: 20px;
+    font-size: 0.8rem;
+    text-align: center;
+  }
+
+  @media screen and (max-width: 749px) {
+    .lyss-footer__content {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      text-align: center;
+      gap: 28px;
+    }
+
+    .lyss-footer__column {
+      align-items: center;
+    }
+
+    .lyss-footer__brand a {
+      margin: 0 auto;
+    }
+
+    .lyss-footer__copyright {
+      width: 100%;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Rodapé Lyss",
+  "enabled_on": { "groups": ["footer"] },
+  "settings": [
+    {
+      "type": "text",
+      "id": "whatsapp_number",
+      "label": "Telefone do WhatsApp",
+      "info": "Inclua o código do país e o DDD.",
+      "default": "+55 47 98818-5859"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Logo",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Logo do rodapé",
+          "info": "Se estiver vazia, usa a logo do tema ou a logo original da Lyss."
+        }
+      ]
+    },
+    {
+      "type": "pages",
+      "name": "Páginas",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Título", "default": "Informações" },
+        { "type": "checkbox", "id": "show_about", "label": "Exibir Sobre nós", "default": false },
+        { "type": "text", "id": "about_label", "label": "Texto do link Sobre nós", "default": "Sobre nós" },
+        { "type": "url", "id": "about_link", "label": "Página Sobre nós" },
+        { "type": "text", "id": "policy_label", "label": "Texto do link de trocas", "default": "Trocas e devoluções" },
+        { "type": "url", "id": "policy_link", "label": "Página de trocas e devoluções" },
+        { "type": "paragraph", "content": "Crie as páginas no admin da Shopify e selecione seus links aqui. A política da loja será usada se não houver uma página selecionada." }
+      ]
+    },
+    {
+      "type": "social",
+      "name": "Redes e contato",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Título", "default": "Fale com a gente" },
+        { "type": "url", "id": "instagram_url", "label": "Link do Instagram" },
+        { "type": "url", "id": "google_url", "label": "Link de avaliações do Google" },
+        { "type": "text", "id": "google_label", "label": "Texto do link do Google", "default": "Avalie no Google" }
+      ]
+    },
+    {
+      "type": "copyright",
+      "name": "Copyright",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "text", "label": "Texto após o ano", "default": "Lyss Jalecos. Todos os direitos reservados." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rodapé Lyss",
+      "blocks": [{ "type": "logo" }, { "type": "pages" }, { "type": "social" }, { "type": "copyright" }]
+    }
+  ]
+}
+{% endschema %}

@@ -13,6 +13,7 @@
   "sections": {
     "media_with_content_RqxiU3": {
       "type": "media-with-content",
+      "disabled": true,
       "blocks": {
         "media": {
           "type": "_media-without-appearance",
@@ -108,6 +109,7 @@
     },
     "footer": {
       "type": "footer",
+      "disabled": true,
       "blocks": {
         "menu_8tJbUk": {
           "type": "menu",
@@ -257,6 +259,7 @@
     },
     "utilities": {
       "type": "footer-utilities",
+      "disabled": true,
       "blocks": {
         "copyright": {
           "type": "footer-copyright",
@@ -289,11 +292,23 @@
         "padding-block-start": 20,
         "padding-block-end": 18
       }
+    },
+    "lyss_footer": {
+      "type": "lyss-footer",
+      "blocks": {
+        "logo": { "type": "logo", "settings": {} },
+        "pages": { "type": "pages", "settings": {} },
+        "social": { "type": "social", "settings": {} },
+        "copyright": { "type": "copyright", "settings": {} }
+      },
+      "block_order": ["logo", "pages", "social", "copyright"],
+      "settings": {}
     }
   },
   "order": [
     "media_with_content_RqxiU3",
     "footer",
-    "utilities"
+    "utilities",
+    "lyss_footer"
   ]
 }

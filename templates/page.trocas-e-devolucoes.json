@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "lyss-information-page",
+      "settings": {
+        "content": "<p>Queremos que você tenha uma boa experiência com a Lyss Jalecos. Se precisar solicitar uma troca ou devolução, entre em contato pelo WhatsApp informado no rodapé, informando os dados do pedido e o motivo da solicitação.</p><p>Para compras realizadas fora do estabelecimento comercial, o direito de arrependimento pode ser exercido em até 7 dias a partir do recebimento, conforme o Código de Defesa do Consumidor. Entre em contato para receber as orientações de devolução e reembolso.</p><p>Se a peça apresentar algum problema, entre em contato para avaliarmos a situação e orientarmos você sobre os próximos passos, respeitando seus direitos previstos em lei.</p><p>Em caso de dúvidas sobre peças personalizadas ou outras condições de troca, fale com nossa equipe antes de realizar o pedido.</p>"
+      }
+    }
+  },
+  "order": ["main"]
+}

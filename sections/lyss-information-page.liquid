@@ -1,0 +1,45 @@
+<div class="lyss-information-page">
+  <h1>{{ page.title | escape }}</h1>
+  <div class="rte">
+    {% if page.content != blank %}
+      {{ page.content }}
+    {% else %}
+      {{ section.settings.content }}
+    {% endif %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .lyss-information-page {
+    width: min(100% - 48px, 800px);
+    margin: 0 auto;
+    padding: 64px 0 80px;
+  }
+
+  .lyss-information-page h1 {
+    margin: 0 0 32px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .lyss-information-page {
+      padding: 40px 0 56px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Conteúdo informativo",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Edite o texto abaixo no personalizador. Se a página tiver conteúdo no admin da Shopify, esse conteúdo será exibido no lugar."
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Texto da página"
+    }
+  ]
+}
+{% endschema %}

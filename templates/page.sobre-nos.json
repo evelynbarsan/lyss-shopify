@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "lyss-information-page",
+      "settings": {
+        "content": "<p>Na Lyss Jalecos, acreditamos que o que vestimos também expressa quem somos.</p><p>Criamos peças com modelagem moderna para acompanhar profissionais e estudantes em suas jornadas, unindo estilo e personalidade ao dia a dia.</p><p>Conheça nossa coleção e fale com a gente pelo WhatsApp.</p>"
+      }
+    }
+  },
+  "order": ["main"]
+}
