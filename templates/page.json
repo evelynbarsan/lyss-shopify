@@ -35,6 +35,7 @@
         },
         "lyss_about": {
           "type": "lyss-about-page",
+          "name": "Sobre a Lyss",
           "blocks": {
             "intro": { "type": "intro", "settings": {} },
             "story": { "type": "story", "settings": {} },
@@ -47,6 +48,7 @@
         },
         "lyss_legal": {
           "type": "lyss-legal-page",
+          "name": "Páginas de políticas",
           "settings": {}
         }
       },
