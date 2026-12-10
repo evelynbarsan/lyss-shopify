@@ -44,8 +44,9 @@
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 40,
         "padding-block-end": 80
-      },
-      "lyss_about": {
+      }
+    },
+    "lyss_about": {
         "type": "lyss-about-page",
         "name": "Sobre a Lyss",
         "blocks": {
@@ -57,12 +58,11 @@
         },
         "block_order": ["intro", "story", "purpose", "values", "invitation"],
         "settings": {}
-      },
-      "lyss_legal": {
+    },
+    "lyss_legal": {
         "type": "lyss-legal-page",
         "name": "Páginas de políticas",
         "settings": {}
-      }
     }
   },
   "order": [
