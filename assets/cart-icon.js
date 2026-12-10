@@ -27,7 +27,7 @@ class CartIcon extends Component {
   }
 
   set currentCartCount(value) {
-    this.refs.cartBubbleCount.textContent = value < 100 ? String(value) : '';
+    this.refs.cartBubbleCount.textContent = value < 100 ? String(value) : '99+';
   }
 
   connectedCallback() {
@@ -88,6 +88,7 @@ class CartIcon extends Component {
   renderCartBubble = async (itemCount, animate = true) => {
     this.refs.cartBubbleCount.classList.toggle('hidden', itemCount === 0);
     this.refs.cartBubble.classList.toggle('visually-hidden', itemCount === 0);
+    this.refs.cartBubble.toggleAttribute('data-maintain-ratio', itemCount <= 99);
 
     this.currentCartCount = itemCount;
 
@@ -96,7 +97,7 @@ class CartIcon extends Component {
     sessionStorage.setItem(
       'cart-count',
       JSON.stringify({
-        value: String(this.currentCartCount),
+        value: String(itemCount),
         timestamp: Date.now(),
       })
     );

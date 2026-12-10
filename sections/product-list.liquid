@@ -17,7 +17,6 @@
     section--{{ section.settings.section_width }}
     {% if section.settings.background_color != blank %}color-custom-{{ section.id }}{% endif %}
     section-resource-list
-    {% if section.settings.swatches_on_image %}lyss-swatches-on-image{% endif %}
     spacing-style
     gap-style
   "
@@ -106,12 +105,6 @@
     "groups": ["header", "footer"]
   },
   "settings": [
-    {
-      "type": "checkbox",
-      "id": "swatches_on_image",
-      "label": "Mostrar cores sobre a imagem",
-      "default": false
-    },
     {
       "type": "collection",
       "id": "collection",

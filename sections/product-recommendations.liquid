@@ -60,6 +60,7 @@
       section--{{ section.settings.section_width }}
       {% if section.settings.background_color != blank %}color-custom-{{ section.id }}{% endif %}
       section-resource-list
+      {% if section.settings.swatches_on_image %}lyss-swatches-on-image{% endif %}
       spacing-style
       gap-style
     "
@@ -146,7 +147,7 @@
             {% render 'resource-list-carousel',
               ref: 'resourceListCarousel',
               slides: slides,
-              slide_count: recommendations.products.size,
+              slide_count: slides.size,
               settings: section.settings
             %}
         {% endcase %}
@@ -170,7 +171,7 @@
           {% render 'resource-list-carousel',
             ref: 'resourceListCarouselMobile',
             slides: slides,
-            slide_count: recommendations.products.size,
+            slide_count: slides.size,
             settings: section.settings
           %}
         </div>
@@ -229,6 +230,12 @@
     }
   ],
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "swatches_on_image",
+      "label": "Mostrar cores sobre a imagem",
+      "default": false
+    },
     {
       "type": "product",
       "id": "product",

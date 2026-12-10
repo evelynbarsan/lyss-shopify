@@ -46,6 +46,29 @@
   transform: scale(1.1);
 }
 
+#header-component .header-actions__cart-icon {
+  --cart-bubble-top: -2px;
+  --cart-bubble-right: -2px;
+}
+
+#header-component .header-actions__cart-icon .cart-bubble {
+  color: inherit;
+}
+
+#header-component .header-actions__cart-icon .cart-bubble:not([data-maintain-ratio]) {
+  width: max-content;
+  min-width: var(--cart-bubble-size, 20px);
+  aspect-ratio: auto;
+}
+
+#header-component .header-actions__cart-icon .cart-bubble__background {
+  background: transparent;
+}
+
+#header-component .header-actions__cart-icon.header-actions__cart-icon--has-cart svg {
+  mask: none;
+}
+
 #header-component .account-button__icon {
   width: var(--lyss-header-icon-size);
   height: var(--lyss-header-icon-size);
