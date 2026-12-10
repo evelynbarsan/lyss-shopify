@@ -1,0 +1,71 @@
+{% if product.description != blank or section.settings.specifications != blank %}
+  <div
+    class="lyss-product-description"
+    style="--lyss-product-description-background: {{ section.settings.background_color }}; --lyss-product-description-text: {{ section.settings.text_color }}; --lyss-product-description-font: var(--font-{{ section.settings.font }}--family);"
+  >
+    {% if product.description != blank %}
+      <details class="lyss-product-description__panel" open>
+        <summary>{{ section.settings.description_heading | escape }}</summary>
+        <div class="lyss-product-description__content rte">{{ product.description }}</div>
+      </details>
+    {% endif %}
+    {% if section.settings.specifications != blank %}
+      <details class="lyss-product-description__panel" open>
+        <summary>{{ section.settings.specifications_heading | escape }}</summary>
+        <div class="lyss-product-description__content rte">{{ section.settings.specifications }}</div>
+      </details>
+    {% endif %}
+  </div>
+{% endif %}
+
+{% stylesheet %}
+  .lyss-product-description {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px;
+    background: var(--lyss-product-description-background);
+    color: var(--lyss-product-description-text);
+    font-family: var(--lyss-product-description-font);
+  }
+  .lyss-product-description__panel {
+    border: 1px solid #ded7c9;
+  }
+  .lyss-product-description__panel + .lyss-product-description__panel {
+    margin-top: 16px;
+  }
+  .lyss-product-description__panel summary {
+    padding: 18px 20px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .lyss-product-description__panel[open] summary {
+    border-bottom: 1px solid #ded7c9;
+  }
+  .lyss-product-description__content {
+    padding: 20px;
+    overflow-x: auto;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Descrição do produto",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "paragraph", "content": "A descrição é editada no cadastro de cada produto. Para especificações diferentes por produto, conecte o campo abaixo a um metafield." },
+    { "type": "text", "id": "description_heading", "label": "Título da descrição", "default": "Descrição do produto" },
+    { "type": "text", "id": "specifications_heading", "label": "Título das especificações", "default": "Especificações" },
+    { "type": "richtext", "id": "specifications", "label": "Especificações" },
+    { "type": "color", "id": "background_color", "label": "Cor de fundo", "default": "#ffffff" },
+    { "type": "color", "id": "text_color", "label": "Cor dos textos", "default": "#242424" },
+    { "type": "select", "id": "font", "label": "Fonte", "default": "body", "options": [
+      { "value": "body", "label": "Corpo" },
+      { "value": "heading", "label": "Título" },
+      { "value": "subheading", "label": "Subtítulo" },
+      { "value": "accent", "label": "Destaque" }
+    ] }
+  ],
+  "presets": [{ "name": "Descrição do produto" }]
+}
+{% endschema %}

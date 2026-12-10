@@ -36,7 +36,7 @@
 ></div>
 <collection-component view-event-payload="{{ collection | standard_event_data: 'view' | escape }}">
   <results-list
-    class="section product-grid-container{% if section.settings.swatches_on_image %} lyss-collection--swatches-on-image{% endif %}{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
+    class="section product-grid-container{% if section.settings.swatches_on_image %} lyss-swatches-on-image{% endif %}{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
     style="--padding-block-start: {{ section.settings.padding-block-start }}px; --padding-block-end: {{ section.settings.padding-block-end }}px;"
     section-id="{{ section.id }}"
     infinite-scroll="{{ section.settings.enable_infinite_scroll }}"
@@ -90,33 +90,6 @@
     </div>
   </results-list>
 </collection-component>
-
-{% stylesheet %}
-  .lyss-collection--swatches-on-image .product-grid__card > .group-block > .group-block-content {
-    position: static;
-  }
-
-  .lyss-collection--swatches-on-image .product-grid__card > .group-block > .group-block-content > product-swatches {
-    position: absolute;
-    inset-inline-end: 8px;
-    bottom: calc(100% + 8px);
-    z-index: 2;
-    width: calc(100% - 16px);
-    overflow: visible;
-    pointer-events: none;
-  }
-
-  .lyss-collection--swatches-on-image .product-grid__card:has(.quick-add) > .group-block > .group-block-content > product-swatches {
-    bottom: calc(100% + 60px);
-  }
-
-  .lyss-collection--swatches-on-image product-swatches form {
-    max-width: 100%;
-    background: #fff;
-    border-radius: 999px;
-    pointer-events: auto;
-  }
-{% endstylesheet %}
 
 {% schema %}
 {

@@ -139,7 +139,8 @@ export class Slideshow extends Component {
       if (!this.isConnected) return;
     }
 
-    const slideCount = this.slides?.length || 0;
+    const hasVariantSlides = this.refs.slides?.some((slide) => slide.hasAttribute('variant-image'));
+    const slideCount = hasVariantSlides ? this.refs.slides?.length || 0 : this.slides?.length || 0;
     slideCount <= 1 ? this.#setupSlideshowWithoutControls() : this.#setupSlideshow();
   }
 
@@ -155,8 +156,7 @@ export class Slideshow extends Component {
       this.#scroll.destroy();
     }
 
-    const slideCount = this.slides?.length || 0;
-    if (slideCount > 1) {
+    if (this.#scroll) {
       this.removeEventListener('mouseenter', this.suspend);
       this.removeEventListener('mouseleave', this.resume);
       this.removeEventListener('pointerenter', this.#handlePointerEnter);
