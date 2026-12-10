@@ -388,6 +388,19 @@
   },
   "settings": [
     {
+      "type": "checkbox",
+      "id": "show_breadcrumb",
+      "label": "Mostrar caminho do produto",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "breadcrumb_label",
+      "label": "Texto do link para o catálogo",
+      "default": "Catálogo",
+      "visible_if": "{{ section.settings.show_breadcrumb }}"
+    },
+    {
       "type": "header",
       "content": "t:content.layout"
     },
