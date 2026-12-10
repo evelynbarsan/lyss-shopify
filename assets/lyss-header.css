@@ -47,12 +47,17 @@
 }
 
 #header-component .header-actions__cart-icon {
-  --cart-bubble-top: -2px;
+  --cart-bubble-top: -6px;
   --cart-bubble-right: -2px;
 }
 
 #header-component .header-actions__cart-icon .cart-bubble {
   color: inherit;
+}
+
+#header-component .header-actions__cart-icon .cart-bubble__text {
+  font-size: 12px;
+  font-weight: 600;
 }
 
 #header-component .header-actions__cart-icon .cart-bubble:not([data-maintain-ratio]) {
