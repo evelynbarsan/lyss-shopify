@@ -23,18 +23,26 @@
         {% when 'pages' %}
           {% liquid
             assign about_url = block.settings.about_link
-            if about_url == blank and pages['sobre-nos'] != blank
+            if about_url == blank and pages['sobre-a-lyss'].published_at != blank
+              assign about_url = pages['sobre-a-lyss'].url
+            elsif about_url == blank and pages['sobre-nos'].published_at != blank
               assign about_url = pages['sobre-nos'].url
             endif
             assign policy_url = block.settings.policy_link
-            if policy_url == blank and pages['trocas-e-devolucoes'] != blank
+            if policy_url == blank and pages['trocas-e-devolucoes'].published_at != blank
               assign policy_url = pages['trocas-e-devolucoes'].url
             endif
             if policy_url == blank and shop.refund_policy != blank
               assign policy_url = shop.refund_policy.url
             endif
+            assign privacy_url = block.settings.privacy_link
+            if privacy_url == blank and pages['privacidade-e-cookies'].published_at != blank
+              assign privacy_url = pages['privacidade-e-cookies'].url
+            endif
             assign show_pages = false
             if block.settings.show_policy and policy_url != blank
+              assign show_pages = true
+            elsif block.settings.show_privacy and privacy_url != blank
               assign show_pages = true
             elsif request.design_mode
               assign show_pages = true
@@ -57,6 +65,13 @@
                   <a href="{{ policy_url }}">{{ block.settings.policy_label | escape }}</a>
                 {% elsif request.design_mode %}
                   <span>Selecione a página de trocas e devoluções.</span>
+                {% endif %}
+              {% endif %}
+              {% if block.settings.show_privacy %}
+                {% if privacy_url != blank %}
+                  <a href="{{ privacy_url }}">{{ block.settings.privacy_label | escape }}</a>
+                {% elsif request.design_mode %}
+                  <span>Publique ou selecione a página de privacidade e cookies.</span>
                 {% endif %}
               {% endif %}
             </nav>
@@ -213,7 +228,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 44px;
+    min-width: 32px;
+    width: 32px;
     min-height: 44px;
   }
 
@@ -319,6 +335,9 @@
         { "type": "checkbox", "id": "show_policy", "label": "Exibir trocas e devoluções", "default": true },
         { "type": "text", "id": "policy_label", "label": "Texto do link de trocas", "default": "Trocas e devoluções" },
         { "type": "url", "id": "policy_link", "label": "Página de trocas e devoluções" },
+        { "type": "checkbox", "id": "show_privacy", "label": "Exibir privacidade e cookies", "default": true },
+        { "type": "text", "id": "privacy_label", "label": "Texto do link de privacidade", "default": "Privacidade e cookies" },
+        { "type": "url", "id": "privacy_link", "label": "Página de privacidade e cookies" },
         { "type": "paragraph", "content": "Crie as páginas no admin da Shopify e selecione seus links aqui. A política da loja será usada se não houver uma página selecionada." }
       ]
     },
