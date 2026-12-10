@@ -63,6 +63,8 @@
   class="product-card size-style"
   style="{% render 'size-style', settings: block_settings %}"
   data-product-id="{{ product.id }}"
+  {% if has_quick_add %}data-lyss-quick-add{% endif %}
+  {% if has_mobile_quick_add %}data-lyss-mobile-quick-add{% endif %}
   id="product-card-{{ block.id }}"
   {% if settings.transition_to_main_product %}
     data-product-transition="true"

@@ -130,18 +130,7 @@
   {{ additional_blocks }}
 </div>
 
-{% stylesheet %}
-  .product-information {
-    gap: var(--gap) 0;
-  }
-
-  /* Base grid layout */
-  .product-information__grid {
-    display: grid;
-    grid-template-columns: subgrid;
-    grid-column: 1 / -1;
-  }
-
+{% style %}
   .product-information__breadcrumb {
     display: flex;
     flex-wrap: wrap;
@@ -170,6 +159,35 @@
     opacity: 0.7;
   }
 
+  @media screen and (max-width: 749px) {
+    .product-information__breadcrumb {
+      margin-inline: var(--page-margin);
+    }
+  }
+
+  @media screen and (min-width: 750px) {
+    .product-information__grid--half .product-information__breadcrumb {
+      grid-column: 2 / 4;
+    }
+
+    .section--full-width .product-information__breadcrumb {
+      margin-inline: var(--page-margin);
+    }
+  }
+{% endstyle %}
+
+{% stylesheet %}
+  .product-information {
+    gap: var(--gap) 0;
+  }
+
+  /* Base grid layout */
+  .product-information__grid {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
+  }
+
   /* Default column positions */
   .product-details {
     order: 1;
@@ -188,10 +206,6 @@
 
   /* Mobile styles */
   @media screen and (max-width: 749px) {
-    .product-information__breadcrumb {
-      margin-inline: var(--page-margin);
-    }
-
     .product-information__media {
       grid-column: 1 / -1;
     }
@@ -205,14 +219,6 @@
   @media screen and (min-width: 750px) {
     .product-information__grid {
       grid-column: 2;
-    }
-
-    .product-information__grid--half .product-information__breadcrumb {
-      grid-column: 2 / 4;
-    }
-
-    .section--full-width .product-information__breadcrumb {
-      margin-inline: var(--page-margin);
     }
 
     /* Position when there is no media */

@@ -1,0 +1,17 @@
+{%- assign color_name = value | strip | downcase -%}
+{%- case color_name -%}
+  {%- when 'black', 'preto', 'preta' -%}#000000
+  {%- when 'white', 'branco', 'branca' -%}#ffffff
+  {%- when 'beige', 'bege' -%}#d4c2a8
+  {%- when 'pink', 'rosa' -%}#edbdca
+  {%- when 'red', 'vermelho', 'vermelha' -%}#b3262d
+  {%- when 'blue', 'azul' -%}#2868a2
+  {%- when 'navy', 'azul marinho', 'marinho' -%}#172c49
+  {%- when 'green', 'verde' -%}#39734a
+  {%- when 'brown', 'marrom' -%}#795548
+  {%- when 'gray', 'grey', 'cinza' -%}#888888
+  {%- when 'yellow', 'amarelo', 'amarela' -%}#e3bc42
+  {%- when 'purple', 'roxo', 'roxa' -%}#79518a
+  {%- when 'orange', 'laranja' -%}#dc7835
+  {%- when 'off white', 'off-white' -%}#f4f1e8
+{%- endcase -%}

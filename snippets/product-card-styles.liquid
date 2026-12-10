@@ -21,8 +21,17 @@
     pointer-events: none;
   }
 
-  .lyss-swatches-on-image .product-grid__card:has(.quick-add) > .group-block > .group-block-content > product-swatches {
-    bottom: calc(100% + 60px);
+  @media screen and (min-width: 750px) {
+    .lyss-swatches-on-image product-card[data-lyss-quick-add] .product-grid__card > .group-block > .group-block-content > product-swatches {
+      bottom: calc(100% + 60px);
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .lyss-swatches-on-image product-card[data-lyss-mobile-quick-add] .product-grid__card > .group-block > .group-block-content > product-swatches {
+      inset-inline-end: 60px;
+      width: calc(100% - 68px);
+    }
   }
 
   .lyss-swatches-on-image product-swatches form {

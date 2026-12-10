@@ -71,6 +71,17 @@
   .hidden-swatches__count:hover {
     color: var(--color-foreground-rgb);
   }
+
+  .lyss-swatch-label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 2px 6px;
+    border: 1px solid currentColor;
+    border-radius: 12px;
+    font-size: 11px;
+    line-height: 1.2;
+  }
 {% endstylesheet %}
 
 {% liquid
@@ -101,9 +112,10 @@
     {%- for product_option in product_resource.options_with_values -%}
       {%- liquid
         assign swatch_count = product_option.values | map: 'swatch' | compact | size
+        assign option_name = product_option.name | strip | downcase
       -%}
 
-      {% if swatch_count == 0 %}
+      {% if swatch_count == 0 and option_name != 'color' and option_name != 'colour' and option_name != 'cor' and option_name != 'cores' %}
         {% continue %}
       {% endif %}
 
@@ -199,10 +211,18 @@
                   data-variant-id="{{ first_available_variant.id | default: option_value_variant.id }}"
                   data-first-available-or-first-variant-id="{{ first_available_variant.id | default: option_value_variant.id }}"
                 >
-                {% render 'swatch',
-                  swatch: product_option_value.swatch,
-                  variant_image: featured_media,
-                %}
+                {% capture fallback_color %}{% render 'lyss-swatch-color', value: product_option_value.name %}{% endcapture %}
+                {% assign fallback_color = fallback_color | strip %}
+                {% if product_option_value.swatch != blank or settings.show_variant_image and featured_media != blank %}
+                  {% render 'swatch',
+                    swatch: product_option_value.swatch,
+                    variant_image: featured_media,
+                  %}
+                {% elsif fallback_color != blank %}
+                  <span class="swatch" style="--swatch-background: {{ fallback_color }};"></span>
+                {% else %}
+                  <span class="lyss-swatch-label">{{ product_option_value.name | escape }}</span>
+                {% endif %}
                 {% render 'strikethrough-variant', product_option: product_option_value %}
               </label>
             </li>
