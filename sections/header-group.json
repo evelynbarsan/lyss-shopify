@@ -30,27 +30,38 @@
         "localization_row": "top",
         "section_width": "full-width",
         "section_height": "standard",
+        "lyss_solid_header_height": 84,
         "enable_sticky_header": "scroll-up",
         "divider_width": 0,
         "divider_size": "page-width",
+        "divider_color": "",
         "border_width": 0,
+        "bottom_border_color": "",
         "actions_display_style": "icon",
         "actions_font_size": "0.875rem",
         "actions_font": "body",
         "actions_text_case": "none",
-        "background_color_top": "#ffffff0D",
+        "background_color_top": "#ffffff0d",
+        "lyss_solid_header_color": "#614D1F",
         "text_color_top": "#ffffff",
-        "text_color_transparent_home": "#ffffff",
+        "background_color_bottom": "",
+        "text_color_bottom": "",
         "bubble_style": "default",
+        "bubble_background_color": "",
+        "bubble_text_color": "",
         "enable_transparent_header_home": true,
         "home_inverse_logo": false,
+        "text_color_transparent_home": "#ffffff",
         "enable_transparent_header_product": false,
         "product_inverse_logo": false,
+        "text_color_transparent_product": "",
         "enable_transparent_header_collection": false,
         "collection_inverse_logo": false,
         "text_color_transparent_collection": "#ffffff"
       }
     }
   },
-  "order": ["header_section"]
+  "order": [
+    "header_section"
+  ]
 }
