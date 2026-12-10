@@ -507,7 +507,13 @@
             <a class="lyss-mobile-nav__account-button" href="{{ routes.account_url }}">Minha conta</a>
           {% else %}
             <p>Faça seu login ou cadastro</p>
+            <shopify-account class="lyss-mobile-nav__account-component" menu="{{ section.settings.customer_account_menu | escape }}">
+              <span slot="signed-out-avatar">Entrar</span>
+            </shopify-account>
             <a class="lyss-mobile-nav__account-button" href="{{ routes.account_login_url }}">Entrar</a>
+            <shopify-account class="lyss-mobile-nav__account-component lyss-mobile-nav__account-component--secondary" menu="{{ section.settings.customer_account_menu | escape }}">
+              <span slot="signed-out-avatar">Cadastrar</span>
+            </shopify-account>
             <a class="lyss-mobile-nav__account-button lyss-mobile-nav__account-button--secondary" href="{{ routes.account_register_url }}">Cadastrar</a>
           {% endif %}
         {% endif %}

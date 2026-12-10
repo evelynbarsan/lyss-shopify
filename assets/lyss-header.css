@@ -47,11 +47,6 @@
   height: var(--lyss-header-icon-size);
 }
 
-#header-component .account-button__icon,
-.lyss-preview-header__actions a:nth-child(2) svg {
-  transform: scaleY(1.15);
-}
-
 #header-component .search-action .svg-wrapper > svg,
 #header-component .account-button__icon,
 #header-component .header-actions__cart-icon .svg-wrapper > svg,
@@ -90,9 +85,12 @@
 #header-component .lyss-header-logo__image {
   display: block;
   width: 100%;
-  height: auto;
-  filter: saturate(0) brightness(2);
+  height: 100%;
   object-fit: contain;
+}
+
+#header-component .lyss-header-logo__image--default {
+  filter: saturate(0) brightness(2);
 }
 
 #header-component .lyss-header-menu,
@@ -101,7 +99,7 @@
   align-items: center;
   justify-content: center;
   gap: clamp(1.25rem, 3vw, 3rem);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.2;
   white-space: nowrap;
 }
@@ -160,6 +158,10 @@
 }
 
 @media screen and (max-width: 769px) {
+  #header-component .header__row {
+    position: static;
+  }
+
   #header-component .header__row--top {
     height: 70px;
   }
@@ -292,8 +294,16 @@
     font-size: 14px;
   }
 
-  .lyss-mobile-nav__account-button {
+  .lyss-mobile-nav__account-component {
+    display: block;
+    width: 100%;
+  }
+
+  .lyss-mobile-nav__account-button,
+  .lyss-mobile-nav__account-component::part(signed-out-avatar) {
     display: flex;
+    box-sizing: border-box;
+    width: 100%;
     min-height: 44px;
     align-items: center;
     justify-content: center;
@@ -308,14 +318,26 @@
     text-decoration: none;
   }
 
-  .lyss-mobile-nav__account-button--secondary {
+  .lyss-mobile-nav__account-component:not(:defined) {
+    display: none;
+  }
+
+  .lyss-mobile-nav__account-component:defined + .lyss-mobile-nav__account-button {
+    display: none;
+  }
+
+  .lyss-mobile-nav__account-button--secondary,
+  .lyss-mobile-nav__account-component--secondary::part(signed-out-avatar) {
     background: #fff;
     color: #614d1f;
   }
 
   .lyss-mobile-nav__account-button:hover,
   .lyss-mobile-nav__account-button:focus-visible,
-  .lyss-mobile-nav__account-button:active {
+  .lyss-mobile-nav__account-button:active,
+  .lyss-mobile-nav__account-component::part(signed-out-avatar):hover,
+  .lyss-mobile-nav__account-component::part(signed-out-avatar):focus-visible,
+  .lyss-mobile-nav__account-component::part(signed-out-avatar):active {
     background: #806b3e;
     color: #fff;
     text-decoration: none;
@@ -323,7 +345,10 @@
 
   .lyss-mobile-nav__account-button--secondary:hover,
   .lyss-mobile-nav__account-button--secondary:focus-visible,
-  .lyss-mobile-nav__account-button--secondary:active {
+  .lyss-mobile-nav__account-button--secondary:active,
+  .lyss-mobile-nav__account-component--secondary::part(signed-out-avatar):hover,
+  .lyss-mobile-nav__account-component--secondary::part(signed-out-avatar):focus-visible,
+  .lyss-mobile-nav__account-component--secondary::part(signed-out-avatar):active {
     background: #f1ede8;
     color: #614d1f;
   }
@@ -493,9 +518,11 @@
 .lyss-catalog-hero__content h1 {
   margin: 0;
   color: inherit;
-  font-size: clamp(4.8rem, 7vw, 8rem);
+  font-size: clamp(48px, 7vw, 80px);
   font-weight: 400;
   line-height: 1.05;
+  overflow-wrap: anywhere;
+  word-break: normal;
   text-shadow: 0 2px 18px rgba(16, 24, 39, 0.28);
 }
 
@@ -507,7 +534,7 @@
   text-shadow: 0 1px 10px rgba(16, 24, 39, 0.28);
 }
 
-@media screen and (max-width: 749px) {
+@media screen and (max-width: 769px) {
   .lyss-catalog-hero {
     min-height: min(var(--catalog-hero-height, 608px), 537px);
   }
@@ -517,10 +544,10 @@
   }
 
   .lyss-catalog-hero__content {
-    padding: calc(var(--header-group-height, 96px) + 2.4rem) 2.4rem 3.2rem;
+    padding: calc(var(--header-group-height, 70px) + 24px) 24px 32px;
   }
 
   .lyss-catalog-hero__content h1 {
-    font-size: clamp(4.4rem, 12vw, 6rem);
+    font-size: clamp(32px, 8vw, 48px);
   }
 }

@@ -2746,17 +2746,41 @@ a:hover {
   white-space: nowrap;
 }
 
-#b_3647728_1_179063885209621186 :is(.gpr82, .gpr83, .gpr84, .gpr85, .gpr86)::after {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+#b_3647728_1_179063885209621186 :is(.gpr82, .gpr83, .gpr84, .gpr85, .gpr86) .lyss-feature-icon--default {
   border: 1px solid #eee9df;
   border-radius: 50%;
-  background: #fff url('lyss-feature-check.svg') center / 70% no-repeat;
-  content: '';
-  pointer-events: none;
+  background: #fff;
+}
+
+#b_3647728_1_179063885209621186 :is(.gpr82, .gpr83, .gpr84, .gpr85, .gpr86) picture img {
+  object-fit: contain;
+}
+
+#b_3647728_1_179063885209621186 :is(.gpr82, .gpr83, .gpr84, .gpr85, .gpr86) .lyss-feature-icon--default img {
+  padding: 15%;
+}
+
+#e_3647728_1_179064187545019497 .c picture img,
+#e_3647728_1_179003181372266611 .c picture img,
+#e_3647728_1_179063627483948551 .c picture img,
+#e_3647728_1_179064207284379619 .c picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+#e_3647728_1_179003181372266611 {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 769px) {
+  #e_3647728_1_179064187545019497 {
+    left: 50%;
+    transform: translateX(-50%);
+  }
 }
 
 @media (min-width: 770px) and (max-width: 985px) {

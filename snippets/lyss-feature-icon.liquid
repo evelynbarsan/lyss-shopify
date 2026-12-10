@@ -1,0 +1,10 @@
+{% assign icon = benefit.settings.icon | default: feature_pattern.settings.image %}
+{% if icon != blank %}
+  <picture>
+    {{ icon | image_url: width: 400 | image_tag: class: 'imagem_fundo', alt: '' }}
+  </picture>
+{% else %}
+  <picture class="lyss-feature-icon--default">
+    <img src="{{ 'lyss-feature-check.svg' | asset_url }}" class="imagem_fundo" alt="" width="24" height="24">
+  </picture>
+{% endif %}

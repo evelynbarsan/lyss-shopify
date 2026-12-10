@@ -9,6 +9,8 @@
 {%- assign cta_art = section.blocks | where: 'type', 'cta_art' | first -%}
 {%- assign final_art = section.blocks | where: 'type', 'final_art' | first -%}
 {%- assign feature_pattern = section.blocks | where: 'type', 'feature_pattern' | first -%}
+{%- assign hero_logo = hero_art.settings.image | default: settings.logo -%}
+{%- assign final_logo = final_art.settings.image | default: settings.logo -%}
 {%- assign audience_items = section.blocks | where: 'type', 'audience_item' -%}
 {%- assign benefit_items = section.blocks | where: 'type', 'benefit_item' -%}
 {%- assign step_items = section.blocks | where: 'type', 'step_item' -%}
@@ -25,12 +27,7 @@
 {%- assign collection_button_url = section.settings.collection_button_url | default: routes.all_products_collection_url -%}
 {%- assign audience_button_url = section.settings.audience_button_url | default: whatsapp_url -%}
 {%- assign cta_button_url = section.settings.cta_button_url | default: whatsapp_url -%}
-<div
-  id=site
-  {% if feature_pattern.settings.image != blank %}
-    style="--sf-img-14: url('{{ feature_pattern.settings.image | image_url: width: 1536 }}')"
-  {% endif %}
->
+<div id=site>
   <div class="gp-page gp-design-root">
     <div
       id=b_3647728_1_mubnss3ffdqmds6a9e
@@ -72,8 +69,8 @@
             class="conteudo imagem elemento_imagem c e_imagem"
             style="z-index:15;border-color:var(--g-border-none-color);border-style:var(--g-border-none-style);border-width:var(--g-border-none-width);filter:saturate(0) brightness(2);opacity:1;border-radius:var(--g-border-none-radius)"
           ><picture>
-            {% if hero_art.settings.image != blank %}
-              {{ hero_art.settings.image | image_url: width: 2049 | image_tag: class: 'imagem_fundo', alt: hero_art.settings.image.alt }}
+            {% if hero_logo != blank %}
+              {{ hero_logo | image_url: width: 2049 | image_tag: class: 'imagem_fundo', alt: hero_logo.alt }}
             {% else %}
               <img src="{{ 'lyss-image-14.webp' | asset_url }}" alt class=imagem_fundo width=2049 height=1152>
             {% endif %}
@@ -92,8 +89,8 @@
           class="element gpc-blocos_bloco_elemento elemento_imagem gpc-e e_imagem e_3647728_1_179064187545019497 gpr12"
         >
           <div class="conteudo imagem elemento_imagem c e_imagem gpr13"><picture>
-            {% if hero_art.settings.image != blank %}
-              {{ hero_art.settings.image | image_url: width: 400 | image_tag: class: 'imagem_fundo', alt: hero_art.settings.image.alt }}
+            {% if hero_logo != blank %}
+              {{ hero_logo | image_url: width: 400 | image_tag: class: 'imagem_fundo', alt: hero_logo.alt }}
             {% else %}
               <img src="{{ 'lyss-image-14.webp' | asset_url }}" alt="" class="imagem_fundo" width="136" height="78">
             {% endif %}
@@ -427,14 +424,7 @@
           <div
             class="conteudo imagem elemento_imagem c e_imagem"
             style="z-index:15;border-color:var(--g-border-none-color);border-style:var(--g-border-none-style);border-width:var(--g-border-none-width);filter:hue-rotate(0deg) saturate(1) brightness(1) contrast(1) invert(0) sepia(0) blur(0px) grayscale(0);opacity:1;border-radius:var(--g-border-none-radius)"
-          ><picture><img
-  src="{{ 'lyss-image-16.svg' | asset_url }}"
-  class=imagem_fundo
-  alt
-  width=1536
-  height=1536
-  style="background-blend-mode:normal!important;background-clip:content-box!important;background-position:50% 50%!important;background-color:rgba(0,0,0,0)!important;background-image:var(--sf-img-14)!important;background-size:cover!important;background-origin:content-box!important;background-repeat:no-repeat!important;background-attachment:scroll!important"
-></picture></div>
+          >{% render 'lyss-feature-icon', benefit: benefit_1, feature_pattern: feature_pattern %}</div>
         </div>
         <div
           id=e_3647728_1_179063949180985245
@@ -443,14 +433,7 @@
           <div
             class="conteudo imagem elemento_imagem c e_imagem"
             style="z-index:15;border-color:var(--g-border-none-color);border-style:var(--g-border-none-style);border-width:var(--g-border-none-width);filter:hue-rotate(0deg) saturate(1) brightness(1) contrast(1) invert(0) sepia(0) blur(0px) grayscale(0);opacity:1;border-radius:var(--g-border-none-radius)"
-          ><picture><img
-  src="{{ 'lyss-image-16.svg' | asset_url }}"
-  class=imagem_fundo
-  alt
-  width=1536
-  height=1536
-  style="background-blend-mode:normal!important;background-clip:content-box!important;background-position:50% 50%!important;background-color:rgba(0,0,0,0)!important;background-image:var(--sf-img-14)!important;background-size:cover!important;background-origin:content-box!important;background-repeat:no-repeat!important;background-attachment:scroll!important"
-></picture></div>
+          >{% render 'lyss-feature-icon', benefit: benefit_2, feature_pattern: feature_pattern %}</div>
         </div>
         <div
           id=e_3647728_1_179063950226498778
@@ -459,14 +442,7 @@
           <div
             class="conteudo imagem elemento_imagem c e_imagem"
             style="z-index:15;border-color:var(--g-border-none-color);border-style:var(--g-border-none-style);border-width:var(--g-border-none-width);filter:hue-rotate(0deg) saturate(1) brightness(1) contrast(1) invert(0) sepia(0) blur(0px) grayscale(0);opacity:1;border-radius:var(--g-border-none-radius)"
-          ><picture><img
-  src="{{ 'lyss-image-16.svg' | asset_url }}"
-  class=imagem_fundo
-  alt
-  width=1536
-  height=1536
-  style="background-blend-mode:normal!important;background-clip:content-box!important;background-position:50% 50%!important;background-color:rgba(0,0,0,0)!important;background-image:var(--sf-img-14)!important;background-size:cover!important;background-origin:content-box!important;background-repeat:no-repeat!important;background-attachment:scroll!important"
-></picture></div>
+          >{% render 'lyss-feature-icon', benefit: benefit_3, feature_pattern: feature_pattern %}</div>
         </div>
         <div
           id=e_3647728_1_179063950640461083
@@ -475,14 +451,7 @@
           <div
             class="conteudo imagem elemento_imagem c e_imagem"
             style="z-index:15;border-color:var(--g-border-none-color);border-style:var(--g-border-none-style);border-width:var(--g-border-none-width);filter:hue-rotate(0deg) saturate(1) brightness(1) contrast(1) invert(0) sepia(0) blur(0px) grayscale(0);opacity:1;border-radius:var(--g-border-none-radius)"
-          ><picture><img
-  src="{{ 'lyss-image-16.svg' | asset_url }}"
-  class=imagem_fundo
-  alt
-  width=1536
-  height=1536
-  style="background-blend-mode:normal!important;background-clip:content-box!important;background-position:50% 50%!important;background-color:rgba(0,0,0,0)!important;background-image:var(--sf-img-14)!important;background-size:cover!important;background-origin:content-box!important;background-repeat:no-repeat!important;background-attachment:scroll!important"
-></picture></div>
+          >{% render 'lyss-feature-icon', benefit: benefit_4, feature_pattern: feature_pattern %}</div>
         </div>
         <div
           id=e_3647728_1_179063951420735283
@@ -491,14 +460,7 @@
           <div
             class="conteudo imagem elemento_imagem c e_imagem"
             style="z-index:15;border-color:var(--g-border-none-color);border-style:var(--g-border-none-style);border-width:var(--g-border-none-width);filter:hue-rotate(0deg) saturate(1) brightness(1) contrast(1) invert(0) sepia(0) blur(0px) grayscale(0);opacity:1;border-radius:var(--g-border-none-radius)"
-          ><picture><img
-  src="{{ 'lyss-image-16.svg' | asset_url }}"
-  class=imagem_fundo
-  alt
-  width=1536
-  height=1536
-  style="background-blend-mode:normal!important;background-clip:content-box!important;background-position:50% 50%!important;background-color:rgba(0,0,0,0)!important;background-image:var(--sf-img-14)!important;background-size:cover!important;background-origin:content-box!important;background-repeat:no-repeat!important;background-attachment:scroll!important"
-></picture></div>
+          >{% render 'lyss-feature-icon', benefit: benefit_5, feature_pattern: feature_pattern %}</div>
         </div>
       </div>
     </div>
@@ -687,8 +649,8 @@
             class="conteudo imagem elemento_imagem c e_imagem"
             style="z-index:15;border-color:var(--g-border-none-color);border-style:var(--g-border-none-style);border-width:var(--g-border-none-width);filter:hue-rotate(0deg) saturate(1) brightness(1) contrast(1) invert(0) sepia(0) blur(0px) grayscale(0);opacity:1;border-radius:var(--g-border-none-radius)"
           ><picture>
-            {% if final_art.settings.image != blank %}
-              {{ final_art.settings.image | image_url: width: 2049 | image_tag: class: 'imagem_fundo', alt: final_art.settings.image.alt }}
+            {% if final_logo != blank %}
+              {{ final_logo | image_url: width: 2049 | image_tag: class: 'imagem_fundo', alt: final_logo.alt }}
             {% else %}
               <img src="{{ 'lyss-image-18.webp' | asset_url }}" class=imagem_fundo alt width=2049 height=1152>
             {% endif %}
@@ -837,7 +799,7 @@
           "type": "image_picker",
           "id": "image",
           "label": "Imagem",
-          "info": "Se ficar vazio, a imagem atual da página inicial será mantida."
+          "info": "Se ficar vazia, usa a logo das configurações do tema ou a imagem original."
         }
       ]
     },
@@ -914,7 +876,7 @@
           "type": "image_picker",
           "id": "image",
           "label": "Imagem",
-          "info": "Se ficar vazio, a imagem atual da página inicial será mantida."
+          "info": "Se ficar vazia, usa a logo das configurações do tema ou a imagem original."
         }
       ]
     },
@@ -927,7 +889,7 @@
           "type": "image_picker",
           "id": "image",
           "label": "Imagem do padrão",
-          "info": "Se ficar vazio, o padrão atual será mantido."
+          "info": "Imagem usada nos diferenciais sem ícone próprio. Se ficar vazia, será exibido o ícone de confirmação."
         }
       ]
     },
@@ -950,6 +912,12 @@
       "name": "Diferencial",
       "limit": 5,
       "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Ícone",
+          "info": "Se estiver vazio, usa a imagem do padrão dos diferenciais ou o ícone de confirmação."
+        },
         {
           "type": "text",
           "id": "title",
