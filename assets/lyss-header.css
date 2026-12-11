@@ -539,8 +539,9 @@
 }
 
 .lyss-catalog-hero__image {
+  --catalog-hero-image-position: center top;
   object-fit: cover;
-  object-position: center;
+  object-position: var(--catalog-hero-image-position);
 }
 
 .lyss-catalog-hero__overlay {
@@ -595,7 +596,7 @@
   }
 
   .lyss-catalog-hero__image {
-    object-position: 68% center;
+    --catalog-hero-image-position: 68% top;
   }
 
   .lyss-catalog-hero__content {
