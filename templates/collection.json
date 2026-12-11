@@ -12,6 +12,7 @@
     "catalog_hero": {
       "type": "catalog-hero",
       "settings": {
+        "image": "shopify://shop_images/Imagem_do_ChatGPT_28_de_set._de_2026_20_20_40.webp",
         "heading": "Produtos",
         "text_color": "",
         "overlay_color": "",
