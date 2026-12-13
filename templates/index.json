@@ -12,6 +12,10 @@
     "main": {
       "type": "landing-page",
       "blocks": {
+        "hero_background": {
+          "type": "hero_background",
+          "settings": {}
+        },
         "hero_art": {
           "type": "hero_art",
           "settings": {}
@@ -156,6 +160,7 @@
         }
       },
       "block_order": [
+        "hero_background",
         "hero_art",
         "collection_bg",
         "collection_art",
