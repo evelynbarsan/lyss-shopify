@@ -688,10 +688,14 @@
   }
 }
 
+body:has(#header-component[data-lyss-header-style='modern']) {
+  --lyss-hero-header-height-extra: 60px;
+}
+
 .lyss-catalog-hero {
   position: relative;
   display: flex;
-  min-height: var(--catalog-hero-height, 320px);
+  min-height: calc(var(--catalog-hero-height, 320px) + var(--lyss-hero-header-height-extra, 0px));
   overflow: hidden;
   isolation: isolate;
 }
@@ -758,7 +762,10 @@
 
 @media screen and (max-width: 769px) {
   .lyss-catalog-hero {
-    min-height: min(var(--catalog-hero-height, 320px), 537px);
+    min-height: min(
+      calc(var(--catalog-hero-height, 320px) + var(--lyss-hero-header-height-extra, 0px)),
+      537px
+    );
   }
 
   .lyss-catalog-hero__image {
