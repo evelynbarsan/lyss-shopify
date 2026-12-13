@@ -340,6 +340,7 @@
 <header-component
   id="header-component"
   class="{{ class }}"
+  data-lyss-header-style="{{ section.settings.lyss_header_style | default: 'classic' }}"
   data-theme-color="rgb({{ top_row_color.rgb | default: settings.page_background_color.rgb }})"
   data-bubble-style="{{ section.settings.bubble_style }}"
   {% if section.settings.lyss_header_shadow %}
@@ -1309,6 +1310,20 @@
   "tag": "header",
   "class": "header-section",
   "settings": [
+    {
+      "type": "header",
+      "content": "Estilo do cabeçalho"
+    },
+    {
+      "type": "select",
+      "id": "lyss_header_style",
+      "label": "Layout",
+      "options": [
+        { "value": "classic", "label": "Clássico (atual)" },
+        { "value": "modern", "label": "Moderno (cápsula)" }
+      ],
+      "default": "classic"
+    },
     {
       "type": "header",
       "content": "t:content.logo"

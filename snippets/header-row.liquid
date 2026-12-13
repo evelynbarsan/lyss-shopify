@@ -30,6 +30,13 @@
     assign item_row = settings[row_key] | default: 'top'
     assign item_column = settings[column_key] | default: 'left'
 
+    if settings.lyss_header_style == 'modern' and row == 'top'
+      if item == 'logo' or item == 'menu'
+        assign item_row = 'top'
+        assign item_column = 'left'
+      endif
+    endif
+
     case item
       when 'actions'
         assign item_column = 'right'

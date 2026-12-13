@@ -157,6 +157,53 @@
   filter: saturate(0) brightness(2);
 }
 
+#header-component.header[data-lyss-header-style='modern'] .header__underlay-closed {
+  background: transparent;
+}
+
+#header-component[data-lyss-header-style='modern'] .header__row--top {
+  width: calc(100% - clamp(24px, 5vw, 96px));
+  max-width: 1800px;
+  margin: 18px auto 0;
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+#header-component[data-lyss-header-style='modern'] .header__row--top .header__columns {
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 999px;
+  background-color: rgba(245, 239, 230, 0.92);
+  background-color: color-mix(in srgb, var(--color-background-top-row) 78%, transparent);
+  color: #3a3123;
+  --color-foreground: #3a3123;
+  --color-foreground-rgb: 58, 49, 35;
+}
+
+#header-component[data-lyss-header-style='modern'][data-lyss-header-shadow] .header__row--top .header__columns {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+#header-component[data-lyss-header-style='modern'] .lyss-header-logo__image--default {
+  filter: brightness(0);
+}
+
+@media screen and (min-width: 770px) {
+  body.lyss-home #header-component[data-lyss-header-style='modern'] .header__column--left .lyss-header-logo,
+  body.lyss-solid-header #header-component[data-lyss-header-style='modern'] .header__column--left .lyss-header-logo {
+    position: relative;
+    inset: auto;
+    width: 100px;
+    height: 58px;
+    margin: 0;
+  }
+}
+
+@media screen and (max-width: 769px) {
+  #header-component[data-lyss-header-style='modern'] .header__row--top {
+    margin-top: 8px;
+  }
+}
+
 #header-component .lyss-header-menu,
 .lyss-preview-header .lyss-header-menu {
   display: flex;
@@ -307,6 +354,12 @@
     background: transparent;
     color: #fff;
     cursor: pointer;
+  }
+
+  #header-component[data-lyss-header-style='modern'] header-actions .header-actions__action:not(.account-button),
+  #header-component[data-lyss-header-style='modern'] .lyss-mobile-nav__toggle {
+    --button-color: #3a3123;
+    color: #3a3123;
   }
 
   .lyss-mobile-nav__toggle svg {
@@ -523,7 +576,7 @@
 }
 
 @media screen and (min-width: 770px) and (max-width: 985px) {
-  .lyss-home #header-component .header__column--left .lyss-header-logo {
+  .lyss-home #header-component:not([data-lyss-header-style='modern']) .header__column--left .lyss-header-logo {
     margin-left: max(0px, calc(78px * var(--lyss-desktop-scale, 1) - var(--page-margin, 0px)));
   }
 
