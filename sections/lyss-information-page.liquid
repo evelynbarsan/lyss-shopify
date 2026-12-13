@@ -1,5 +1,9 @@
-<div class="lyss-information-page">
+<div class="lyss-information-page{% if page.handle == 'trocas-e-devolucoes' %} lyss-information-page--returns{% endif %}">
+  {% if page.handle == 'trocas-e-devolucoes' %}
+    <p class="lyss-information-page__eyebrow">Ajuda</p>
+  {% endif %}
   <h1>{{ page.title | escape }}</h1>
+  <div class="lyss-information-page__divider" aria-hidden="true"></div>
   <div class="rte">
     {% if page.content != blank %}
       {{ page.content }}
@@ -7,6 +11,12 @@
       {{ section.settings.content }}
     {% endif %}
   </div>
+  {% if page.handle == 'trocas-e-devolucoes' %}
+    {% assign help_page = pages['ajuda'] | default: pages['central-de-ajuda'] %}
+    <a class="lyss-information-page__help-link" href="{{ help_page.url | default: '/pages/ajuda' }}">
+      Ver a Central de Ajuda
+    </a>
+  {% endif %}
 </div>
 
 {% stylesheet %}
@@ -20,9 +30,110 @@
     margin: 0 0 32px;
   }
 
+  .lyss-information-page__divider {
+    width: 64px;
+    height: 2px;
+    margin: -16px 0 28px;
+    border-radius: 2px;
+    background: #bba77e;
+  }
+
+  .lyss-information-page--returns {
+    max-width: 720px;
+  }
+
+  .lyss-information-page__eyebrow {
+    margin: 0 0 10px;
+    color: #806b3e;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .lyss-information-page--returns h1 {
+    max-width: 600px;
+    margin-bottom: 32px;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .lyss-information-page--returns .rte {
+    line-height: 1.75;
+  }
+
+  .lyss-information-page--returns .rte > p:first-of-type {
+    margin-bottom: 24px;
+    font-size: 1rem;
+  }
+
+  .lyss-information-page--returns .rte > p:nth-of-type(n + 2) {
+    position: relative;
+    margin: 0 0 12px;
+    padding: 18px 20px 18px 58px;
+    border-radius: 4px;
+    background: #f0e2d4;
+    counter-increment: return-step;
+  }
+
+  .lyss-information-page--returns .rte {
+    counter-reset: return-step;
+  }
+
+  .lyss-information-page--returns .rte > p:nth-of-type(n + 2)::before {
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    color: #806b3e;
+    content: counter(return-step, decimal-leading-zero);
+    font-weight: 700;
+  }
+
+  .lyss-information-page__help-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-top: 20px;
+    padding: 10px 20px;
+    border: 1px solid #806b3e;
+    border-radius: 2px;
+    color: #614d1f;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  .lyss-information-page__help-link:hover,
+  .lyss-information-page__help-link:focus-visible {
+    background: #806b3e;
+    color: #fff;
+  }
+
   @media screen and (max-width: 749px) {
     .lyss-information-page {
       padding: 40px 0 56px;
+    }
+
+    .lyss-information-page--returns h1 {
+      font-size: clamp(2.15rem, 10vw, 3rem);
+    }
+
+    .lyss-information-page--returns .rte > p:nth-of-type(n + 2) {
+      padding: 16px 16px 16px 48px;
+    }
+
+    .lyss-information-page--returns .rte > p:nth-of-type(n + 2)::before {
+      top: 16px;
+      left: 16px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lyss-information-page__help-link {
+      transition: none;
     }
   }
 {% endstylesheet %}

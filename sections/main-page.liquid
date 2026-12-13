@@ -1,3 +1,10 @@
+{% liquid
+  assign is_help_page = false
+  if page.handle contains 'ajuda' or page.title contains 'Ajuda'
+    assign is_help_page = true
+  endif
+%}
+
 {% unless page.handle == 'sobre-a-lyss' or page.handle == 'trocas-e-devolucoes' or page.handle == 'privacidade-e-cookies' %}
 {% liquid
   if section.settings.background_color != blank
@@ -8,7 +15,7 @@
 <div
   class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
 ></div>
-<div class="section page-width-content{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}">
+<div class="section page-width-content{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}{% if is_help_page %} lyss-help-page{% endif %}">
   <div
     class="
       spacing-style
@@ -25,7 +32,159 @@
     {% content_for 'blocks' %}
   </div>
 </div>
+{% if is_help_page %}
+  <script src="{{ 'lyss-help-page.js' | asset_url }}" defer></script>
+{% endif %}
 {% endunless %}
+
+{% stylesheet %}
+  .lyss-help-page .section-content-wrapper {
+    width: min(calc(100% - 48px), 760px);
+    max-width: 760px;
+    margin-inline: auto;
+    gap: 0;
+  }
+
+  .lyss-help-page .section-content-wrapper h1 {
+    max-width: 620px;
+    margin: 0 0 24px;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .lyss-help-page .section-content-wrapper h1::after {
+    display: block;
+    width: 64px;
+    height: 2px;
+    margin-top: 18px;
+    border-radius: 2px;
+    background: #bba77e;
+    content: '';
+  }
+
+  .lyss-help-page .page-content {
+    width: 100%;
+    max-width: none;
+  }
+
+  .lyss-help-page .page-content rte-formatter {
+    display: block;
+  }
+
+  .lyss-help-page .page-content p {
+    line-height: 1.75;
+  }
+
+  .lyss-help-page .page-content h2 {
+    margin-block: 36px 12px;
+    color: #614d1f;
+    font-size: clamp(1.35rem, 2.5vw, 1.7rem);
+    line-height: 1.25;
+    scroll-margin-top: 120px;
+  }
+
+  .lyss-help-page .lyss-help__topics {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 24px;
+    margin: 24px 0 32px;
+    padding: 16px 0;
+    border-block: 1px solid rgb(97 77 31 / 18%);
+  }
+
+  .lyss-help-page .lyss-help__topics a {
+    position: relative;
+    color: inherit;
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+
+  .lyss-help-page .lyss-help__topics a::after {
+    position: absolute;
+    right: 0;
+    bottom: -3px;
+    left: 0;
+    height: 1px;
+    background: currentColor;
+    content: '';
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 220ms ease;
+  }
+
+  .lyss-help-page .lyss-help__topics a:hover::after,
+  .lyss-help-page .lyss-help__topics a:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .lyss-help-page .page-content details {
+    border-bottom: 1px solid rgb(97 77 31 / 18%);
+  }
+
+  .lyss-help-page .page-content details > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 17px 0;
+    cursor: pointer;
+    font-weight: 600;
+    line-height: 1.5;
+    list-style: none;
+  }
+
+  .lyss-help-page .page-content details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .lyss-help-page .page-content details > summary::after {
+    flex: 0 0 auto;
+    color: #806b3e;
+    content: '+';
+    font-size: 1.25rem;
+    font-weight: 400;
+  }
+
+  .lyss-help-page .page-content details[open] > summary::after {
+    content: '-';
+  }
+
+  .lyss-help-page .lyss-help-faq__answer {
+    padding: 0 40px 14px 0;
+  }
+
+  .lyss-help-page .lyss-help-faq__answer > :first-child {
+    margin-top: 0;
+  }
+
+  .lyss-help-page .lyss-help-faq__answer > :last-child {
+    margin-bottom: 0;
+  }
+
+  @media screen and (max-width: 749px) {
+    .lyss-help-page .section-content-wrapper {
+      width: min(calc(100% - 36px), 760px);
+    }
+
+    .lyss-help-page .section-content-wrapper h1 {
+      font-size: clamp(2.15rem, 10vw, 3rem);
+    }
+
+    .lyss-help-page .lyss-help__topics {
+      justify-content: flex-start;
+      gap: 10px 18px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lyss-help-page .lyss-help__topics a::after {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
