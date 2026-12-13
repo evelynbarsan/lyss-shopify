@@ -97,24 +97,27 @@
 }
 
 @media screen and (max-width: 769px) {
-  .lyss-home #header-component:not([data-sticky-state='active']) .lyss-header-logo,
+  .lyss-home #header-component[transparent]:not([data-sticky-state='active']) .lyss-header-logo,
   .lyss-home .lyss-preview-header__logo {
     visibility: hidden;
   }
 }
 
-.lyss-home #header-component[data-sticky-state='active'] .header__row--top,
-.lyss-home #header-component[data-sticky-state='active'] .lyss-mobile-menu {
+.lyss-home #header-component[transparent][data-sticky-state='active'] .header__row--top,
+.lyss-home #header-component[transparent][data-sticky-state='active'] .lyss-mobile-menu {
   background: #615b58;
 }
 
-.lyss-solid-header #header-component:not([transparent]) .lyss-mobile-menu {
+.lyss-solid-header #header-component:not([transparent]) .lyss-mobile-menu,
+.lyss-home #header-component:not([transparent]) .lyss-mobile-menu {
   background: var(--color-background-top-row);
 }
 
 @media screen and (min-width: 770px) {
   .lyss-solid-header #header-component .header__row--top,
-  .lyss-solid-header #header-component .header__row--top .header__columns {
+  .lyss-solid-header #header-component .header__row--top .header__columns,
+  .lyss-home #header-component:not([transparent]) .header__row--top,
+  .lyss-home #header-component:not([transparent]) .header__row--top .header__columns {
     height: var(--lyss-solid-header-height, 84px);
   }
 
@@ -123,7 +126,8 @@
   }
 
   body:not(.lyss-home) #header-component .lyss-header-logo,
-  body:not(.lyss-home) .lyss-preview-header__logo {
+  body:not(.lyss-home) .lyss-preview-header__logo,
+  body.lyss-home #header-component:not([transparent]) .lyss-header-logo {
     position: absolute;
     inset-inline-start: max(clamp(1.25rem, 3.5vw, 3.5rem), calc((100% - 980px) / 2 + 78px));
     top: 38px;
@@ -132,7 +136,8 @@
     margin: 0;
   }
 
-  body.lyss-solid-header #header-component .lyss-header-logo {
+  body.lyss-solid-header #header-component .lyss-header-logo,
+  body.lyss-home #header-component:not([transparent]) .lyss-header-logo {
     top: calc((var(--lyss-solid-header-height, 84px) - 58px) / 2);
   }
 }
@@ -214,7 +219,8 @@
 
 @media screen and (max-width: 769px) {
   body:not(.lyss-home) #header-component .lyss-header-logo,
-  body:not(.lyss-home) .lyss-preview-header__logo {
+  body:not(.lyss-home) .lyss-preview-header__logo,
+  body.lyss-home #header-component:not([transparent]) .lyss-header-logo {
     position: absolute;
     grid-area: auto;
     inset-inline-start: 24px;
