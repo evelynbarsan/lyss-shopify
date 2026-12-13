@@ -14,7 +14,9 @@
       "blocks": {
         "hero_background": {
           "type": "hero_background",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/LP_Lyss_Jalecos_18.jpg"
+          }
         },
         "hero_art": {
           "type": "hero_art",
