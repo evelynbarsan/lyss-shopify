@@ -216,16 +216,58 @@
 
 @media screen and (min-width: 750px) {
   #header-component[data-lyss-header-style='modern'] .lyss-header-menu {
-    gap: var(--lyss-modern-item-gap, 24px);
+    gap: var(--lyss-modern-menu-gap, 24px);
     font-size: 15px;
   }
 
   #header-component[data-lyss-header-style='modern'] .header__column {
-    gap: var(--lyss-modern-item-gap, 24px);
+    gap: var(--lyss-modern-icon-gap, 24px);
   }
 
-  #header-component[data-lyss-header-style='modern'] .header__columns {
-    grid-gap: var(--lyss-modern-item-gap, 24px);
+  #header-component[data-lyss-header-style='modern'] header-actions {
+    gap: var(--lyss-modern-icon-gap, 24px);
+  }
+
+  #header-component[data-lyss-header-style='modern'] .header__column--right header-actions {
+    margin-inline-start: 0;
+  }
+
+}
+
+@media screen and (min-width: 770px) {
+  #header-component[data-lyss-header-style='modern'] .header__row--top .header__columns {
+    position: relative;
+    grid-template-areas: 'left . center . right';
+    grid-template-columns:
+      max-content minmax(var(--lyss-modern-logo-menu-gap, 32px), 1fr)
+      max-content minmax(var(--lyss-modern-menu-icons-gap, 32px), 1fr)
+      max-content;
+    grid-gap: 0;
+  }
+
+  #header-component[data-lyss-header-style='modern'] .header__column--left {
+    grid-area: left;
+  }
+
+  #header-component[data-lyss-header-style='modern'] .header__column--center {
+    grid-area: center;
+  }
+
+  #header-component[data-lyss-header-style='modern'] .header__column--right {
+    grid-area: right;
+  }
+
+  #header-component[data-lyss-header-style='modern'][data-lyss-desktop-logo-alignment='left'] .header__column--left {
+    min-width: calc(80px + var(--lyss-modern-desktop-logo-padding, 48px));
+  }
+
+  #header-component[data-lyss-header-style='modern'] .header__row--top .header__columns .lyss-header-logo {
+    position: absolute;
+    inset-inline-start: var(--lyss-modern-desktop-logo-start, 48px);
+    inset-inline-end: var(--lyss-modern-desktop-logo-end, auto);
+    top: 50%;
+    z-index: 1;
+    transform: var(--lyss-modern-desktop-logo-transform, translateY(-50%));
   }
 }
 

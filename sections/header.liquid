@@ -9,6 +9,7 @@
 
   assign rows = 'top,bottom' | split: ','
   assign search_style = 'none'
+  assign desktop_logo_alignment = section.settings.lyss_desktop_logo_alignment | default: 'left'
   assign mobile_logo_alignment = section.settings.lyss_mobile_logo_alignment | default: 'left'
 
   if section.settings.show_search
@@ -336,6 +337,7 @@
   id="header-component"
   class="{{ class }}"
   data-lyss-header-style="{{ section.settings.lyss_header_style | default: 'classic' }}"
+  data-lyss-desktop-logo-alignment="{{ desktop_logo_alignment }}"
   data-theme-color="rgb({{ top_row_color.rgb | default: settings.page_background_color.rgb }})"
   data-bubble-style="{{ section.settings.bubble_style }}"
   {% if section.settings.lyss_header_shadow %}
@@ -360,10 +362,28 @@
   {% endif %}
   style="
     --lyss-solid-header-height: {{ section.settings.lyss_solid_header_height | default: 84 }}px;
-    --lyss-modern-item-gap: {{ section.settings.lyss_modern_item_gap | default: 24 }}px;
+    --lyss-modern-menu-gap: {{ section.settings.lyss_modern_menu_gap | default: 24 }}px;
+    --lyss-modern-icon-gap: {{ section.settings.lyss_modern_icon_gap | default: 24 }}px;
+    --lyss-modern-logo-menu-gap: {{ section.settings.lyss_modern_logo_menu_gap | default: 32 }}px;
+    --lyss-modern-menu-icons-gap: {{ section.settings.lyss_modern_menu_icons_gap | default: 32 }}px;
     --lyss-modern-shadow-size: {{ section.settings.lyss_modern_shadow_size | default: 28 }}px;
     --lyss-modern-shadow-offset: {{ section.settings.lyss_modern_shadow_size | default: 28 | divided_by: 4 }}px;
     --lyss-modern-shadow-intensity: {{ section.settings.lyss_modern_shadow_intensity | default: 16 | divided_by: 100.0 }};
+    --lyss-modern-desktop-logo-padding: {{ section.settings.lyss_desktop_logo_padding | default: 48 }}px;
+    {% case desktop_logo_alignment %}
+      {% when 'center' %}
+        --lyss-modern-desktop-logo-start: calc(50% + var(--lyss-modern-desktop-logo-padding) - 48px);
+        --lyss-modern-desktop-logo-end: auto;
+        --lyss-modern-desktop-logo-transform: translate(-50%, -50%);
+      {% when 'right' %}
+        --lyss-modern-desktop-logo-start: auto;
+        --lyss-modern-desktop-logo-end: calc(var(--lyss-modern-desktop-logo-padding) + 132px + var(--lyss-modern-icon-gap) + var(--lyss-modern-icon-gap));
+        --lyss-modern-desktop-logo-transform: translateY(-50%);
+      {% else %}
+        --lyss-modern-desktop-logo-start: var(--lyss-modern-desktop-logo-padding);
+        --lyss-modern-desktop-logo-end: auto;
+        --lyss-modern-desktop-logo-transform: translateY(-50%);
+    {% endcase %}
     --lyss-modern-mobile-logo-padding: {{ section.settings.lyss_mobile_logo_padding | default: 20 }}px;
     {% case mobile_logo_alignment %}
       {% when 'center' %}
@@ -1347,6 +1367,7 @@
       "type": "select",
       "id": "logo_position",
       "label": "t:settings.position",
+      "visible_if": "{{ section.settings.lyss_header_style == 'classic' }}",
       "options": [
         {
           "value": "left",
@@ -1836,15 +1857,87 @@
       "default": true
     },
     {
+      "type": "header",
+      "content": "Espaçamentos independentes (modo moderno)",
+      "visible_if": "{{ section.settings.lyss_header_style == 'modern' }}"
+    },
+    {
       "type": "range",
-      "id": "lyss_modern_item_gap",
-      "label": "Distância entre os itens do cabeçalho",
-      "info": "Aplica-se apenas ao modo moderno; o layout clássico permanece inalterado.",
+      "id": "lyss_modern_menu_gap",
+      "label": "Espaço entre os links do menu (web)",
+      "info": "Altera somente a distância entre os links, sem mudar os outros espaços.",
       "min": 8,
       "max": 48,
       "step": 2,
       "unit": "px",
-      "default": 24
+      "default": 24,
+      "visible_if": "{{ section.settings.lyss_header_style == 'modern' }}"
+    },
+    {
+      "type": "range",
+      "id": "lyss_modern_icon_gap",
+      "label": "Espaço entre busca, login e sacola (web)",
+      "info": "Altera somente a distância entre esses ícones, sem mudar o menu.",
+      "min": 8,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 24,
+      "visible_if": "{{ section.settings.lyss_header_style == 'modern' }}"
+    },
+    {
+      "type": "range",
+      "id": "lyss_modern_logo_menu_gap",
+      "label": "Distância entre logo e menu (web)",
+      "info": "Define o espaço mínimo entre estes grupos; os espaços internos do menu e dos ícones têm controles próprios.",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ section.settings.lyss_header_style == 'modern' }}"
+    },
+    {
+      "type": "range",
+      "id": "lyss_modern_menu_icons_gap",
+      "label": "Distância entre menu e ícones (web)",
+      "info": "Define o espaço mínimo entre estes grupos; os espaços internos do menu e dos ícones têm controles próprios.",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 32,
+      "visible_if": "{{ section.settings.lyss_header_style == 'modern' }}"
+    },
+    {
+      "type": "header",
+      "content": "Logo no computador (modo moderno)",
+      "visible_if": "{{ section.settings.lyss_header_style == 'modern' }}"
+    },
+    {
+      "type": "select",
+      "id": "lyss_desktop_logo_alignment",
+      "label": "Alinhamento da logo",
+      "info": "Se escolher Centro e o menu também estiver centralizado, altere a posição do menu para evitar sobreposição.",
+      "options": [
+        { "value": "left", "label": "Esquerda" },
+        { "value": "center", "label": "Centro" },
+        { "value": "right", "label": "Direita" }
+      ],
+      "default": "left",
+      "visible_if": "{{ section.settings.lyss_header_style == 'modern' }}"
+    },
+    {
+      "type": "range",
+      "id": "lyss_desktop_logo_padding",
+      "label": "Distância da logo à margem no computador",
+      "info": "Em Esquerda/Direita, ajusta a distância da borda da cápsula; em Centro, desloca a logo a partir do eixo central.",
+      "min": 20,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "visible_if": "{{ section.settings.lyss_header_style == 'modern' }}"
     },
     {
       "type": "header",
