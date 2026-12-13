@@ -192,6 +192,7 @@
         "hero_heading": "Estilo e atitude para quem veste a própria profissão.",
         "hero_heading_font": "original",
         "hero_subheading": "Peças com modelagem moderna, feitas para quem trabalha com presença.",
+        "hero_text_shadow": true,
         "show_hero_button": false,
         "hero_button_label": "Quero fazer meu orçamento",
         "hero_button_url": "",

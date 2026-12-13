@@ -1,7 +1,7 @@
 /* Navbar actions: change this shared size to resize search, account, and cart together. */
 #header-component,
 .lyss-preview-header {
-  --lyss-header-icon-size: 22px;
+  --lyss-header-icon-size: 18px;
 }
 
 #header-component .header__row--top {
@@ -38,12 +38,12 @@
 /* The search glyph fills less of its viewBox than the account and cart glyphs, so it is scaled up to match them. */
 #header-component .search-action .svg-wrapper > svg,
 .lyss-preview-header__actions a:first-child svg {
-  transform: scale(1.25);
+  transform: scale(1.15);
 }
 
 #header-component .header-actions__cart-icon .svg-wrapper > svg,
 .lyss-preview-header__actions a:last-child svg {
-  transform: scale(1.1);
+  transform: scale(1.05);
 }
 
 #header-component .header-actions__cart-icon {
@@ -94,6 +94,10 @@
   justify-content: flex-start;
   flex: 0 0 auto;
   padding: 0;
+}
+
+#header-component[data-lyss-header-shadow] .header__row--top {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
 }
 
 @media screen and (max-width: 769px) {

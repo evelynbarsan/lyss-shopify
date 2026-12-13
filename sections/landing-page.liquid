@@ -35,7 +35,7 @@
   <div class="gp-page gp-design-root">
     <div
       id=b_3647728_1_mubnss3ffdqmds6a9e
-      class="block gpc-b gpr14{% unless section.settings.show_hero_button %} lyss-hero--without-button{% endunless %}"
+      class="block gpc-b gpr14{% unless section.settings.show_hero_button %} lyss-hero--without-button{% endunless %}{% if section.settings.hero_text_shadow %} lyss-hero--text-shadow{% endif %}"
       style="
         --lyss-hero-height-desktop: {{ hero_background.settings.desktop_height | default: 608 }}px;
         --lyss-hero-height-mobile: {{ hero_background.settings.mobile_height | default: 537 }}px;
@@ -50,13 +50,13 @@
             id=e_3647728_1_179002020522660889
             class="element gpc-blocos_bloco_elemento elemento_titulo gpc-e e_titulo e_3647728_1_179002020522660889 gpr1"
           >
-            <div class="conteudo elemento_titulo typography-custom-0 c e_titulo" style=z-index:7;text-align:left;text-shadow:none;opacity:1><h2 class="gpr2" {{ hero_heading_style }}>{{ section.settings.hero_heading | escape }}</h2></div>
+            <div class="conteudo elemento_titulo typography-custom-0 c e_titulo" style=z-index:7;text-align:left;opacity:1><h2 class="gpr2" {{ hero_heading_style }}>{{ section.settings.hero_heading | escape }}</h2></div>
           </div>
           <div
             id=e_3647728_1_179002315894121373
             class="element gpc-blocos_bloco_elemento elemento_titulo gpc-e e_titulo e_3647728_1_179002315894121373 gpr3"
           >
-            <div class="conteudo elemento_titulo typography-custom-0 c e_titulo" style=z-index:7;text-align:left;text-shadow:none;opacity:1><h2 style=color:var(--g-color-secondary)>{{ section.settings.hero_subheading | escape }}</h2></div>
+            <div class="conteudo elemento_titulo typography-custom-0 c e_titulo" style=z-index:7;text-align:left;opacity:1><h2 style=color:var(--g-color-secondary)>{{ section.settings.hero_subheading | escape }}</h2></div>
           </div>
         </div>
         {% if section.settings.show_hero_button %}
@@ -108,7 +108,7 @@
         </div>
       </div>
     </div>
-    <div id=b_3647728_1_179064158586504648 class="block gpc-b gpr24{% unless section.settings.show_hero_button %} lyss-hero--without-button{% endunless %}">
+    <div id=b_3647728_1_179064158586504648 class="block gpc-b gpr24{% unless section.settings.show_hero_button %} lyss-hero--without-button{% endunless %}{% if section.settings.hero_text_shadow %} lyss-hero--text-shadow{% endif %}">
       <div class="center centralizar">
         {% if section.settings.show_hero_button %}
         <div id="e_3647728_1_179002317926242806_m" class="element gpc-blocos_bloco_elemento elemento_botao gpc-e e_botao dm">
@@ -711,6 +711,12 @@
       "id": "hero_subheading",
       "label": "Texto de apoio do início",
       "default": "Peças com modelagem moderna, feitas para quem trabalha com presença."
+    },
+    {
+      "type": "checkbox",
+      "id": "hero_text_shadow",
+      "label": "Sombra no título e texto do banner",
+      "default": true
     },
     {
       "type": "checkbox",

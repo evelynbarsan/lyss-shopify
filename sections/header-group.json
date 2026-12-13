@@ -46,6 +46,7 @@
         "text_color_top": "#ffffff",
         "background_color_bottom": "",
         "text_color_bottom": "",
+        "lyss_header_shadow": true,
         "bubble_style": "default",
         "bubble_background_color": "",
         "bubble_text_color": "",

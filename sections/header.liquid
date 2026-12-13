@@ -342,6 +342,9 @@
   class="{{ class }}"
   data-theme-color="rgb({{ top_row_color.rgb | default: settings.page_background_color.rgb }})"
   data-bubble-style="{{ section.settings.bubble_style }}"
+  {% if section.settings.lyss_header_shadow %}
+    data-lyss-header-shadow
+  {% endif %}
   {% if transparent %}
     transparent="{{ transparent }}"
   {% endif %}
@@ -1791,6 +1794,16 @@
       "label": "t:settings.bottom_row_text",
       "placeholder": "t:settings.default",
       "visible_if": "{{ section.settings.menu_row == 'bottom' or section.settings.localization_row == 'bottom' or section.settings.search_row == 'bottom' }}"
+    },
+    {
+      "type": "header",
+      "content": "Aparência do cabeçalho"
+    },
+    {
+      "type": "checkbox",
+      "id": "lyss_header_shadow",
+      "label": "Sombra abaixo do cabeçalho",
+      "default": true
     },
     {
       "type": "header",
