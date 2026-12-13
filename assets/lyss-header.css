@@ -257,11 +257,17 @@
 
   #header-component[data-lyss-header-style='modern'] header-actions,
   #header-component[data-lyss-header-style='modern'] .lyss-mobile-nav {
+    top: 14px;
     inset-block-start: 14px;
+    height: 44px;
   }
 
   #header-component[data-lyss-header-style='modern'] header-actions .header-actions__action:not(.account-button),
   #header-component[data-lyss-header-style='modern'] .lyss-mobile-nav__toggle {
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
     --button-color: #fff;
     color: #fff;
   }
@@ -454,13 +460,14 @@
 
   #header-component[data-lyss-header-style='modern'] header-actions .header-actions__action:not(.account-button),
   #header-component[data-lyss-header-style='modern'] .lyss-mobile-nav__toggle {
-    --button-color: #3a3123;
-    color: #3a3123;
+    --button-color: #fff;
+    color: #fff;
   }
 
   .lyss-mobile-nav__toggle svg {
-    width: 24px;
-    height: 24px;
+    display: block;
+    width: 20px;
+    height: 20px;
   }
 
   .lyss-mobile-nav__panel {
