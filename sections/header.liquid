@@ -9,6 +9,7 @@
 
   assign rows = 'top,bottom' | split: ','
   assign search_style = 'none'
+  assign mobile_logo_alignment = section.settings.lyss_mobile_logo_alignment | default: 'left'
 
   if section.settings.show_search
     assign search_style = 'modal'
@@ -18,7 +19,7 @@
     render 'slideshow-styles'
   endif
 
-  if section.settings.enable_transparent_header_home and template.name == 'index'
+  if section.settings.enable_transparent_header_home and template.name == 'index' and section.settings.lyss_header_style == 'modern'
     assign transparent = 'always'
     assign transparent_text_color_setting = section.settings.text_color_transparent_home
   elsif section.settings.enable_transparent_header_product and template.name == 'product'
@@ -369,17 +370,18 @@
     --lyss-modern-shadow-size: {{ section.settings.lyss_modern_shadow_size | default: 28 }}px;
     --lyss-modern-shadow-offset: {{ section.settings.lyss_modern_shadow_size | default: 28 | divided_by: 4 }}px;
     --lyss-modern-shadow-intensity: {{ section.settings.lyss_modern_shadow_intensity | default: 16 | divided_by: 100.0 }};
-    {% case section.settings.logo_position %}
+    --lyss-modern-mobile-logo-padding: {{ section.settings.lyss_mobile_logo_padding | default: 20 }}px;
+    {% case mobile_logo_alignment %}
       {% when 'center' %}
         --lyss-modern-mobile-logo-start: 50%;
         --lyss-modern-mobile-logo-end: auto;
         --lyss-modern-mobile-logo-transform: translateX(-50%);
       {% when 'right' %}
         --lyss-modern-mobile-logo-start: auto;
-        --lyss-modern-mobile-logo-end: calc(1rem + 88px);
+        --lyss-modern-mobile-logo-end: calc(var(--lyss-modern-mobile-logo-padding) + 88px);
         --lyss-modern-mobile-logo-transform: none;
       {% else %}
-        --lyss-modern-mobile-logo-start: clamp(32px, 8vw, 44px);
+        --lyss-modern-mobile-logo-start: var(--lyss-modern-mobile-logo-padding);
         --lyss-modern-mobile-logo-end: auto;
         --lyss-modern-mobile-logo-transform: none;
     {% endcase %}
@@ -1842,36 +1844,63 @@
       "type": "range",
       "id": "lyss_modern_item_gap",
       "label": "Distância entre os itens do cabeçalho",
-      "info": "Ajusta o espaço entre os links e os grupos de itens no cabeçalho moderno.",
+      "info": "Aplica-se apenas ao modo moderno; o layout clássico permanece inalterado.",
       "min": 8,
       "max": 48,
       "step": 2,
       "unit": "px",
-      "default": 24,
-      "visible_if": "{{ section.settings.lyss_header_style == 'modern' }}"
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Logo no celular (modo moderno)"
+    },
+    {
+      "type": "select",
+      "id": "lyss_mobile_logo_alignment",
+      "label": "Alinhamento da logo",
+      "info": "Aplica-se apenas ao modo moderno no celular; o cabeçalho clássico não é alterado.",
+      "options": [
+        { "value": "left", "label": "Esquerda" },
+        { "value": "center", "label": "Centro" },
+        { "value": "right", "label": "Direita" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "lyss_mobile_logo_padding",
+      "label": "Distância da logo à margem",
+      "info": "De 20 a 200 px nos alinhamentos à esquerda ou à direita. No centro, a logo permanece centralizada.",
+      "min": 20,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 20
     },
     {
       "type": "range",
       "id": "lyss_modern_shadow_size",
       "label": "Tamanho da sombra",
-      "info": "Ajusta o desfoque da sombra do cabeçalho moderno.",
+      "info": "Ajusta o desfoque da sombra do modo moderno; o layout clássico permanece inalterado.",
       "min": 0,
       "max": 48,
       "step": 2,
       "unit": "px",
       "default": 28,
-      "visible_if": "{{ section.settings.lyss_header_style == 'modern' and section.settings.lyss_header_shadow }}"
+      "visible_if": "{{ section.settings.lyss_header_shadow }}"
     },
     {
       "type": "range",
       "id": "lyss_modern_shadow_intensity",
       "label": "Intensidade da sombra",
+      "info": "Aplica-se apenas à sombra do modo moderno.",
       "min": 0,
       "max": 40,
       "step": 1,
       "unit": "%",
       "default": 16,
-      "visible_if": "{{ section.settings.lyss_header_style == 'modern' and section.settings.lyss_header_shadow }}"
+      "visible_if": "{{ section.settings.lyss_header_shadow }}"
     },
     {
       "type": "header",
@@ -1915,6 +1944,7 @@
       "type": "checkbox",
       "id": "enable_transparent_header_home",
       "label": "t:settings.transparent_background",
+      "info": "A sobreposição à imagem inicial aplica-se apenas ao cabeçalho moderno. O clássico permanece sólido.",
       "default": false
     },
     {
