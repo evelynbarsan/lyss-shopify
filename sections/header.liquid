@@ -365,6 +365,10 @@
   {% endif %}
   style="
     --lyss-solid-header-height: {{ section.settings.lyss_solid_header_height | default: 84 }}px;
+    --lyss-modern-item-gap: {{ section.settings.lyss_modern_item_gap | default: 24 }}px;
+    --lyss-modern-shadow-size: {{ section.settings.lyss_modern_shadow_size | default: 28 }}px;
+    --lyss-modern-shadow-offset: {{ section.settings.lyss_modern_shadow_size | default: 28 | divided_by: 4 }}px;
+    --lyss-modern-shadow-intensity: {{ section.settings.lyss_modern_shadow_intensity | default: 16 | divided_by: 100.0 }};
     --color-background-top-row: rgba({{ top_row_color.rgba | default: settings.page_background_color.rgba }});
     --color-background-bottom-row: rgba({{ section.settings.background_color_bottom.rgba | default: settings.page_background_color.rgba }});
     {% if transparent and text_color_transparent != blank %}
@@ -1819,6 +1823,41 @@
       "id": "lyss_header_shadow",
       "label": "Sombra abaixo do cabeçalho",
       "default": true
+    },
+    {
+      "type": "range",
+      "id": "lyss_modern_item_gap",
+      "label": "Distância entre os itens do cabeçalho",
+      "info": "Ajusta o espaço entre os links e os grupos de itens no cabeçalho moderno.",
+      "min": 8,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 24,
+      "visible_if": "{{ section.settings.lyss_header_style == 'modern' }}"
+    },
+    {
+      "type": "range",
+      "id": "lyss_modern_shadow_size",
+      "label": "Tamanho da sombra",
+      "info": "Ajusta o desfoque da sombra do cabeçalho moderno.",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 28,
+      "visible_if": "{{ section.settings.lyss_header_style == 'modern' and section.settings.lyss_header_shadow }}"
+    },
+    {
+      "type": "range",
+      "id": "lyss_modern_shadow_intensity",
+      "label": "Intensidade da sombra",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "%",
+      "default": 16,
+      "visible_if": "{{ section.settings.lyss_header_style == 'modern' and section.settings.lyss_header_shadow }}"
     },
     {
       "type": "header",

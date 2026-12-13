@@ -37,8 +37,8 @@
       id=b_3647728_1_mubnss3ffdqmds6a9e
       class="block gpc-b gpr14{% unless section.settings.show_hero_button %} lyss-hero--without-button{% endunless %}{% if section.settings.hero_text_shadow %} lyss-hero--text-shadow{% endif %}"
       style="
-        --lyss-hero-height-desktop: {{ hero_background.settings.desktop_height | default: 608 }}px;
-        --lyss-hero-height-mobile: {{ hero_background.settings.mobile_height | default: 537 }}px;
+        --lyss-hero-height-desktop: calc({{ hero_background.settings.desktop_height | default: 500 }}px + var(--lyss-hero-header-height-extra, 0px));
+        --lyss-hero-height-mobile: calc({{ hero_background.settings.mobile_height | default: 500 }}px + var(--lyss-hero-header-height-extra, 0px));
         {% if hero_background.settings.image != blank %}--sf-img-0: url('{{ hero_background.settings.image | image_url: width: 2400 }}');{% endif %}
       "
       {{ hero_background.shopify_attributes }}
@@ -857,7 +857,7 @@
           "max": 808,
           "step": 4,
           "unit": "px",
-          "default": 608
+          "default": 500
         },
         {
           "type": "range",
@@ -867,7 +867,7 @@
           "max": 737,
           "step": 4,
           "unit": "px",
-          "default": 537
+          "default": 500
         }
       ]
     },
