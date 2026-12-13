@@ -35,7 +35,7 @@
   <div class="gp-page gp-design-root">
     <div
       id=b_3647728_1_mubnss3ffdqmds6a9e
-      class="block gpc-b gpr14"
+      class="block gpc-b gpr14{% unless section.settings.show_hero_button %} lyss-hero--without-button{% endunless %}"
       {% if hero_background.settings.image != blank %}
         style="--sf-img-0: url('{{ hero_background.settings.image | image_url: width: 2400 }}')"
       {% endif %}
@@ -43,17 +43,19 @@
     >
       <div class=overlay style=background:var(--g-color-primary);opacity:0></div>
       <div class="center centralizar">
-        <div
-          id=e_3647728_1_179002020522660889
-          class="element gpc-blocos_bloco_elemento elemento_titulo gpc-e e_titulo e_3647728_1_179002020522660889 gpr1"
-        >
-          <div class="conteudo elemento_titulo typography-custom-0 c e_titulo" style=z-index:7;text-align:left;text-shadow:none;opacity:1><h2 class="gpr2" {{ hero_heading_style }}>{{ section.settings.hero_heading | escape }}</h2></div>
-        </div>
-        <div
-          id=e_3647728_1_179002315894121373
-          class="element gpc-blocos_bloco_elemento elemento_titulo gpc-e e_titulo e_3647728_1_179002315894121373 gpr3"
-        >
-          <div class="conteudo elemento_titulo typography-custom-0 c e_titulo" style=z-index:7;text-align:left;text-shadow:none;opacity:1><h2 style=color:var(--g-color-secondary)>{{ section.settings.hero_subheading | escape }}</h2></div>
+        <div class="lyss-hero-copy{% unless section.settings.show_hero_button %} lyss-hero-copy--centered{% endunless %}">
+          <div
+            id=e_3647728_1_179002020522660889
+            class="element gpc-blocos_bloco_elemento elemento_titulo gpc-e e_titulo e_3647728_1_179002020522660889 gpr1"
+          >
+            <div class="conteudo elemento_titulo typography-custom-0 c e_titulo" style=z-index:7;text-align:left;text-shadow:none;opacity:1><h2 class="gpr2" {{ hero_heading_style }}>{{ section.settings.hero_heading | escape }}</h2></div>
+          </div>
+          <div
+            id=e_3647728_1_179002315894121373
+            class="element gpc-blocos_bloco_elemento elemento_titulo gpc-e e_titulo e_3647728_1_179002315894121373 gpr3"
+          >
+            <div class="conteudo elemento_titulo typography-custom-0 c e_titulo" style=z-index:7;text-align:left;text-shadow:none;opacity:1><h2 style=color:var(--g-color-secondary)>{{ section.settings.hero_subheading | escape }}</h2></div>
+          </div>
         </div>
         {% if section.settings.show_hero_button %}
         <div

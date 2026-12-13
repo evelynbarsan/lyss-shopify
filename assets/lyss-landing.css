@@ -2946,6 +2946,26 @@ a:hover {
   }
 }
 
+@media (min-width: 770px) {
+  #b_3647728_1_mubnss3ffdqmds6a9e .lyss-hero-copy--centered {
+    position: absolute;
+    top: 50%;
+    left: 78px;
+    z-index: 2;
+    display: flex;
+    width: 515px;
+    flex-direction: column;
+    gap: 20px;
+    transform: translateY(-50%);
+  }
+
+  #b_3647728_1_mubnss3ffdqmds6a9e .lyss-hero-copy--centered > .element {
+    position: relative;
+    inset: auto;
+    max-width: 100%;
+  }
+}
+
 @media (max-width: 359px) {
   #site {
     zoom: var(--lyss-mobile-scale, 1);
