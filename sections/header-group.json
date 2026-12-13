@@ -14,7 +14,7 @@
     "header_section": {
       "type": "header",
       "settings": {
-        "lyss_header_style": "classic",
+        "lyss_header_style": "modern",
         "logo_position": "left",
         "menu_position": "center",
         "menu_row": "top",
@@ -32,7 +32,7 @@
         "section_width": "full-width",
         "section_height": "standard",
         "lyss_solid_header_height": 80,
-        "enable_sticky_header": "scroll-up",
+        "enable_sticky_header": "always",
         "divider_width": 0,
         "divider_size": "page-width",
         "divider_color": "",
