@@ -16,7 +16,7 @@
           "type": "hero_background",
           "settings": {
             "image": "shopify://shop_images/LP_Lyss_Jalecos_18.jpg",
-            "desktop_height": 504,
+            "desktop_height": 500,
             "mobile_height": 537
           }
         },
