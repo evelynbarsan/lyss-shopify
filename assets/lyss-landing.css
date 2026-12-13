@@ -447,7 +447,7 @@ a:hover {
   display: none
 }
 #b_3647728_1_mubnss3ffdqmds6a9e {
-  height: 608px;
+  height: var(--lyss-hero-height-desktop, 608px);
   background-color: var(--g-color-primary);
   border-width: 0px;
   border-style: solid;
@@ -1644,7 +1644,7 @@ a:hover {
     display: block
   }
   #b_3647728_1_mubnss3ffdqmds6a9e {
-    height: 537px;
+    height: var(--lyss-hero-height-mobile, 537px);
     background-color: var(--g-color-primary);
     border-width: 0px;
     border-style: solid;

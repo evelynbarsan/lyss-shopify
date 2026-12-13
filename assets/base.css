@@ -1363,7 +1363,66 @@ summary:hover {
 }
 
 .shopify-policy__container {
-  padding-block: var(--padding-xl);
+  max-width: 920px;
+  margin-inline: auto;
+  padding: clamp(2rem, 5vw, 4rem) 24px;
+}
+
+.shopify-policy__title {
+  margin-block: 0 2rem;
+  text-align: center;
+}
+
+.shopify-policy__title h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.shopify-policy__body {
+  font-size: 1rem;
+  line-height: 1.7;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.shopify-policy__body h1:first-of-type {
+  display: none;
+}
+
+.shopify-policy__body :is(h1, h2, h3, h4, h5, h6) {
+  margin-block: 2rem 0.75rem;
+  color: var(--color-foreground);
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: start;
+}
+
+.shopify-policy__body :is(h1, h2) {
+  font-size: 1.375rem;
+}
+
+.shopify-policy__body h3 {
+  font-size: 1.125rem;
+}
+
+.shopify-policy__body :is(h4, h5, h6) {
+  font-size: 1rem;
+}
+
+.shopify-policy__body p {
+  margin-block: 0 1rem;
+}
+
+@media screen and (max-width: 749px) {
+  .shopify-policy__container {
+    padding: 2rem 20px 3rem;
+  }
+
+  .shopify-policy__title {
+    margin-block-end: 1.5rem;
+  }
 }
 
 /* Radio buttons and checkboxes - shared base styles */
