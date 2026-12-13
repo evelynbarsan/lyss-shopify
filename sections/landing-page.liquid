@@ -8,6 +8,22 @@
   {%- endcase -%}
 {%- endcapture -%}
 {%- assign hero_background = section.blocks | where: 'type', 'hero_background' | first -%}
+{%- liquid
+  assign hero_image_position_desktop = '76.7% 15.5%'
+  assign hero_image_position_mobile = '92.3% 30.9%'
+
+  case hero_background.settings.image_crop_position
+    when 'center'
+      assign hero_image_position_desktop = '76.7% 50%'
+      assign hero_image_position_mobile = '92.3% 50%'
+    when 'top'
+      assign hero_image_position_desktop = '76.7% 0%'
+      assign hero_image_position_mobile = '92.3% 0%'
+    when 'bottom'
+      assign hero_image_position_desktop = '76.7% 100%'
+      assign hero_image_position_mobile = '92.3% 100%'
+  endcase
+-%}
 {%- assign hero_art = section.blocks | where: 'type', 'hero_art' | first -%}
 {%- assign collection_background = section.blocks | where: 'type', 'collection_background' | first -%}
 {%- assign collection_art = section.blocks | where: 'type', 'collection_art' | first -%}
@@ -39,6 +55,8 @@
       style="
         --lyss-hero-height-desktop: calc({{ hero_background.settings.desktop_height | default: 500 }}px + var(--lyss-hero-header-height-extra, 0px));
         --lyss-hero-height-mobile: calc({{ hero_background.settings.mobile_height | default: 500 }}px + var(--lyss-hero-header-height-extra, 0px));
+        --lyss-hero-image-position-desktop: {{ hero_image_position_desktop }};
+        --lyss-hero-image-position-mobile: {{ hero_image_position_mobile }};
         {% if hero_background.settings.image != blank %}--sf-img-0: url('{{ hero_background.settings.image | image_url: width: 2400 }}');{% endif %}
       "
       {{ hero_background.shopify_attributes }}
@@ -848,6 +866,19 @@
           "id": "image",
           "label": "Imagem de fundo",
           "info": "Imagem de fundo da seção inicial. Se ficar vazia, a imagem atual será mantida."
+        },
+        {
+          "type": "select",
+          "id": "image_crop_position",
+          "label": "Alinhamento vertical do corte",
+          "info": "Escolha qual parte da imagem deve permanecer visível quando houver corte.",
+          "options": [
+            { "value": "auto", "label": "Automático (atual)" },
+            { "value": "center", "label": "Centro" },
+            { "value": "top", "label": "Por cima" },
+            { "value": "bottom", "label": "Por baixo" }
+          ],
+          "default": "auto"
         },
         {
           "type": "range",

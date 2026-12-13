@@ -241,11 +241,14 @@
   }
 
   #header-component[data-lyss-header-style='modern'] .header__columns .lyss-header-logo {
-    position: relative;
-    inset: auto;
+    position: absolute;
+    inset-inline-start: var(--lyss-modern-mobile-logo-start, clamp(32px, 8vw, 44px));
+    inset-inline-end: var(--lyss-modern-mobile-logo-end, auto);
+    top: 16px;
     width: 68px;
     height: 40px;
     margin: 0;
+    transform: var(--lyss-modern-mobile-logo-transform, none);
   }
 
   .lyss-home #header-component[data-lyss-header-style='modern'][transparent]:not([data-sticky-state='active']) .lyss-header-logo {

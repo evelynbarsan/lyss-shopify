@@ -460,7 +460,7 @@ body.lyss-home:has(#header-component[data-lyss-header-style='modern']) {
   background-image: var(--sf-img-0);
   background-size: cover;
   background-repeat: no-repeat;
-  background-position: 76.7% 15.5%;
+  background-position: var(--lyss-hero-image-position-desktop, 76.7% 15.5%);
   background-attachment: scroll
 }
 #b_3647728_1_179064158586504648 {
@@ -1657,7 +1657,7 @@ body.lyss-home:has(#header-component[data-lyss-header-style='modern']) {
     background-image: var(--sf-img-0);
     background-size: cover;
     background-repeat: no-repeat;
-    background-position: 92.3% 30.9%;
+    background-position: var(--lyss-hero-image-position-mobile, 92.3% 30.9%);
     background-attachment: scroll
   }
   #b_3647728_1_179064158586504648 {

@@ -369,6 +369,20 @@
     --lyss-modern-shadow-size: {{ section.settings.lyss_modern_shadow_size | default: 28 }}px;
     --lyss-modern-shadow-offset: {{ section.settings.lyss_modern_shadow_size | default: 28 | divided_by: 4 }}px;
     --lyss-modern-shadow-intensity: {{ section.settings.lyss_modern_shadow_intensity | default: 16 | divided_by: 100.0 }};
+    {% case section.settings.logo_position %}
+      {% when 'center' %}
+        --lyss-modern-mobile-logo-start: 50%;
+        --lyss-modern-mobile-logo-end: auto;
+        --lyss-modern-mobile-logo-transform: translateX(-50%);
+      {% when 'right' %}
+        --lyss-modern-mobile-logo-start: auto;
+        --lyss-modern-mobile-logo-end: calc(1rem + 88px);
+        --lyss-modern-mobile-logo-transform: none;
+      {% else %}
+        --lyss-modern-mobile-logo-start: clamp(32px, 8vw, 44px);
+        --lyss-modern-mobile-logo-end: auto;
+        --lyss-modern-mobile-logo-transform: none;
+    {% endcase %}
     --color-background-top-row: rgba({{ top_row_color.rgba | default: settings.page_background_color.rgba }});
     --color-background-bottom-row: rgba({{ section.settings.background_color_bottom.rgba | default: settings.page_background_color.rgba }});
     {% if transparent and text_color_transparent != blank %}
