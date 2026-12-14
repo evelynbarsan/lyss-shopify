@@ -1,29 +1,33 @@
 {% if product.description != blank or section.settings.specifications != blank %}
   <div
-    class="lyss-product-description"
+    class="lyss-product-description-background"
     style="--lyss-product-description-background: {{ section.settings.background_color }}; --lyss-product-description-text: {{ section.settings.text_color }}; --lyss-product-description-font: var(--font-{{ section.settings.font }}--family);"
   >
-    {% if product.description != blank %}
-      <details class="lyss-product-description__panel" open>
-        <summary>{{ section.settings.description_heading | escape }}</summary>
-        <div class="lyss-product-description__content rte">{{ product.description }}</div>
-      </details>
-    {% endif %}
-    {% if section.settings.specifications != blank %}
-      <details class="lyss-product-description__panel" open>
-        <summary>{{ section.settings.specifications_heading | escape }}</summary>
-        <div class="lyss-product-description__content rte">{{ section.settings.specifications }}</div>
-      </details>
-    {% endif %}
+    <div class="lyss-product-description">
+      {% if product.description != blank %}
+        <details class="lyss-product-description__panel" open>
+          <summary>{{ section.settings.description_heading | escape }}</summary>
+          <div class="lyss-product-description__content rte">{{ product.description }}</div>
+        </details>
+      {% endif %}
+      {% if section.settings.specifications != blank %}
+        <details class="lyss-product-description__panel" open>
+          <summary>{{ section.settings.specifications_heading | escape }}</summary>
+          <div class="lyss-product-description__content rte">{{ section.settings.specifications }}</div>
+        </details>
+      {% endif %}
+    </div>
   </div>
 {% endif %}
 
 {% stylesheet %}
+  .lyss-product-description-background {
+    background: var(--lyss-product-description-background);
+  }
   .lyss-product-description {
     max-width: 1200px;
     margin: 0 auto;
     padding: 32px 24px;
-    background: var(--lyss-product-description-background);
     color: var(--lyss-product-description-text);
     font-family: var(--lyss-product-description-font);
   }
