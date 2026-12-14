@@ -183,6 +183,17 @@
   additional_blocks: additional_blocks
 %}
 
+{% if request.page_type == 'product' and section.settings.background_color != blank and section.settings.background_color.alpha != 0 %}
+  {% style %}
+    #header-group:has(> .header-section > #header-component[data-lyss-header-style='modern'][transparent])
+      ~ #MainContent
+      > #shopify-section-{{ section.id }}:first-child
+      > .section-background {
+      top: calc(-1 * var(--header-height));
+    }
+  {% endstyle %}
+{% endif %}
+
 {% stylesheet %}
   .sticky-add-to-cart__bar {
     position: fixed;
