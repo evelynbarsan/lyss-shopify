@@ -16,7 +16,7 @@
 }
 
 #header-component .header__column--right {
-  gap: clamp(0.5rem, 1.5vw, 1.5rem);
+  gap: clamp(8px, 1.5vw, 24px);
 }
 
 #header-component .header-actions__action {
@@ -25,7 +25,7 @@
 
 @media screen and (min-width: 770px) {
   #header-component[data-menu-style='menu'] .header__column--right .search-action:not(.search-action--text):has(~ header-actions:not(.header-actions--text)) {
-    margin-inline-end: calc(var(--gap-md) - clamp(0.5rem, 1.5vw, 1.5rem));
+    margin-inline-end: calc(14.4px - clamp(8px, 1.5vw, 24px));
   }
 }
 
@@ -182,6 +182,7 @@
 #header-component[data-lyss-header-style='modern'] .header__row--top .header__columns {
   box-sizing: border-box;
   height: 68px;
+  padding-block: 0;
   border: 1px solid rgba(255, 255, 255, 0.58);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.2);
@@ -334,7 +335,7 @@
   #header-component[data-lyss-header-style='modern'] header-actions {
     top: 50%;
     inset-block-start: 50%;
-    inset-inline-end: calc(1.5rem + 24px);
+    inset-inline-end: 48px;
     height: 44px;
     margin: 0;
     transform: translateY(-50%) !important;
@@ -370,7 +371,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(1.25rem, 3vw, 3rem);
+  gap: clamp(20px, 3vw, 48px);
   font-size: 16px;
   line-height: 1.2;
   white-space: nowrap;
@@ -397,8 +398,8 @@
 }
 
 #header-component .lyss-mobile-menu .menu-list__list {
-  gap: 1.5rem;
-  padding: 0 1rem;
+  gap: 24px;
+  padding: 0 16px;
 }
 
 #header-component .lyss-mobile-menu .menu-list__list-item {
@@ -522,12 +523,12 @@
     position: absolute;
     z-index: 20;
     inset-block-start: 13px;
-    inset-inline-end: calc(1.5rem + 24px);
+    inset-inline-end: 48px;
     margin: 0;
   }
 
   #header-component[data-lyss-header-style='classic'] header-actions {
-    inset-inline-end: 52px;
+    inset-inline-end: 69px;
   }
 
   #header-component header-actions .header-actions__action:not(.account-button),
@@ -559,7 +560,7 @@
     position: absolute;
     z-index: 20;
     inset-block-start: 13px;
-    inset-inline-end: 1.25rem;
+    inset-inline-end: 20px;
   }
 
   .lyss-mobile-nav__toggle {
@@ -804,7 +805,7 @@
   }
 }
 
-body:has(#header-component[data-lyss-header-style='modern']) {
+body {
   --lyss-hero-header-height-extra: 60px;
 }
 

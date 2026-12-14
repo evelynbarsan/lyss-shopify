@@ -163,7 +163,7 @@ class HeaderComponent extends Component {
   };
 
   #handleMenuBreakpointChange = () => {
-    if (this.dataset.lyssHeaderStyle === 'modern') setHeaderMenuStyle();
+    setHeaderMenuStyle();
   };
 
   #handleWindowScroll = () => {
