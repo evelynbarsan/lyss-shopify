@@ -297,6 +297,16 @@ a:hover {
 ::-webkit-scrollbar-thumb:hover {
   background-color: rgba(0,0,0,0.38)
 }
+@media all and (max-width:769px) {
+  html {
+    scrollbar-width: none
+  }
+  html::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0
+  }
+}
 @supports (-webkit-marquee-repetition:infinite) and (object-fit:fill) {
   .gpc-e .c {
     word-break: break-word;
@@ -2382,7 +2392,6 @@ a:hover {
 
 @media (min-width: 770px) and (max-width: 989px) {
   .lyss-landing-section {
-    --lyss-desktop-scale: min(1, calc((100vw - 10px) / 980px));
     zoom: var(--lyss-desktop-scale, 1);
   }
 
@@ -2547,8 +2556,7 @@ a:hover {
 
 @media (max-width: 359px) {
   .lyss-landing-section {
-    --lyss-mobile-scale: min(1, calc((100vw - 10px) / 360px));
-    zoom: var(--lyss-mobile-scale);
+    zoom: var(--lyss-mobile-scale, 1);
   }
 }
 
