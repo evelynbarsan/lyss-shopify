@@ -201,6 +201,27 @@
   --color-border-rgb: 255, 255, 255;
 }
 
+#header-component[data-lyss-header-style='modern'][data-lyss-product-page] .header__row--top .header__columns {
+  background: #f8f2e7;
+  color: #30291e;
+  --color-foreground: #30291e;
+  --color-foreground-rgb: 48, 41, 30;
+}
+
+#header-component[data-lyss-header-style='modern'][data-lyss-product-page] .lyss-header-logo__image {
+  filter: brightness(0) opacity(0.8);
+}
+
+#header-component[data-lyss-header-style='modern'][data-lyss-product-page] .account-button:not(:hover):not(:focus-within) {
+  --color-account-icon: #30291e;
+}
+
+#header-component[data-lyss-header-style='modern'][data-lyss-product-page] .header-actions__action:not(.account-button):not(:hover):not(:focus-visible),
+#header-component[data-lyss-header-style='modern'][data-lyss-product-page] .lyss-mobile-nav__toggle:not(:hover):not(:focus-visible) {
+  --button-color: #30291e;
+  color: #30291e;
+}
+
 #header-component[data-lyss-header-style='modern'][data-lyss-header-shadow] .header__row--top .header__columns {
   box-shadow:
     0 var(--lyss-modern-shadow-offset, 7px) var(--lyss-modern-shadow-size, 28px)
@@ -227,6 +248,11 @@
   color: #fff;
 }
 
+#header-component[data-lyss-header-style='modern'][data-lyss-product-page] .header-actions__cart-icon .cart-bubble {
+  --cart-bubble-text: #30291e;
+  color: #30291e;
+}
+
 @media screen and (min-width: 750px) {
   #header-component[data-lyss-header-style='modern'] .lyss-header-menu {
     display: grid;
@@ -251,6 +277,10 @@
 }
 
 @media screen and (min-width: 770px) {
+  #header-component[data-lyss-header-style='modern'][data-menu-style='menu'] .header__column--right .search-action:not(.search-action--text):has(~ header-actions:not(.header-actions--text)) {
+    margin-inline-end: 0;
+  }
+
   #header-component[data-lyss-header-style='modern'] .header__column {
     display: grid;
     grid-auto-flow: column;
