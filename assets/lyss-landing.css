@@ -2380,8 +2380,9 @@ a:hover {
   }
 }
 
-@media (min-width: 770px) and (max-width: 985px) {
+@media (min-width: 770px) and (max-width: 989px) {
   .lyss-landing-section {
+    --lyss-desktop-scale: min(1, calc((100vw - 10px) / 980px));
     zoom: var(--lyss-desktop-scale, 1);
   }
 
@@ -2546,7 +2547,8 @@ a:hover {
 
 @media (max-width: 359px) {
   .lyss-landing-section {
-    zoom: var(--lyss-mobile-scale, 1);
+    --lyss-mobile-scale: min(1, calc((100vw - 10px) / 360px));
+    zoom: var(--lyss-mobile-scale);
   }
 }
 
