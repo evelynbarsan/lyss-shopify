@@ -378,44 +378,6 @@
   color: currentColor;
   font: inherit;
   text-decoration: none;
-  transition: filter 220ms ease;
-}
-
-#header-component .lyss-header-menu a::after,
-.lyss-preview-header .lyss-header-menu a::after {
-  position: absolute;
-  right: 0;
-  bottom: -0.25em;
-  left: 0;
-  height: 1px;
-  background: currentColor;
-  content: '';
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 280ms ease;
-}
-
-#header-component .lyss-header-menu a:hover,
-#header-component .lyss-header-menu a:focus-visible,
-.lyss-preview-header .lyss-header-menu a:hover,
-.lyss-preview-header .lyss-header-menu a:focus-visible {
-  filter: brightness(0.78);
-}
-
-#header-component .lyss-header-menu a:hover::after,
-#header-component .lyss-header-menu a:focus-visible::after,
-.lyss-preview-header .lyss-header-menu a:hover::after,
-.lyss-preview-header .lyss-header-menu a:focus-visible::after {
-  transform: scaleX(1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #header-component .lyss-header-menu a,
-  #header-component .lyss-header-menu a::after,
-  .lyss-preview-header .lyss-header-menu a,
-  .lyss-preview-header .lyss-header-menu a::after {
-    transition: none;
-  }
 }
 
 #header-component .lyss-mobile-menu {
