@@ -389,7 +389,7 @@
   width: 100%;
   justify-content: center;
   background: rgba(255, 255, 255, 0.05);
-  color: #fff;
+  color: #000;
 }
 
 #header-component .lyss-mobile-menu .menu-list__list {
@@ -533,8 +533,8 @@
     height: 44px;
     align-items: center;
     justify-content: center;
-    --button-color: #fff;
-    color: #fff;
+    --button-color: #000;
+    color: #000;
   }
 
   .lyss-preview-header .lyss-preview-header__actions a:not(:last-child) {
@@ -724,7 +724,7 @@
   height: 134px;
   padding: 0 clamp(1.25rem, 3.5vw, 3.5rem);
   background: transparent;
-  color: #fff;
+  color: #000;
 }
 
 .lyss-preview-header__logo {
@@ -744,7 +744,7 @@
   display: block;
   width: 100%;
   height: auto;
-  filter: saturate(0) brightness(2);
+  filter: brightness(0);
 }
 
 .lyss-preview-header__actions {
