@@ -7,7 +7,9 @@
 #header-component .header__row--top {
   box-sizing: border-box;
   height: 134px;
-  color: #fff;
+  color: #000;
+  --color-foreground: #000;
+  --color-foreground-rgb: 0, 0, 0;
 }
 
 #header-component .header__row--top .header__columns {
@@ -77,13 +79,6 @@
 #header-component .account-button__icon {
   width: var(--lyss-header-icon-size);
   height: var(--lyss-header-icon-size);
-}
-
-#header-component .search-action .svg-wrapper > svg,
-#header-component .account-button__icon,
-#header-component .header-actions__cart-icon .svg-wrapper > svg,
-.lyss-preview-header__actions svg {
-  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.35));
 }
 
 #header-component .lyss-header-logo {
@@ -194,32 +189,11 @@
   background: rgba(255, 255, 255, 0.2);
   -webkit-backdrop-filter: blur(18px) saturate(180%);
   backdrop-filter: blur(18px) saturate(180%);
-  color: #fff;
-  --color-foreground: #fff;
-  --color-foreground-rgb: 255, 255, 255;
+  color: #000;
+  --color-foreground: #000;
+  --color-foreground-rgb: 0, 0, 0;
   --color-border: rgb(255 255 255 / 58%);
   --color-border-rgb: 255, 255, 255;
-}
-
-#header-component[data-lyss-header-style='modern'][data-lyss-product-page] .header__row--top .header__columns {
-  background: #f8f2e7;
-  color: #30291e;
-  --color-foreground: #30291e;
-  --color-foreground-rgb: 48, 41, 30;
-}
-
-#header-component[data-lyss-header-style='modern'][data-lyss-product-page] .lyss-header-logo__image {
-  filter: brightness(0) opacity(0.8);
-}
-
-#header-component[data-lyss-header-style='modern'][data-lyss-product-page] .account-button:not(:hover):not(:focus-within) {
-  --color-account-icon: #30291e;
-}
-
-#header-component[data-lyss-header-style='modern'][data-lyss-product-page] .header-actions__action:not(.account-button):not(:hover):not(:focus-visible),
-#header-component[data-lyss-header-style='modern'][data-lyss-product-page] .lyss-mobile-nav__toggle:not(:hover):not(:focus-visible) {
-  --button-color: #30291e;
-  color: #30291e;
 }
 
 #header-component[data-lyss-header-style='modern'][data-lyss-header-shadow] .header__row--top .header__columns {
@@ -229,8 +203,8 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
-#header-component[data-lyss-header-style='modern'] .lyss-header-logo__image {
-  filter: brightness(0) invert(1);
+#header-component[data-lyss-header-style] .lyss-header-logo__image {
+  filter: brightness(0);
 }
 
 #header-component[data-lyss-header-style='modern'] .header__columns .lyss-header-logo {
@@ -244,13 +218,8 @@
 
 #header-component[data-lyss-header-style='modern'] .header-actions__cart-icon .cart-bubble {
   --cart-bubble-background: transparent;
-  --cart-bubble-text: #fff;
-  color: #fff;
-}
-
-#header-component[data-lyss-header-style='modern'][data-lyss-product-page] .header-actions__cart-icon .cart-bubble {
-  --cart-bubble-text: #30291e;
-  color: #30291e;
+  --cart-bubble-text: #000;
+  color: #000;
 }
 
 @media screen and (min-width: 750px) {
@@ -1060,6 +1029,16 @@ body:has(#header-component[data-lyss-header-style='modern']) {
 #header-component .lyss-mobile-nav__link-label,
 .lyss-preview-header .lyss-mobile-nav__link-label {
   display: inline-block;
+}
+
+#header-component .account-button:not(:hover):not(:focus-within) {
+  --color-account-icon: #000;
+}
+
+#header-component .header-actions__action:not(.account-button):not(:hover):not(:focus-visible),
+#header-component .lyss-mobile-nav__toggle:not(:hover):not(:focus-visible) {
+  --button-color: #000;
+  color: #000;
 }
 
 #header-component .lyss-header-menu a::after,

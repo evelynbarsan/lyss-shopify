@@ -341,9 +341,6 @@
   id="header-component"
   class="{{ class }}"
   data-lyss-header-style="{{ section.settings.lyss_header_style | default: 'classic' }}"
-  {% if request.page_type == 'product' %}
-    data-lyss-product-page
-  {% endif %}
   data-lyss-desktop-logo-alignment="{{ desktop_logo_alignment }}"
   data-theme-color="rgb({{ top_row_color.rgb | default: settings.page_background_color.rgb }})"
   data-bubble-style="{{ section.settings.bubble_style }}"
