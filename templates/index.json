@@ -96,27 +96,6 @@
             "description": "Condições especiais para pedidos em maior quantidade."
           }
         },
-        "step_1": {
-          "type": "step_item",
-          "settings": {
-            "title": "Entre em contato pelo WhatsApp",
-            "description": "Fale diretamente com a Lyss Jalecos para iniciar o seu pedido."
-          }
-        },
-        "step_2": {
-          "type": "step_item",
-          "settings": {
-            "title": "Conte os detalhes",
-            "description": "Informe a turma, clínica ou o tipo de peça desejada."
-          }
-        },
-        "step_3": {
-          "type": "step_item",
-          "settings": {
-            "title": "Receba seu orçamento",
-            "description": "Aprovado o orçamento, sua encomenda entra em produção."
-          }
-        },
         "gallery_1": {
           "type": "gallery_image",
           "settings": {
