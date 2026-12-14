@@ -1,0 +1,103 @@
+{%- assign whatsapp_phone = settings.whatsapp_number | default: '5547988185859' | remove: '+' | remove: ' ' | remove: '-' -%}
+{%- assign whatsapp_message = settings.whatsapp_message | default: 'Olá! Vim pelo anúncio do google ads e quero saber mais!' | url_encode -%}
+{%- assign whatsapp_url = 'https://wa.me/' | append: whatsapp_phone | append: '?text=' | append: whatsapp_message -%}
+{%- assign audience_background = section.blocks | where: 'type', 'audience_background' | first -%}
+{%- assign audience_items = section.blocks | where: 'type', 'audience_item' -%}
+{%- assign audience_button_url = section.settings.audience_button_url | default: whatsapp_url -%}
+
+    <div
+      id=b_3647728_1_179002860046306606
+      class="block gpc-b gpr57"
+      {% if audience_background.settings.image != blank %}
+        style="--sf-img-2: url('{{ audience_background.settings.image | image_url: width: 2400 }}')"
+      {% endif %}
+      {{ audience_background.shopify_attributes }}
+    >
+      <div class=overlay style=background:var(--g-color-card);opacity:0></div>
+      <div class="center centralizar">
+        <div
+          id=e_3647728_1_179063654416667878
+          class="element gpc-blocos_bloco_elemento elemento_titulo gpc-e e_titulo e_3647728_1_179063654416667878 gpr35"
+        >
+          <div class="conteudo elemento_titulo typography-custom-0 c e_titulo gpr36"><h2 style=color:var(--g-color-secondary)>{{ section.settings.audience_heading | escape }}</h2></div>
+        </div>
+        {% for block in audience_items %}
+          {% case forloop.index %}
+            {% when 1 %}
+              {% assign item_id = 'e_3647728_1_179063699863265850' %}
+              {% assign item_outer_class = 'gpr37' %}
+              {% assign item_inner_class = '' %}
+            {% when 2 %}
+              {% assign item_id = 'e_3647728_1_179063703835444396' %}
+              {% assign item_outer_class = 'gpr38' %}
+              {% assign item_inner_class = 'gpr39' %}
+            {% when 3 %}
+              {% assign item_id = 'e_3647728_1_179063705798327578' %}
+              {% assign item_outer_class = 'gpr40' %}
+              {% assign item_inner_class = 'gpr41' %}
+            {% when 4 %}
+              {% assign item_id = 'e_3647728_1_179063708226686888' %}
+              {% assign item_outer_class = 'gpr42' %}
+              {% assign item_inner_class = 'gpr43' %}
+          {% endcase %}
+          <div
+            id={{ item_id }}
+            class="element gpc-blocos_bloco_elemento elemento_titulo gpc-e e_titulo {{ item_id }} {{ item_outer_class }}"
+            {{ block.shopify_attributes }}
+          >
+            <div class="conteudo elemento_titulo typography-custom-0 c e_titulo {{ item_inner_class }}"><h2 style=color:var(--g-color-neutral-dark)>{{ block.settings.title | escape }}</h2></div>
+          </div>
+        {% endfor %}
+        <div
+          id=e_3647728_1_179063710187185546
+          class="element gpc-blocos_bloco_elemento elemento_caixa gpc-e e_caixa e_3647728_1_179063710187185546 gpr44"
+        >
+          <div class="conteudo borda_igual elemento_caixa c e_caixa gpr45"></div>
+        </div>
+        <div
+          id=e_3647728_1_179063720547544843
+          class="element gpc-blocos_bloco_elemento elemento_caixa gpc-e e_caixa e_3647728_1_179063720547544843 gpr46"
+        >
+          <div class="conteudo borda_igual elemento_caixa c e_caixa gpr47"></div>
+        </div>
+        <div
+          id=e_3647728_1_179063725659760744
+          class="element gpc-blocos_bloco_elemento elemento_linha_horizontal gpc-e e_linha_horizontal e_3647728_1_179063725659760744 gpr48"
+        >
+          <div
+            class="conteudo elemento_linha_horizontal c e_linha_horizontal"
+            style=z-index:1;opacity:1;border-bottom-width:5px;border-bottom-style:solid;border-bottom-color:var(--g-color-accent);border-image-source:none
+          ></div>
+        </div>
+        <div
+          id=e_3647728_1_179063727478949465
+          class="element gpc-blocos_bloco_elemento elemento_caixa gpc-e e_caixa e_3647728_1_179063727478949465 gpr49"
+        >
+          <div class="conteudo borda_igual elemento_caixa c e_caixa gpr50"></div>
+        </div>
+        <div
+          id=e_3647728_1_179063731627548804
+          class="element gpc-blocos_bloco_elemento elemento_caixa gpc-e e_caixa e_3647728_1_179063731627548804 gpr51"
+        >
+          <div class="conteudo borda_igual elemento_caixa c e_caixa gpr52"></div>
+        </div>
+        {% if section.settings.show_audience_button %}
+        <div
+          id=e_3647728_1_179063738534002826
+          class="element gpc-blocos_bloco_elemento elemento_botao gpc-e e_botao e_3647728_1_179063738534002826 gpc-sombra-medium gpr53"
+        ><a
+  class="conteudo borda_igual elemento_botao typography-button-large c e_botao link_externo botao_conversao gpr54"
+  href="{{ audience_button_url }}"
+><span class=gpr55>{{ section.settings.audience_button_label | escape }}</span></a></div>
+        {% endif %}
+        <div
+          id=e_3647728_1_179064105953489017
+          class="element gpc-blocos_bloco_elemento elemento_caixa gpc-e e_caixa e_3647728_1_179064105953489017 gpr56"
+        >
+          <div
+            class="conteudo borda_igual elemento_caixa c e_caixa"
+            style="z-index:11;opacity:0;border-radius:var(--g-border-none-radius);border-width:var(--g-border-none-width);border-style:var(--g-border-none-style);border-color:var(--g-border-none-color);filter:none;background:var(--g-color-custom-6);background-size:cover;background-position:50% 50%;background-repeat:no-repeat"
+          ></div>
+        </div>
+      </div>
+    </div>

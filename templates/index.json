@@ -9,8 +9,8 @@
  */
 {
   "sections": {
-    "main": {
-      "type": "landing-page",
+    "hero": {
+      "type": "lyss-home-hero",
       "blocks": {
         "hero_background": {
           "type": "hero_background",
@@ -24,7 +24,25 @@
         "hero_art": {
           "type": "hero_art",
           "settings": {}
-        },
+        }
+      },
+      "block_order": [
+        "hero_background",
+        "hero_art"
+      ],
+      "settings": {
+        "hero_heading": "Estilo e atitude para quem veste a própria profissão.",
+        "hero_heading_font": "original",
+        "hero_subheading": "Peças com modelagem moderna, feitas para quem trabalha com presença.",
+        "hero_text_shadow": true,
+        "show_hero_button": false,
+        "hero_button_label": "Quero fazer meu orçamento",
+        "hero_button_url": ""
+      }
+    },
+    "collection": {
+      "type": "lyss-home-collection",
+      "blocks": {
         "collection_bg": {
           "type": "collection_background",
           "settings": {}
@@ -32,7 +50,23 @@
         "collection_art": {
           "type": "collection_art",
           "settings": {}
-        },
+        }
+      },
+      "block_order": [
+        "collection_bg",
+        "collection_art"
+      ],
+      "settings": {
+        "collection_heading": "Conheça a coleção.",
+        "collection_subheading": "Modelos, cores e detalhes para todos os estilos.",
+        "show_collection_button": true,
+        "collection_button_label": "Quero ver os modelos",
+        "collection_button_url": ""
+      }
+    },
+    "audiences": {
+      "type": "lyss-home-audiences",
+      "blocks": {
         "audience_1": {
           "type": "audience_item",
           "settings": {
@@ -56,7 +90,24 @@
           "settings": {
             "title": "Clínicas de estética e beleza"
           }
-        },
+        }
+      },
+      "block_order": [
+        "audience_1",
+        "audience_2",
+        "audience_3",
+        "audience_4"
+      ],
+      "settings": {
+        "audience_heading": "Feito para quem representa a profissão com estilo.",
+        "show_audience_button": true,
+        "audience_button_label": "Quero ver os modelos",
+        "audience_button_url": "shopify://collections/all"
+      }
+    },
+    "benefits": {
+      "type": "lyss-home-benefits",
+      "blocks": {
         "feature_pattern": {
           "type": "feature_pattern",
           "settings": {}
@@ -137,57 +188,39 @@
           "settings": {
             "original_image": "auto"
           }
-        },
-        "cta_art": {
-          "type": "cta_art",
-          "settings": {}
         }
       },
       "block_order": [
-        "hero_background",
-        "hero_art",
-        "collection_bg",
-        "collection_art",
-        "audience_1",
-        "audience_2",
-        "audience_3",
-        "audience_4",
         "feature_pattern",
         "benefit_1",
         "benefit_2",
         "benefit_3",
         "benefit_4",
         "benefit_5",
-        "step_1",
-        "step_2",
-        "step_3",
         "gallery_1",
         "gallery_2",
         "gallery_3",
         "gallery_4",
         "gallery_5",
         "gallery_6",
-        "gallery_7",
+        "gallery_7"
+      ],
+      "settings": {
+        "features_heading": "Por que escolher a Lyss Jalecos"
+      }
+    },
+    "cta": {
+      "type": "lyss-home-cta",
+      "blocks": {
+        "cta_art": {
+          "type": "cta_art",
+          "settings": {}
+        }
+      },
+      "block_order": [
         "cta_art"
       ],
       "settings": {
-        "hero_heading": "Estilo e atitude para quem veste a própria profissão.",
-        "hero_heading_font": "original",
-        "hero_subheading": "Peças com modelagem moderna, feitas para quem trabalha com presença.",
-        "hero_text_shadow": true,
-        "show_hero_button": false,
-        "hero_button_label": "Quero fazer meu orçamento",
-        "hero_button_url": "",
-        "collection_heading": "Conheça a coleção.",
-        "collection_subheading": "Modelos, cores e detalhes para todos os estilos.",
-        "show_collection_button": true,
-        "collection_button_label": "Quero ver os modelos",
-        "collection_button_url": "",
-        "audience_heading": "Feito para quem representa a profissão com estilo.",
-        "show_audience_button": true,
-        "audience_button_label": "Quero ver os modelos",
-        "audience_button_url": "shopify://collections/all",
-        "features_heading": "Por que escolher a Lyss Jalecos",
         "cta_heading": "Vista-se com estilo.",
         "cta_body": "Fale agora com a Lyss Jalecos e garanta o jaleco ou scrub da sua turma ou clínica. Condições especiais também para pedidos em atacado.",
         "show_cta_button": true,
@@ -197,6 +230,10 @@
     }
   },
   "order": [
-    "main"
+    "hero",
+    "collection",
+    "audiences",
+    "benefits",
+    "cta"
   ]
 }

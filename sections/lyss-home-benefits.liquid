@@ -1,0 +1,89 @@
+<div class="lyss-landing-section">
+  <div class="gp-page gp-design-root">
+    {% render 'lyss-home-benefits', section: section %}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Diferenciais Lyss",
+  "limit": 1,
+  "settings": [
+    { "type": "paragraph", "content": "Edite os diferenciais e as fotos desta seção." },
+    {
+      "type": "text",
+      "id": "features_heading",
+      "label": "Título",
+      "default": "Por que escolher a Lyss Jalecos"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature_pattern",
+      "name": "Ícone padrão",
+      "limit": 1,
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Imagem do ícone" }
+      ]
+    },
+    {
+      "type": "benefit_item",
+      "name": "Diferencial",
+      "limit": 5,
+      "settings": [
+        { "type": "image_picker", "id": "icon", "label": "Ícone" },
+        { "type": "text", "id": "title", "label": "Título", "default": "Modelagem moderna" },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Descrição",
+          "default": "Peças que valorizam o corpo, sem o modelo tradicional."
+        }
+      ]
+    },
+    {
+      "type": "gallery_image",
+      "name": "Foto do carrossel",
+      "limit": 7,
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Foto" },
+        {
+          "type": "select",
+          "id": "original_image",
+          "label": "Foto original",
+          "default": "auto",
+          "options": [
+            { "value": "auto", "label": "Automática" },
+            { "value": "07", "label": "Foto 1" },
+            { "value": "08", "label": "Foto 2" },
+            { "value": "09", "label": "Foto 3" },
+            { "value": "10", "label": "Foto 4" },
+            { "value": "11", "label": "Foto 5" },
+            { "value": "12", "label": "Foto 6" },
+            { "value": "13", "label": "Foto 7" }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Diferenciais Lyss",
+      "blocks": [
+        { "type": "feature_pattern" },
+        { "type": "benefit_item", "settings": { "title": "Modelagem moderna", "description": "Peças que valorizam o corpo, sem o modelo tradicional." } },
+        { "type": "benefit_item", "settings": { "title": "Personalização", "description": "Peças com nome, profissão ou logomarca da clínica" } },
+        { "type": "benefit_item", "settings": { "title": "Variedade", "description": "Modelos e cores para todos os estilos." } },
+        { "type": "benefit_item", "settings": { "title": "Atendimento direto", "description": "Contato próximo, do orçamento à entrega, pelo WhatsApp." } },
+        { "type": "benefit_item", "settings": { "title": "Atacado", "description": "Condições especiais para pedidos em maior quantidade." } },
+        { "type": "gallery_image", "settings": { "original_image": "07" } },
+        { "type": "gallery_image", "settings": { "original_image": "08" } },
+        { "type": "gallery_image", "settings": { "original_image": "09" } },
+        { "type": "gallery_image", "settings": { "original_image": "10" } },
+        { "type": "gallery_image", "settings": { "original_image": "11" } },
+        { "type": "gallery_image", "settings": { "original_image": "12" } },
+        { "type": "gallery_image", "settings": { "original_image": "13" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

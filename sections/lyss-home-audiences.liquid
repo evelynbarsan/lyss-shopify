@@ -1,0 +1,58 @@
+<div class="lyss-landing-section">
+  <div class="gp-page gp-design-root">
+    {% render 'lyss-home-audiences', section: section %}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Públicos atendidos",
+  "limit": 1,
+  "settings": [
+    { "type": "paragraph", "content": "Edite o título, a lista de públicos e o botão desta seção." },
+    {
+      "type": "text",
+      "id": "audience_heading",
+      "label": "Título",
+      "default": "Feito para quem representa a profissão com estilo."
+    },
+    { "type": "checkbox", "id": "show_audience_button", "label": "Mostrar botão", "default": true },
+    {
+      "type": "text",
+      "id": "audience_button_label",
+      "label": "Texto do botão",
+      "default": "Quero ver os modelos"
+    },
+    { "type": "url", "id": "audience_button_url", "label": "Link do botão" }
+  ],
+  "blocks": [
+    {
+      "type": "audience_background",
+      "name": "Imagem de fundo",
+      "limit": 1,
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Imagem de fundo" }
+      ]
+    },
+    {
+      "type": "audience_item",
+      "name": "Público",
+      "limit": 4,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Nome do público", "default": "Clínicas médicas" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Públicos atendidos",
+      "blocks": [
+        { "type": "audience_background" },
+        { "type": "audience_item", "settings": { "title": "Turmas de faculdade da área da saúde" } },
+        { "type": "audience_item", "settings": { "title": "Clínicas médicas" } },
+        { "type": "audience_item", "settings": { "title": "Clínicas veterinárias" } },
+        { "type": "audience_item", "settings": { "title": "Clínicas de estética e beleza" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

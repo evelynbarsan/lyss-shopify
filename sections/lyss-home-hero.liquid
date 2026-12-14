@@ -1,0 +1,107 @@
+<div class="lyss-landing-section">
+  <div class="gp-page gp-design-root">
+    {% render 'lyss-home-hero', section: section %}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Banner inicial",
+  "limit": 1,
+  "settings": [
+    { "type": "paragraph", "content": "Edite o texto, o botão e as imagens do banner principal." },
+    {
+      "type": "text",
+      "id": "hero_heading",
+      "label": "Título",
+      "default": "Estilo e atitude para quem veste a própria profissão."
+    },
+    {
+      "type": "select",
+      "id": "hero_heading_font",
+      "label": "Fonte do título",
+      "options": [
+        { "value": "original", "label": "Original (Open Sans)" },
+        { "value": "body", "label": "Corpo" },
+        { "value": "heading", "label": "Título" },
+        { "value": "subheading", "label": "Subtítulo" },
+        { "value": "accent", "label": "Destaque" }
+      ],
+      "default": "original"
+    },
+    {
+      "type": "text",
+      "id": "hero_subheading",
+      "label": "Texto de apoio",
+      "default": "Peças com modelagem moderna, feitas para quem trabalha com presença."
+    },
+    { "type": "checkbox", "id": "hero_text_shadow", "label": "Sombra no texto", "default": true },
+    { "type": "checkbox", "id": "show_hero_button", "label": "Mostrar botão", "default": true },
+    {
+      "type": "text",
+      "id": "hero_button_label",
+      "label": "Texto do botão",
+      "default": "Quero fazer meu orçamento"
+    },
+    { "type": "url", "id": "hero_button_url", "label": "Link do botão" }
+  ],
+  "blocks": [
+    {
+      "type": "hero_background",
+      "name": "Imagem de fundo",
+      "limit": 1,
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Imagem de fundo" },
+        {
+          "type": "select",
+          "id": "image_crop_position",
+          "label": "Posição da imagem",
+          "options": [
+            { "value": "auto", "label": "Automática" },
+            { "value": "center", "label": "Centro" },
+            { "value": "top", "label": "Topo" },
+            { "value": "bottom", "label": "Base" }
+          ],
+          "default": "auto"
+        },
+        {
+          "type": "range",
+          "id": "desktop_height",
+          "label": "Altura no computador",
+          "min": 408,
+          "max": 808,
+          "step": 4,
+          "unit": "px",
+          "default": 500
+        },
+        {
+          "type": "range",
+          "id": "mobile_height",
+          "label": "Altura no celular",
+          "min": 337,
+          "max": 737,
+          "step": 4,
+          "unit": "px",
+          "default": 501
+        }
+      ]
+    },
+    {
+      "type": "hero_art",
+      "name": "Logo do banner",
+      "limit": 1,
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Logo" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Banner inicial",
+      "blocks": [
+        { "type": "hero_background" },
+        { "type": "hero_art" }
+      ]
+    }
+  ]
+}
+{% endschema %}

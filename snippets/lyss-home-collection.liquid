@@ -1,0 +1,88 @@
+{%- assign collection_background = section.blocks | where: 'type', 'collection_background' | first -%}
+{%- assign collection_art = section.blocks | where: 'type', 'collection_art' | first -%}
+{%- assign collection_button_url = section.settings.collection_button_url | default: routes.all_products_collection_url -%}
+
+    <div
+      id=b_3647728_1_179002589237243521
+      class="block gpc-b gpr34{% unless section.settings.show_collection_button %} lyss-collection--without-button{% endunless %}"
+      {% if collection_background.settings.image != blank %}
+        style="--sf-img-1: url('{{ collection_background.settings.image | image_url: width: 2400 }}')"
+      {% endif %}
+      {{ collection_background.shopify_attributes }}
+    >
+      <div class=overlay style=background:var(--g-color-card);opacity:0></div>
+      <div class="center centralizar">
+        <div
+          id=e_3647728_1_179002756585740351
+          class="element gpc-blocos_bloco_elemento elemento_linha_horizontal gpc-e e_linha_horizontal e_3647728_1_179002756585740351 gpr26"
+        >
+          <div
+            class="conteudo elemento_linha_horizontal c e_linha_horizontal"
+            style=z-index:1;opacity:1;border-bottom-width:4px;border-bottom-style:solid;border-bottom-color:var(--g-color-primary);border-image-source:none
+          ></div>
+        </div>
+        {% if section.settings.show_collection_button %}
+        <div
+          id=e_3647728_1_179002833960221445
+          class="element gpc-blocos_bloco_elemento elemento_botao gpc-e e_botao e_3647728_1_179002833960221445 gpc-sombra-medium gpr27"
+        ><a
+  class="conteudo borda_igual elemento_botao typography-button-large c e_botao link_externo botao_conversao gpr28"
+  href="{{ collection_button_url }}"
+><span class=gpr29>{{ section.settings.collection_button_label | escape }}</span></a></div>
+        {% endif %}
+        <div
+          id=e_3647728_1_179063572783141908
+          class="element gpc-blocos_bloco_elemento elemento_titulo gpc-e e_titulo e_3647728_1_179063572783141908 gpr30"
+        >
+          <div class="conteudo elemento_titulo typography-custom-0 c e_titulo" style=z-index:7;text-align:center;text-shadow:none;opacity:1><h2 style=color:var(--g-color-neutral-dark)>{{ section.settings.collection_heading | escape }}</h2></div>
+        </div>
+        <div
+          id=e_3647728_1_179063588008845704
+          class="element gpc-blocos_bloco_elemento elemento_titulo gpc-e e_titulo e_3647728_1_179063588008845704 gpr31"
+        >
+          <div class="conteudo elemento_titulo typography-custom-0 c e_titulo" style=z-index:7;text-align:center;text-shadow:none;opacity:1><h2 style=color:var(--g-color-neutral-dark)>{{ section.settings.collection_subheading | escape }}</h2></div>
+        </div>
+        <div
+          id=e_3647728_1_179063627483948551
+          class="element gpc-blocos_bloco_elemento elemento_imagem gpc-e e_imagem e_3647728_1_179063627483948551 gpr32"
+          {{ collection_art.shopify_attributes }}
+        >
+          <div
+            class="conteudo imagem elemento_imagem c e_imagem"
+            style="z-index:15;border-color:var(--g-border-none-color);border-style:var(--g-border-none-style);border-width:var(--g-border-none-width);filter:saturate(0.83) brightness(0.99) contrast(1.1);opacity:1;border-radius:var(--g-border-none-radius)"
+          ><picture class="lyss-collection-art--desktop">
+            {% if collection_art.settings.image != blank %}
+              {{ collection_art.settings.image | image_url: width: 2049 | image_tag: class: 'imagem_fundo', alt: collection_art.settings.image.alt }}
+            {% else %}
+              <img src="{{ 'lyss-image-15.webp' | asset_url }}" alt class=imagem_fundo width=2049 height=1152>
+            {% endif %}
+          </picture>
+          <picture class="lyss-collection-art--mobile">
+            {% assign mobile_collection_image = collection_art.settings.mobile_image_1 | default: collection_art.settings.image %}
+            {% if mobile_collection_image != blank %}
+              {{ mobile_collection_image | image_url: width: 800 | image_tag: class: 'imagem_fundo', alt: mobile_collection_image.alt }}
+            {% else %}
+              <img src="{{ 'lyss-collection-mobile-1.webp' | asset_url }}" alt="" class="imagem_fundo" width="323" height="323">
+            {% endif %}
+          </picture></div>
+        </div>
+        {% if collection_art.settings.mobile_image_2 != blank or collection_art.settings.mobile_image_1 == blank and collection_art.settings.image == blank %}
+        <div
+          id=e_3647728_1_179064207284379619
+          class="element gpc-blocos_bloco_elemento elemento_imagem gpc-e e_imagem e_3647728_1_179064207284379619 gpr33"
+          {{ collection_art.shopify_attributes }}
+        >
+          <div
+            class="conteudo imagem elemento_imagem c e_imagem"
+            style="z-index:15;border-color:var(--g-border-none-color);border-style:var(--g-border-none-style);border-width:var(--g-border-none-width);filter:saturate(0.83) brightness(0.99) contrast(1.1);opacity:1;border-radius:var(--g-border-none-radius)"
+          ><picture>
+            {% if collection_art.settings.mobile_image_2 != blank %}
+              {{ collection_art.settings.mobile_image_2 | image_url: width: 800 | image_tag: class: 'imagem_fundo', alt: collection_art.settings.mobile_image_2.alt }}
+            {% else %}
+              <img src="{{ 'lyss-collection-mobile-2.webp' | asset_url }}" alt="" class="imagem_fundo" width="327" height="329">
+            {% endif %}
+          </picture></div>
+        </div>
+        {% endif %}
+      </div>
+    </div>

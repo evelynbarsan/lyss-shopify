@@ -1,0 +1,63 @@
+<div class="lyss-landing-section">
+  <div class="gp-page gp-design-root">
+    {% render 'lyss-home-collection', section: section %}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Galeria de modelos",
+  "limit": 1,
+  "settings": [
+    { "type": "paragraph", "content": "Edite o texto e as imagens da galeria de modelos." },
+    { "type": "text", "id": "collection_heading", "label": "Título", "default": "Conheça a coleção." },
+    {
+      "type": "text",
+      "id": "collection_subheading",
+      "label": "Texto de apoio",
+      "default": "Modelos, cores e detalhes para todos os estilos."
+    },
+    { "type": "checkbox", "id": "show_collection_button", "label": "Mostrar botão", "default": true },
+    {
+      "type": "text",
+      "id": "collection_button_label",
+      "label": "Texto do botão",
+      "default": "Quero ver os modelos"
+    },
+    {
+      "type": "url",
+      "id": "collection_button_url",
+      "label": "Link do botão",
+      "info": "Se ficar vazio, o botão abre o catálogo de todos os produtos."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection_background",
+      "name": "Imagem de fundo",
+      "limit": 1,
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Imagem de fundo" }
+      ]
+    },
+    {
+      "type": "collection_art",
+      "name": "Imagens da galeria",
+      "limit": 1,
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Imagem no computador" },
+        { "type": "image_picker", "id": "mobile_image_1", "label": "Primeira imagem no celular" },
+        { "type": "image_picker", "id": "mobile_image_2", "label": "Segunda imagem no celular" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Galeria de modelos",
+      "blocks": [
+        { "type": "collection_background" },
+        { "type": "collection_art" }
+      ]
+    }
+  ]
+}
+{% endschema %}

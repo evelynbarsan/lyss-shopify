@@ -1,0 +1,50 @@
+{%- assign whatsapp_phone = settings.whatsapp_number | default: '5547988185859' | remove: '+' | remove: ' ' | remove: '-' -%}
+{%- assign whatsapp_message = settings.whatsapp_message | default: 'Olá! Vim pelo anúncio do google ads e quero saber mais!' | url_encode -%}
+{%- assign whatsapp_url = 'https://wa.me/' | append: whatsapp_phone | append: '?text=' | append: whatsapp_message -%}
+{%- assign cta_art = section.blocks | where: 'type', 'cta_art' | first -%}
+{%- assign cta_button_url = section.settings.cta_button_url | default: whatsapp_url -%}
+
+    <div id=b_3647728_1_179003113323226941 class="block gpc-b gpr123">
+      <div class=overlay style=background:var(--g-color-card);opacity:0></div>
+      <div class="center centralizar">
+        <div
+          id=e_3647728_1_179003157066592445
+          class="element gpc-blocos_bloco_elemento elemento_titulo gp-group-mubukvl5fehoto gp-group-mubukvl5tdv0tg gpc-e e_titulo e_3647728_1_179003157066592445 gpr115"
+        >
+          <div class="conteudo elemento_titulo typography-headings-h2 c e_titulo gpr116"><h2 style=color:var(--g-color-base)>{{ section.settings.cta_heading | escape }}</h2></div>
+        </div>
+        <div
+          id=e_3647728_1_179003161398496637
+          class="element gpc-blocos_bloco_elemento elemento_titulo gp-group-mubult0gnt5yn7 gp-group-mubult0ggprpnz gp-group-mubult0gc751ku gp-group-mubult0gtzpuo1 gp-group-mubult0gln47ug gpc-e e_titulo e_3647728_1_179003161398496637 gpr117"
+        >
+          <div class="conteudo elemento_titulo typography-headings-h2 c e_titulo gpr118"><h2 style=color:var(--g-color-base)>{{ section.settings.cta_body | escape }}</h2></div>
+        </div>
+        {% if section.settings.show_cta_button %}
+        <div
+          id=e_3647728_1_179003163415253406
+          class="element gpc-blocos_bloco_elemento elemento_botao gp-group-mubum8koehh7cr gpc-e e_botao e_3647728_1_179003163415253406 gpc-sombra-medium gpr119"
+        ><a
+  class="conteudo borda_igual elemento_botao typography-button-large c e_botao link_externo botao_conversao gpr120"
+  target="_blank"
+  rel="noopener noreferrer"
+  href="{{ cta_button_url }}"
+><span class=gpr121>{{ section.settings.cta_button_label | escape }}</span></a></div>
+        {% endif %}
+        <div
+          id=e_3647728_1_179064061367800696
+          class="element gpc-blocos_bloco_elemento elemento_imagem gpc-e e_imagem e_3647728_1_179064061367800696 gpr122"
+          {{ cta_art.shopify_attributes }}
+        >
+          <div
+            class="conteudo imagem elemento_imagem c e_imagem"
+            style="z-index:15;border-color:var(--g-border-none-color);border-style:var(--g-border-none-style);border-width:var(--g-border-none-width);filter:saturate(0) brightness(2) contrast(2);opacity:1;border-radius:var(--g-border-none-radius)"
+          ><picture>
+            {% if cta_art.settings.image != blank %}
+              {{ cta_art.settings.image | image_url: width: 2049 | image_tag: class: 'imagem_fundo', alt: cta_art.settings.image.alt }}
+            {% else %}
+              <img src="{{ 'lyss-image-17.webp' | asset_url }}" class=imagem_fundo alt width=2049 height=1152>
+            {% endif %}
+          </picture></div>
+        </div>
+      </div>
+    </div>

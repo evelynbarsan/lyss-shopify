@@ -1,0 +1,47 @@
+<div class="lyss-landing-section">
+  <div class="gp-page gp-design-root">
+    {% render 'lyss-home-cta', section: section %}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Chamada final Lyss",
+  "limit": 1,
+  "settings": [
+    { "type": "paragraph", "content": "Edite o texto, o botão e a imagem da chamada final." },
+    { "type": "text", "id": "cta_heading", "label": "Título", "default": "Vista-se com estilo." },
+    {
+      "type": "textarea",
+      "id": "cta_body",
+      "label": "Texto de apoio",
+      "default": "Fale agora com a Lyss Jalecos e garanta o jaleco ou scrub da sua turma ou clínica. Condições especiais também para pedidos em atacado."
+    },
+    { "type": "checkbox", "id": "show_cta_button", "label": "Mostrar botão", "default": true },
+    {
+      "type": "text",
+      "id": "cta_button_label",
+      "label": "Texto do botão",
+      "default": "Quero fazer meu pedido"
+    },
+    { "type": "url", "id": "cta_button_url", "label": "Link do botão" }
+  ],
+  "blocks": [
+    {
+      "type": "cta_art",
+      "name": "Imagem da chamada",
+      "limit": 1,
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Imagem" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Chamada final Lyss",
+      "blocks": [
+        { "type": "cta_art" }
+      ]
+    }
+  ]
+}
+{% endschema %}
