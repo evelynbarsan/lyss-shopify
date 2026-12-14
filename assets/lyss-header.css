@@ -368,7 +368,7 @@
     display: flex;
     top: 50%;
     inset-block-start: 50%;
-    inset-inline-end: 0.625rem;
+    inset-inline-end: 1.25rem;
     height: 44px;
     align-items: center;
     justify-content: center;
@@ -613,7 +613,7 @@
     position: absolute;
     z-index: 20;
     inset-block-start: 13px;
-    inset-inline-end: 0.625rem;
+    inset-inline-end: 1.25rem;
   }
 
   .lyss-mobile-nav__toggle {
