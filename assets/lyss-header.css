@@ -368,7 +368,7 @@
     display: flex;
     top: calc(50% + 4px);
     inset-block-start: calc(50% + 4px);
-    inset-inline-end: 20px;
+    inset-inline-end: 32px;
     height: 44px;
     align-items: center;
     justify-content: center;
