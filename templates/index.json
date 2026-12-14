@@ -100,7 +100,7 @@
       ],
       "settings": {
         "audience_heading": "Feito para quem representa a profissão com estilo.",
-        "show_audience_button": true,
+        "show_audience_button": false,
         "audience_button_label": "Quero ver os modelos",
         "audience_button_url": "shopify://collections/all"
       }
