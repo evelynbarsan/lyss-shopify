@@ -584,6 +584,10 @@
     margin: 0;
   }
 
+  #header-component[data-lyss-header-style='classic'] header-actions {
+    inset-inline-end: 40px;
+  }
+
   #header-component header-actions .header-actions__action:not(.account-button),
   .lyss-preview-header .lyss-preview-header__actions a:last-child {
     display: flex;
