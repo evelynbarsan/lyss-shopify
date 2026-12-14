@@ -949,6 +949,10 @@ body:has(#header-component[data-lyss-header-style='modern']) {
 }
 
 @media screen and (min-width: 770px) {
+  #header-component[data-lyss-header-style='classic'] {
+    --lyss-header-icon-size: 20px;
+  }
+
   #header-component[data-lyss-header-style='classic'] .header__row--top {
     width: 100%;
     margin-inline: 0;
@@ -985,10 +989,11 @@ body:has(#header-component[data-lyss-header-style='modern']) {
 
   #header-component[data-lyss-header-style='classic'] .header__column--right {
     grid-area: right;
+    transform: translateX(12px);
   }
 
   #header-component[data-lyss-header-style='classic'][data-lyss-desktop-logo-alignment='left'] .header__column--left {
-    min-width: calc(80px + var(--lyss-modern-desktop-logo-padding, 48px));
+    min-width: calc(90px + var(--lyss-modern-desktop-logo-padding, 48px));
   }
 
   #header-component[data-lyss-header-style='classic'] .header__row--top .header__columns .header__column .lyss-header-logo {
@@ -997,8 +1002,8 @@ body:has(#header-component[data-lyss-header-style='modern']) {
     inset-inline-end: var(--lyss-modern-desktop-logo-end, auto);
     top: 50%;
     z-index: 1;
-    width: 80px;
-    height: 46px;
+    width: 90px;
+    height: 52px;
     margin: 0;
     transform: var(--lyss-modern-desktop-logo-transform, translateY(-50%));
   }
