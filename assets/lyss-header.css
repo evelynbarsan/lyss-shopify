@@ -101,6 +101,12 @@
 }
 
 @media screen and (max-width: 769px) {
+  #header-component .header__navigation-bar-row,
+  #header-component .lyss-header-menu,
+  #header-component .lyss-mobile-menu {
+    display: none !important;
+  }
+
   .lyss-home #header-component[transparent]:not([data-sticky-state='active']) .lyss-header-logo,
   .lyss-home .lyss-preview-header__logo {
     visibility: hidden;
