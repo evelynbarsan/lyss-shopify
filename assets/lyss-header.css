@@ -1063,22 +1063,22 @@ body:has(#header-component[data-lyss-header-style='modern']) {
   content: none;
 }
 
-#header-component .lyss-header-menu a:is(:hover, :focus-visible),
-#header-component .lyss-mobile-menu__link:is(:hover, :focus-visible),
-#header-component .lyss-mobile-nav__links a:is(:hover, :focus-visible) .lyss-mobile-nav__link-label,
-.lyss-preview-header .lyss-header-menu a:is(:hover, :focus-visible),
-.lyss-preview-header .lyss-mobile-nav__links a:is(:hover, :focus-visible) .lyss-mobile-nav__link-label {
+#header-component .lyss-header-menu a:is(:hover, :focus-visible, :active),
+#header-component .lyss-mobile-menu__link:is(:hover, :focus-visible, :active),
+#header-component .lyss-mobile-nav__links a:is(:hover, :focus-visible, :active) .lyss-mobile-nav__link-label,
+.lyss-preview-header .lyss-header-menu a:is(:hover, :focus-visible, :active),
+.lyss-preview-header .lyss-mobile-nav__links a:is(:hover, :focus-visible, :active) .lyss-mobile-nav__link-label {
   background-size: 100% 1px;
   color: #87651e;
   filter: none;
   text-decoration: none;
 }
 
-#header-component :is(a, button, summary):not(.lyss-header-logo):is(:hover, :focus-visible),
-#header-component .header-actions__action:is(:hover, :focus-visible),
-#header-component .search-action:is(:hover, :focus-visible),
-.lyss-preview-header :is(a, button, summary):not(.lyss-preview-header__logo):is(:hover, :focus-visible),
-.lyss-preview-header .lyss-preview-header__actions a:is(:hover, :focus-visible) {
+#header-component :is(a, button, summary):not(.lyss-header-logo):is(:hover, :focus-visible, :active),
+#header-component .header-actions__action:is(:hover, :focus-visible, :active),
+#header-component .search-action:is(:hover, :focus-visible, :active),
+.lyss-preview-header :is(a, button, summary):not(.lyss-preview-header__logo):is(:hover, :focus-visible, :active),
+.lyss-preview-header .lyss-preview-header__actions a:is(:hover, :focus-visible, :active) {
   --button-color: #87651e;
   color: #87651e;
 }
