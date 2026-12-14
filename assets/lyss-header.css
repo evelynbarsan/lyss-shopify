@@ -1086,6 +1086,7 @@ body {
 
 #header-component :is(a, button, summary):not(.lyss-header-logo):is(:hover, :focus-visible),
 #header-component .header-actions__action:is(:hover, :focus-visible),
+#header-component[data-lyss-header-style] header-actions .header-actions__action:not(.account-button):is(:hover, :focus-visible),
 #header-component .search-action:is(:hover, :focus-visible),
 .lyss-preview-header :is(a, button, summary):not(.lyss-preview-header__logo):is(:hover, :focus-visible),
 .lyss-preview-header .lyss-preview-header__actions a:is(:hover, :focus-visible) {
