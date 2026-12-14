@@ -313,7 +313,7 @@
 
   #header-component[data-lyss-header-style='modern'] .header__columns .lyss-header-logo {
     position: absolute;
-    inset-inline-start: var(--lyss-modern-mobile-logo-start, clamp(32px, 8vw, 44px));
+    inset-inline-start: var(--lyss-modern-mobile-logo-start, clamp(24px, 6vw, 32px));
     inset-inline-end: var(--lyss-modern-mobile-logo-end, auto);
     top: 50%;
     width: 68px;
@@ -329,7 +329,7 @@
   #header-component[data-lyss-header-style='modern'] header-actions {
     top: 50%;
     inset-block-start: 50%;
-    inset-inline-end: calc(1rem + 16px);
+    inset-inline-end: calc(1.5rem + 24px);
     height: 44px;
     margin: 0;
     transform: translateY(-50%) !important;
@@ -339,10 +339,10 @@
     display: flex;
     top: 50%;
     inset-block-start: 50%;
-    inset-inline-end: 1rem;
+    inset-inline-end: 1.5rem;
     height: 44px;
     align-items: center;
-    margin: 4px 0 0;
+    margin: 0;
     transform: translateY(-50%) !important;
   }
 
@@ -461,7 +461,7 @@
   body.lyss-home #header-component:not([transparent]) .lyss-header-logo {
     position: absolute;
     grid-area: auto;
-    inset-inline-start: 16px;
+    inset-inline-start: 24px;
     top: 11px;
     width: 82px;
     height: 48px;
@@ -470,8 +470,8 @@
 
   #header-component[data-lyss-header-style='classic'] .lyss-header-logo {
     position: absolute;
-    left: 16px;
-    inset-inline-start: 16px;
+    left: 24px;
+    inset-inline-start: 24px;
     inset-inline-end: auto;
     top: 11px;
     width: 82px;
@@ -519,8 +519,8 @@
     z-index: 20;
     top: 13px;
     inset-block-start: 13px;
-    right: 16px;
-    inset-inline-end: 16px;
+    right: 24px;
+    inset-inline-end: 24px;
     margin: 0;
   }
 
@@ -550,7 +550,7 @@
     position: absolute;
     z-index: 20;
     inset-block-start: 13px;
-    inset-inline-end: calc(1rem + 44px);
+    inset-inline-end: calc(1.5rem + 24px);
     margin: 0;
   }
 
@@ -583,7 +583,7 @@
     position: absolute;
     z-index: 20;
     inset-block-start: 13px;
-    inset-inline-end: 1rem;
+    inset-inline-end: 1.5rem;
   }
 
   .lyss-mobile-nav__toggle {
