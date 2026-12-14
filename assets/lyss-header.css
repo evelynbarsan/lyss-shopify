@@ -308,11 +308,11 @@
     position: absolute;
     inset-inline-start: var(--lyss-modern-mobile-logo-start, clamp(32px, 8vw, 44px));
     inset-inline-end: var(--lyss-modern-mobile-logo-end, auto);
-    top: 50%;
+    top: 7px;
     width: 68px;
     height: 40px;
     margin: 0;
-    transform: var(--lyss-modern-mobile-logo-transform, translateY(-50%));
+    transform: none;
   }
 
   .lyss-home #header-component[data-lyss-header-style='modern'][transparent]:not([data-sticky-state='active']) .lyss-header-logo {
@@ -320,22 +320,23 @@
   }
 
   #header-component[data-lyss-header-style='modern'] header-actions {
-    top: 50%;
-    inset-block-start: 50%;
-    inset-inline-end: calc(1rem + 16px);
+    top: 5px;
+    inset-block-start: 5px;
+    inset-inline-end: calc(1rem + 40px);
     height: 44px;
     margin: 0;
-    transform: translateY(-50%);
+    transform: none;
   }
 
   #header-component[data-lyss-header-style='modern'] .lyss-mobile-nav {
     display: flex;
-    top: 50%;
-    inset-block-start: 50%;
+    top: 14px;
+    inset-block-start: 14px;
+    inset-inline-end: 1rem;
     height: 44px;
     align-items: center;
     margin: 0;
-    transform: translateY(-50%);
+    transform: none;
   }
 
   #header-component[data-lyss-header-style='modern'] header-actions .header-actions__action:not(.account-button),
@@ -453,10 +454,42 @@
   body.lyss-home #header-component:not([transparent]) .lyss-header-logo {
     position: absolute;
     grid-area: auto;
-    inset-inline-start: 24px;
+    inset-inline-start: 16px;
     top: 11px;
     width: 82px;
     height: 48px;
+    margin: 0;
+  }
+
+  #header-component[data-lyss-header-style='classic'] .header__navigation-bar-row {
+    position: absolute;
+    z-index: 19;
+    top: 11px;
+    left: 110px;
+    right: 132px;
+    width: auto;
+    height: 48px;
+  }
+
+  #header-component[data-lyss-header-style='classic'] .lyss-mobile-menu {
+    width: 100%;
+    height: 48px;
+    justify-content: flex-start;
+  }
+
+  #header-component[data-lyss-header-style='classic'] .lyss-mobile-menu .menu-list__list {
+    gap: 16px;
+    padding: 0;
+  }
+
+  #header-component[data-lyss-header-style='classic'] header-actions,
+  .lyss-preview-header[data-lyss-header-style='classic'] .lyss-preview-header__actions {
+    position: absolute;
+    z-index: 20;
+    top: 13px;
+    inset-block-start: 13px;
+    right: 16px;
+    inset-inline-end: 16px;
     margin: 0;
   }
 
