@@ -474,9 +474,9 @@
     left: 24px;
     inset-inline-start: 24px;
     inset-inline-end: auto;
-    top: 11px;
-    width: 82px;
-    height: 48px;
+    top: 6px;
+    width: 100px;
+    height: 58px;
   }
 
   #header-component[data-lyss-header-style='classic'] .header__navigation-bar-row {
@@ -958,8 +958,7 @@ body:has(#header-component[data-lyss-header-style='modern']) {
   #header-component[data-lyss-header-style='classic'] .header__row--top .header__columns {
     position: relative;
     box-sizing: border-box;
-    width: min(82vw, 1320px);
-    max-width: 1320px;
+    width: min(91vw, calc(50vw + 660px));
     margin-inline: auto;
     grid-template-areas: 'left . center . right';
     grid-template-columns:

@@ -12,6 +12,10 @@
   assign desktop_logo_alignment = section.settings.lyss_desktop_logo_alignment | default: 'left'
   assign mobile_logo_alignment = section.settings.lyss_mobile_logo_alignment | default: 'left'
 
+  if section.settings.lyss_header_style != 'modern'
+    assign desktop_logo_alignment = section.settings.logo_position | default: 'center'
+  endif
+
   if section.settings.show_search
     assign search_style = 'modal'
   endif
