@@ -31,6 +31,8 @@ class HeaderComponent extends Component {
    */
   #menuDrawerHiddenWidth = null;
 
+  #menuBreakpoint = window.matchMedia('(max-width: 769px)');
+
   /**
    * An intersection observer for monitoring sticky header position
    * @type {IntersectionObserver | null}
@@ -160,6 +162,10 @@ class HeaderComponent extends Component {
     this.#observeStickyPosition(stickyMode === 'always');
   };
 
+  #handleMenuBreakpointChange = () => {
+    if (this.dataset.lyssHeaderStyle === 'modern') setHeaderMenuStyle();
+  };
+
   #handleWindowScroll = () => {
     if (this.#scrollRafId !== null) return;
 
@@ -223,6 +229,7 @@ class HeaderComponent extends Component {
     super.connectedCallback();
     this.#resizeObserver.observe(this);
     this.addEventListener('overflowMinimum', this.#handleOverflowMinimum);
+    this.#menuBreakpoint.addEventListener('change', this.#handleMenuBreakpointChange);
 
     const stickyMode = this.getAttribute('sticky');
     if (stickyMode) {
@@ -242,6 +249,7 @@ class HeaderComponent extends Component {
     this.#resizeObserver.disconnect();
     this.#intersectionObserver?.disconnect();
     this.removeEventListener('overflowMinimum', this.#handleOverflowMinimum);
+    this.#menuBreakpoint.removeEventListener('change', this.#handleMenuBreakpointChange);
     scrollContainerMediaQuery.removeEventListener('change', this.#handleBreakpointChange);
     this.#scrollContainer?.removeEventListener('scroll', this.#handleWindowScroll);
     this.#scrollContainer = null;

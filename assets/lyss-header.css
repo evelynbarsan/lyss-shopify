@@ -187,9 +187,9 @@
   background: rgba(255, 255, 255, 0.2);
   -webkit-backdrop-filter: blur(18px) saturate(180%);
   backdrop-filter: blur(18px) saturate(180%);
-  color: #fff;
-  --color-foreground: #fff;
-  --color-foreground-rgb: 255, 255, 255;
+  color: #8d7238;
+  --color-foreground: #8d7238;
+  --color-foreground-rgb: 141, 114, 56;
   --color-border: rgb(255 255 255 / 58%);
   --color-border-rgb: 255, 255, 255;
 }
@@ -202,7 +202,7 @@
 }
 
 #header-component[data-lyss-header-style='modern'] .lyss-header-logo__image {
-  filter: brightness(0) invert(1);
+  filter: url(#lyss-modern-header-gold);
 }
 
 #header-component[data-lyss-header-style='modern'] .header__columns .lyss-header-logo {
@@ -216,8 +216,8 @@
 
 #header-component[data-lyss-header-style='modern'] .header-actions__cart-icon .cart-bubble {
   --cart-bubble-background: transparent;
-  --cart-bubble-text: #fff;
-  color: #fff;
+  --cart-bubble-text: #8d7238;
+  color: #8d7238;
 }
 
 @media screen and (min-width: 750px) {
@@ -311,18 +311,20 @@
   }
 
   #header-component[data-lyss-header-style='modern'] .header__row--top .header__columns {
+    position: relative;
     height: 56px;
   }
 
-  #header-component[data-lyss-header-style='modern'] .header__columns .lyss-header-logo {
+  #header-component[data-lyss-header-style='modern'][data-menu-style='drawer'] .header__columns .lyss-header-logo {
     position: absolute;
+    grid-area: auto;
     inset-inline-start: var(--lyss-modern-mobile-logo-start, clamp(24px, 6vw, 32px));
     inset-inline-end: var(--lyss-modern-mobile-logo-end, auto);
     top: 50%;
     width: 68px;
     height: 40px;
     margin: 0;
-    transform: translateY(-50%) !important;
+    transform: var(--lyss-modern-mobile-logo-transform, translateY(-50%)) !important;
   }
 
   .lyss-home #header-component[data-lyss-header-style='modern'][transparent]:not([data-sticky-state='active']) .lyss-header-logo {
@@ -388,6 +390,10 @@
   justify-content: center;
   background: rgba(255, 255, 255, 0.05);
   color: #fff;
+}
+
+#header-component[data-lyss-header-style='modern'] .lyss-mobile-menu {
+  color: #8d7238;
 }
 
 #header-component .lyss-mobile-menu .menu-list__list {
@@ -1024,6 +1030,21 @@ body:has(#header-component[data-lyss-header-style='modern']) {
 #header-component .lyss-mobile-nav__link-label,
 .lyss-preview-header .lyss-mobile-nav__link-label {
   display: inline-block;
+}
+
+#header-component .lyss-mobile-nav__links a:is(:hover, :focus-visible),
+#header-component .lyss-mobile-nav__links a:is(:hover, :focus-visible) .lyss-mobile-nav__link-label {
+  text-decoration: none;
+}
+
+#header-component[data-lyss-header-style='modern'] .account-button:not(:hover):not(:focus-within) {
+  --color-account-icon: #8d7238;
+}
+
+#header-component[data-lyss-header-style='modern'] .header-actions__action:not(.account-button):not(:hover):not(:focus-visible),
+#header-component[data-lyss-header-style='modern'] .lyss-mobile-nav__toggle:not(:hover):not(:focus-visible) {
+  --button-color: #8d7238;
+  color: #8d7238;
 }
 
 #header-component .lyss-header-menu a::after,

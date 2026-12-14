@@ -393,15 +393,15 @@
       {% when 'center' %}
         --lyss-modern-mobile-logo-start: 50%;
         --lyss-modern-mobile-logo-end: auto;
-        --lyss-modern-mobile-logo-transform: translateX(-50%);
+        --lyss-modern-mobile-logo-transform: translate(-50%, -50%);
       {% when 'right' %}
         --lyss-modern-mobile-logo-start: auto;
         --lyss-modern-mobile-logo-end: calc(var(--lyss-modern-mobile-logo-padding) + 88px);
-        --lyss-modern-mobile-logo-transform: none;
+        --lyss-modern-mobile-logo-transform: translateY(-50%);
       {% else %}
         --lyss-modern-mobile-logo-start: var(--lyss-modern-mobile-logo-padding);
         --lyss-modern-mobile-logo-end: auto;
-        --lyss-modern-mobile-logo-transform: none;
+        --lyss-modern-mobile-logo-transform: translateY(-50%);
     {% endcase %}
     --color-background-top-row: rgba({{ top_row_color.rgba | default: settings.page_background_color.rgba }});
     --color-background-bottom-row: rgba({{ section.settings.background_color_bottom.rgba | default: settings.page_background_color.rgba }});
@@ -439,6 +439,13 @@
       headerComponent.dataset.menuStyle = isMobileViewport ? 'drawer' : 'menu';
     })();
   </script>
+  {% if section.settings.lyss_header_style == 'modern' %}
+    <svg aria-hidden="true" focusable="false" width="0" height="0" style="position: absolute">
+      <filter id="lyss-modern-header-gold" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="0 0 0 0 0.5529411765  0 0 0 0 0.4470588235  0 0 0 0 0.2196078431  0 0 0 1 0"/>
+      </filter>
+    </svg>
+  {% endif %}
   <div class="header__underlay header__underlay-closed"></div>
   <div
     class="header__underlay header__underlay-open"
