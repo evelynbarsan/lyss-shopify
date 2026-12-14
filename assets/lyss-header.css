@@ -239,6 +239,13 @@
 }
 
 @media screen and (min-width: 770px) {
+  #header-component[data-lyss-header-style='modern'] .header__column {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    align-items: center;
+  }
+
   #header-component[data-lyss-header-style='modern'] .header__row--top .header__columns {
     position: relative;
     grid-template-areas: 'left . center . right';
@@ -273,6 +280,17 @@
     z-index: 1;
     transform: var(--lyss-modern-desktop-logo-transform, translateY(-50%));
   }
+
+  #header-component[data-lyss-header-style='modern'][data-lyss-desktop-logo-alignment='left'] .header__column--left:has(.lyss-header-logo):has(.lyss-header-menu) {
+    gap: var(--lyss-modern-logo-menu-gap, 32px);
+  }
+
+  #header-component[data-lyss-header-style='modern'][data-lyss-desktop-logo-alignment='left'] .header__column--left:has(.lyss-header-logo):has(.lyss-header-menu) .lyss-header-logo {
+    position: relative;
+    inset: auto;
+    top: auto;
+    transform: none;
+  }
 }
 
 @media screen and (max-width: 769px) {
@@ -301,11 +319,15 @@
     visibility: visible;
   }
 
-  #header-component[data-lyss-header-style='modern'] header-actions,
-  #header-component[data-lyss-header-style='modern'] .lyss-mobile-nav {
+  #header-component[data-lyss-header-style='modern'] header-actions {
     top: 14px;
     inset-block-start: 14px;
     height: 44px;
+  }
+
+  #header-component[data-lyss-header-style='modern'] .lyss-mobile-nav {
+    top: 23px;
+    inset-block-start: 23px;
   }
 
   #header-component[data-lyss-header-style='modern'] header-actions .header-actions__action:not(.account-button),
