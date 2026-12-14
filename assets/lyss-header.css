@@ -320,22 +320,22 @@
   }
 
   #header-component[data-lyss-header-style='modern'] header-actions {
-    top: 6px;
-    inset-block-start: 6px;
-    inset-inline-end: calc(1rem + 32px);
+    top: 50%;
+    inset-block-start: 50%;
+    inset-inline-end: calc(1rem + 16px);
     height: 44px;
     margin: 0;
-    transform: none;
+    transform: translateY(-50%);
   }
 
   #header-component[data-lyss-header-style='modern'] .lyss-mobile-nav {
     display: flex;
-    top: 6px;
-    inset-block-start: 6px;
+    top: 50%;
+    inset-block-start: 50%;
     height: 44px;
     align-items: center;
     margin: 0;
-    transform: none;
+    transform: translateY(-50%);
   }
 
   #header-component[data-lyss-header-style='modern'] header-actions .header-actions__action:not(.account-button),
@@ -347,11 +347,6 @@
     --button-color: #fff;
     color: #fff;
     margin-top: 0;
-  }
-
-  #header-component[data-lyss-header-style='modern'] .lyss-mobile-nav__toggle {
-    position: relative;
-    top: 8px;
   }
 
 }
