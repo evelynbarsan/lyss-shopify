@@ -308,7 +308,7 @@
     position: absolute;
     inset-inline-start: var(--lyss-modern-mobile-logo-start, clamp(32px, 8vw, 44px));
     inset-inline-end: var(--lyss-modern-mobile-logo-end, auto);
-    top: 8px;
+    top: 16px;
     width: 68px;
     height: 40px;
     margin: 0;
@@ -320,14 +320,14 @@
   }
 
   #header-component[data-lyss-header-style='modern'] header-actions {
-    top: 6px;
-    inset-block-start: 6px;
+    top: 14px;
+    inset-block-start: 14px;
     height: 44px;
   }
 
   #header-component[data-lyss-header-style='modern'] .lyss-mobile-nav {
-    top: 14px;
-    inset-block-start: 14px;
+    top: 23px;
+    inset-block-start: 23px;
   }
 
   #header-component[data-lyss-header-style='modern'] header-actions .header-actions__action:not(.account-button),
