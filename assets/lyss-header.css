@@ -136,6 +136,35 @@
     height: var(--lyss-solid-header-height, 84px);
   }
 
+  #header-component[data-lyss-header-style='classic'] .lyss-header-logo {
+    position: absolute;
+    left: clamp(24px, 3.5vw, 56px);
+    inset-inline-start: clamp(24px, 3.5vw, 56px);
+    inset-inline-end: auto;
+    top: 50%;
+    width: 100px;
+    height: 58px;
+    margin: 0;
+    transform: translateY(-50%);
+  }
+
+  #header-component[data-lyss-header-style='classic'] .lyss-header-menu {
+    position: absolute;
+    left: clamp(150px, 12vw, 188px);
+    inset-inline-start: clamp(150px, 12vw, 188px);
+    top: 50%;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+
+  #header-component[data-lyss-header-style='classic'] header-actions {
+    position: absolute;
+    right: clamp(24px, 3.5vw, 56px);
+    inset-inline-end: clamp(24px, 3.5vw, 56px);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
   #header-component .header__column--left .lyss-header-logo {
     margin-left: max(0px, calc(max(0px, (100vw - 980px) / 2) + 78px - var(--page-margin, 0px)));
   }
@@ -339,7 +368,7 @@
     display: flex;
     top: 50%;
     inset-block-start: 50%;
-    inset-inline-end: 1.5rem;
+    inset-inline-end: 2rem;
     height: 44px;
     align-items: center;
     margin: 0;
@@ -583,7 +612,7 @@
     position: absolute;
     z-index: 20;
     inset-block-start: 13px;
-    inset-inline-end: 1.5rem;
+    inset-inline-end: 2rem;
   }
 
   .lyss-mobile-nav__toggle {
