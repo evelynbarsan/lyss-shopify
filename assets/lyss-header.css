@@ -173,7 +173,7 @@
 }
 
 #header-component[data-lyss-header-style='modern'] .header__row--top {
-  width: min(82vw, 1320px);
+  width: min(91vw, calc(50vw + 660px));
   height: 68px;
   margin: 18px auto 0;
   border-radius: 999px;
