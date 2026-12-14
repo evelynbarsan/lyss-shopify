@@ -863,7 +863,7 @@
         "limit_details_width": false,
         "gap": 48,
         "enable_sticky_add_to_cart": true,
-        "background_color": "#D8D5CE",
+        "background_color": "#E2DED5",
         "padding-block-start": 0,
         "padding-block-end": 32
       }
@@ -874,7 +874,7 @@
         "description_heading": "Descrição do produto",
         "specifications_heading": "Especificações",
         "specifications": "",
-        "background_color": "{{ settings.color_palette.background }}",
+        "background_color": "#E2DED5",
         "text_color": "#242424",
         "font": "body"
       }
@@ -1046,7 +1046,7 @@
                     "corner_radius": 0,
                     "padding-block-start": 0,
                     "padding-block-end": 0,
-                    "padding-inline-start": 0,
+                    "padding-inline-start": 19,
                     "padding-inline-end": 0
                   },
                   "blocks": {}
@@ -1069,7 +1069,7 @@
                     "text_color": "",
                     "padding-block-start": 0,
                     "padding-block-end": 0,
-                    "padding-inline-start": 0,
+                    "padding-inline-start": 19,
                     "padding-inline-end": 0
                   },
                   "blocks": {}
@@ -1121,7 +1121,7 @@
         "icons_shape": "none",
         "section_width": "page-width",
         "gap": 28,
-        "background_color": "{{ settings.color_palette.background }}",
+        "background_color": "#E2DED5",
         "padding-block-start": 60,
         "padding-block-end": 72
       }
