@@ -2564,3 +2564,29 @@ a:hover {
 #b_3647728_1_179064158586504648.lyss-hero--text-shadow h2 {
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
+
+:is(
+  #e_3647728_1_179002317926242806_d,
+  #e_3647728_1_179002317926242806_m,
+  #e_3647728_1_179002833960221445,
+  #e_3647728_1_179063738534002826,
+  #e_3647728_1_179003163415253406
+) > a.c {
+  .lyss-landing-section[data-lyss-button-background] & {
+    background-color: var(--lyss-button-background);
+  }
+
+  .lyss-landing-section[data-lyss-button-text] &,
+  .lyss-landing-section[data-lyss-button-text] & > span {
+    color: var(--lyss-button-text);
+  }
+
+  .lyss-landing-section[data-lyss-button-hover-background] &:is(:hover, :focus-visible) {
+    background-color: var(--lyss-button-hover-background);
+  }
+
+  .lyss-landing-section[data-lyss-button-hover-text] &:is(:hover, :focus-visible),
+  .lyss-landing-section[data-lyss-button-hover-text] &:is(:hover, :focus-visible) > span {
+    color: var(--lyss-button-hover-text);
+  }
+}

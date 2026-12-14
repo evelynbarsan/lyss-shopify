@@ -1098,6 +1098,50 @@ body {
   --color-account-icon: #87651e;
 }
 
+#header-component[data-lyss-logo-color] .lyss-header-logo__image {
+  filter: url(#lyss-modern-header-gold);
+}
+
+#header-component[data-lyss-nav-color] .lyss-header-menu a:not(:hover):not(:focus-visible),
+#header-component[data-lyss-nav-color] .lyss-mobile-menu__link:not(:hover):not(:focus-visible),
+#header-component[data-lyss-nav-color] .lyss-mobile-nav__links a:not(:hover):not(:focus-visible) .lyss-mobile-nav__link-label {
+  color: var(--lyss-nav-color);
+}
+
+#header-component[data-lyss-nav-hover-color] .lyss-header-menu a:is(:hover, :focus-visible),
+#header-component[data-lyss-nav-hover-color] .lyss-mobile-menu__link:is(:hover, :focus-visible),
+#header-component[data-lyss-nav-hover-color] .lyss-mobile-nav__links a:is(:hover, :focus-visible) .lyss-mobile-nav__link-label {
+  color: var(--lyss-nav-hover-color);
+}
+
+#header-component[data-lyss-icons-color] :is(.search-action .header-actions__action, header-actions .header-actions__action:not(.account-button), .lyss-mobile-nav__toggle):not(:hover):not(:focus-visible) {
+  --button-color: var(--lyss-icons-color);
+  color: var(--lyss-icons-color);
+}
+
+#header-component[data-lyss-icons-color] .account-button:not(:hover):not(:focus-within) {
+  --color-account-icon: var(--lyss-icons-color);
+}
+
+#header-component[data-lyss-icons-color] .header-actions__cart-icon .cart-bubble {
+  --cart-bubble-text: var(--lyss-icons-color);
+  color: var(--lyss-icons-color);
+}
+
+#header-component[data-lyss-icons-hover-color] :is(.search-action .header-actions__action, header-actions .header-actions__action:not(.account-button), .lyss-mobile-nav__toggle):is(:hover, :focus-visible) {
+  --button-color: var(--lyss-icons-hover-color);
+  color: var(--lyss-icons-hover-color);
+}
+
+#header-component[data-lyss-icons-hover-color] .account-button:is(:hover, :focus-within, :focus-visible) {
+  --color-account-icon: var(--lyss-icons-hover-color);
+}
+
+#header-component[data-lyss-icons-hover-color] header-actions .header-actions__action:is(:hover, :focus-visible) .cart-bubble {
+  --cart-bubble-text: var(--lyss-icons-hover-color);
+  color: var(--lyss-icons-hover-color);
+}
+
 @media (prefers-reduced-motion: reduce) {
   #header-component .lyss-header-menu a,
   #header-component .lyss-mobile-menu__link,

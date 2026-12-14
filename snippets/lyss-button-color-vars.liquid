@@ -1,0 +1,18 @@
+{% if section.settings.button_background != blank %}data-lyss-button-background{% endif %}
+{% if section.settings.button_text != blank %}data-lyss-button-text{% endif %}
+{% if section.settings.button_hover_background != blank %}data-lyss-button-hover-background{% endif %}
+{% if section.settings.button_hover_text != blank %}data-lyss-button-hover-text{% endif %}
+style="
+{% if section.settings.button_background != blank %}
+  --lyss-button-background: {{ section.settings.button_background }};
+{% endif %}
+{% if section.settings.button_text != blank %}
+  --lyss-button-text: {{ section.settings.button_text }};
+{% endif %}
+{% if section.settings.button_hover_background != blank %}
+  --lyss-button-hover-background: {{ section.settings.button_hover_background }};
+{% endif %}
+{% if section.settings.button_hover_text != blank %}
+  --lyss-button-hover-text: {{ section.settings.button_hover_text }};
+{% endif %}
+"

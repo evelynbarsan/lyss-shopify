@@ -1,4 +1,4 @@
-<div class="lyss-landing-section">
+<div class="lyss-landing-section" {% render 'lyss-button-color-vars', section: section %}>
   <div class="gp-page gp-design-root">
     {% render 'lyss-home-audiences', section: section %}
   </div>
@@ -22,7 +22,13 @@
       "label": "Texto do botão",
       "default": "Quero ver os modelos"
     },
-    { "type": "url", "id": "audience_button_url", "label": "Link do botão" }
+    { "type": "url", "id": "audience_button_url", "label": "Link do botão" },
+    { "type": "header", "content": "Cores do botão" },
+    { "type": "paragraph", "content": "Deixe as cores vazias para manter a aparência atual." },
+    { "type": "color", "id": "button_background", "label": "Fundo do botão" },
+    { "type": "color", "id": "button_text", "label": "Texto do botão" },
+    { "type": "color", "id": "button_hover_background", "label": "Fundo ao passar o mouse" },
+    { "type": "color", "id": "button_hover_text", "label": "Texto ao passar o mouse" }
   ],
   "blocks": [
     {

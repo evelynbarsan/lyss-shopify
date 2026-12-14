@@ -1,4 +1,4 @@
-<div class="lyss-landing-section">
+<div class="lyss-landing-section" {% render 'lyss-button-color-vars', section: section %}>
   <div class="gp-page gp-design-root">
     {% render 'lyss-home-collection', section: section %}
   </div>
@@ -28,7 +28,13 @@
       "id": "collection_button_url",
       "label": "Link do botão",
       "info": "Se ficar vazio, o botão abre o catálogo de todos os produtos."
-    }
+    },
+    { "type": "header", "content": "Cores do botão" },
+    { "type": "paragraph", "content": "Deixe as cores vazias para manter a aparência atual." },
+    { "type": "color", "id": "button_background", "label": "Fundo do botão" },
+    { "type": "color", "id": "button_text", "label": "Texto do botão" },
+    { "type": "color", "id": "button_hover_background", "label": "Fundo ao passar o mouse" },
+    { "type": "color", "id": "button_hover_text", "label": "Texto ao passar o mouse" }
   ],
   "blocks": [
     {

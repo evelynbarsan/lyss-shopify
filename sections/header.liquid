@@ -344,6 +344,11 @@
   data-lyss-desktop-logo-alignment="{{ desktop_logo_alignment }}"
   data-theme-color="rgb({{ top_row_color.rgb | default: settings.page_background_color.rgb }})"
   data-bubble-style="{{ section.settings.bubble_style }}"
+  {% if section.settings.lyss_logo_color != blank %}data-lyss-logo-color{% endif %}
+  {% if section.settings.lyss_nav_color != blank %}data-lyss-nav-color{% endif %}
+  {% if section.settings.lyss_nav_hover_color != blank %}data-lyss-nav-hover-color{% endif %}
+  {% if section.settings.lyss_icons_color != blank %}data-lyss-icons-color{% endif %}
+  {% if section.settings.lyss_icons_hover_color != blank %}data-lyss-icons-hover-color{% endif %}
   {% if section.settings.lyss_header_shadow %}
     data-lyss-header-shadow
   {% endif %}
@@ -365,6 +370,10 @@
     data-header-rows="single"
   {% endif %}
   style="
+    {% if section.settings.lyss_nav_color != blank %}--lyss-nav-color: {{ section.settings.lyss_nav_color }};{% endif %}
+    {% if section.settings.lyss_nav_hover_color != blank %}--lyss-nav-hover-color: {{ section.settings.lyss_nav_hover_color }};{% endif %}
+    {% if section.settings.lyss_icons_color != blank %}--lyss-icons-color: {{ section.settings.lyss_icons_color }};{% endif %}
+    {% if section.settings.lyss_icons_hover_color != blank %}--lyss-icons-hover-color: {{ section.settings.lyss_icons_hover_color }};{% endif %}
     --lyss-solid-header-height: {{ section.settings.lyss_solid_header_height | default: 84 }}px;
     --lyss-modern-menu-gap: {{ section.settings.lyss_modern_menu_gap | default: 24 }}px;
     --lyss-modern-icon-gap: {{ section.settings.lyss_modern_icon_gap | default: 24 }}px;
@@ -439,10 +448,14 @@
       headerComponent.dataset.menuStyle = isMobileViewport ? 'drawer' : 'menu';
     })();
   </script>
-  {% if section.settings.lyss_header_style == 'modern' %}
+  {% if section.settings.lyss_header_style == 'modern' or section.settings.lyss_logo_color != blank %}
     <svg aria-hidden="true" focusable="false" width="0" height="0" style="position: absolute">
       <filter id="lyss-modern-header-gold" color-interpolation-filters="sRGB">
-        <feColorMatrix type="matrix" values="0 0 0 0 0.5529411765  0 0 0 0 0.4470588235  0 0 0 0 0.2196078431  0 0 0 1 0"/>
+        {% if section.settings.lyss_logo_color != blank %}
+          <feColorMatrix type="matrix" values="0 0 0 0 {{ section.settings.lyss_logo_color | color_extract: 'red' | divided_by: 255.0 }}  0 0 0 0 {{ section.settings.lyss_logo_color | color_extract: 'green' | divided_by: 255.0 }}  0 0 0 0 {{ section.settings.lyss_logo_color | color_extract: 'blue' | divided_by: 255.0 }}  0 0 0 1 0"/>
+        {% else %}
+          <feColorMatrix type="matrix" values="0 0 0 0 0.5529411765  0 0 0 0 0.4470588235  0 0 0 0 0.2196078431  0 0 0 1 0"/>
+        {% endif %}
       </filter>
     </svg>
   {% endif %}
@@ -1824,6 +1837,40 @@
     {
       "type": "header",
       "content": "t:content.colors"
+    },
+    {
+      "type": "header",
+      "content": "Cores dos itens do cabeçalho"
+    },
+    {
+      "type": "paragraph",
+      "content": "Deixe as cores vazias para manter a aparência atual."
+    },
+    {
+      "type": "color",
+      "id": "lyss_logo_color",
+      "label": "Logo",
+      "info": "Aplica uma cor única à imagem da logo."
+    },
+    {
+      "type": "color",
+      "id": "lyss_nav_color",
+      "label": "Links da navegação"
+    },
+    {
+      "type": "color",
+      "id": "lyss_nav_hover_color",
+      "label": "Links ao passar o mouse"
+    },
+    {
+      "type": "color",
+      "id": "lyss_icons_color",
+      "label": "Ícones de busca, conta, sacola e menu"
+    },
+    {
+      "type": "color",
+      "id": "lyss_icons_hover_color",
+      "label": "Ícones ao passar o mouse"
     },
     {
       "type": "color",
