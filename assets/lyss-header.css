@@ -368,9 +368,10 @@
     display: flex;
     top: 50%;
     inset-block-start: 50%;
-    inset-inline-end: 2rem;
+    inset-inline-end: 0.625rem;
     height: 44px;
     align-items: center;
+    justify-content: center;
     margin: 0;
     transform: translateY(-50%) !important;
   }
@@ -379,8 +380,8 @@
   #header-component[data-lyss-header-style='modern'] .lyss-mobile-nav__toggle {
     width: 44px;
     height: 44px;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    place-items: center;
     --button-color: #fff;
     color: #fff;
     margin-top: 0;
@@ -612,15 +613,14 @@
     position: absolute;
     z-index: 20;
     inset-block-start: 13px;
-    inset-inline-end: 2rem;
+    inset-inline-end: 0.625rem;
   }
 
   .lyss-mobile-nav__toggle {
-    display: flex;
+    display: grid;
     width: 44px;
     height: 44px;
-    align-items: center;
-    justify-content: center;
+    place-items: center;
     padding: 0;
     border: 0;
     background: transparent;
