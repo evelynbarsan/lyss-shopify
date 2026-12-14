@@ -366,8 +366,8 @@
 
   #header-component[data-lyss-header-style='modern'] .lyss-mobile-nav {
     display: flex;
-    top: 50%;
-    inset-block-start: 50%;
+    top: calc(50% + 4px);
+    inset-block-start: calc(50% + 4px);
     inset-inline-end: 1.25rem;
     height: 44px;
     align-items: center;
