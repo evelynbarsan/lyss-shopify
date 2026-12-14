@@ -136,35 +136,6 @@
     height: var(--lyss-solid-header-height, 84px);
   }
 
-  #header-component[data-lyss-header-style='classic'] .lyss-header-logo {
-    position: absolute;
-    left: clamp(24px, 3.5vw, 56px);
-    inset-inline-start: clamp(24px, 3.5vw, 56px);
-    inset-inline-end: auto;
-    top: 50%;
-    width: 100px;
-    height: 58px;
-    margin: 0;
-    transform: translateY(-50%);
-  }
-
-  #header-component[data-lyss-header-style='classic'] .lyss-header-menu {
-    position: absolute;
-    left: clamp(150px, 12vw, 188px);
-    inset-inline-start: clamp(150px, 12vw, 188px);
-    top: 50%;
-    height: 44px;
-    transform: translateY(-50%);
-  }
-
-  #header-component[data-lyss-header-style='classic'] header-actions {
-    position: absolute;
-    right: clamp(24px, 3.5vw, 56px);
-    inset-inline-end: clamp(24px, 3.5vw, 56px);
-    top: 50%;
-    transform: translateY(-50%);
-  }
-
   #header-component .header__column--left .lyss-header-logo {
     margin-left: max(0px, calc(max(0px, (100vw - 980px) / 2) + 78px - var(--page-margin, 0px)));
   }
@@ -952,5 +923,117 @@ body:has(#header-component[data-lyss-header-style='modern']) {
 
   .lyss-catalog-hero__content h1 {
     font-size: clamp(32px, 8vw, 48px);
+  }
+}
+
+@media screen and (min-width: 750px) {
+  #header-component[data-lyss-header-style='classic'] .lyss-header-menu {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    gap: var(--lyss-modern-menu-gap, 24px);
+    font-size: 15px;
+  }
+
+  #header-component[data-lyss-header-style='classic'] .header__column {
+    gap: var(--lyss-modern-icon-gap, 24px);
+  }
+
+  #header-component[data-lyss-header-style='classic'] header-actions {
+    gap: var(--lyss-modern-icon-gap, 24px);
+  }
+
+  #header-component[data-lyss-header-style='classic'] .header__column--right header-actions {
+    margin-inline-start: 0;
+  }
+}
+
+@media screen and (min-width: 770px) {
+  #header-component[data-lyss-header-style='classic'] .header__row--top {
+    width: 100%;
+    margin-inline: 0;
+    border-radius: 0;
+  }
+
+  #header-component[data-lyss-header-style='classic'] .header__row--top .header__columns {
+    position: relative;
+    box-sizing: border-box;
+    width: min(82vw, 1320px);
+    max-width: 1320px;
+    margin-inline: auto;
+    grid-template-areas: 'left . center . right';
+    grid-template-columns:
+      max-content minmax(var(--lyss-modern-logo-menu-gap, 32px), 1fr)
+      max-content minmax(var(--lyss-modern-menu-icons-gap, 32px), 1fr)
+      max-content;
+    grid-gap: 0;
+  }
+
+  #header-component[data-lyss-header-style='classic'] .header__column {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    align-items: center;
+  }
+
+  #header-component[data-lyss-header-style='classic'] .header__column--left {
+    grid-area: left;
+  }
+
+  #header-component[data-lyss-header-style='classic'] .header__column--center {
+    grid-area: center;
+  }
+
+  #header-component[data-lyss-header-style='classic'] .header__column--right {
+    grid-area: right;
+  }
+
+  #header-component[data-lyss-header-style='classic'][data-lyss-desktop-logo-alignment='left'] .header__column--left {
+    min-width: calc(80px + var(--lyss-modern-desktop-logo-padding, 48px));
+  }
+
+  #header-component[data-lyss-header-style='classic'] .header__row--top .header__columns .header__column .lyss-header-logo {
+    position: absolute;
+    inset-inline-start: var(--lyss-modern-desktop-logo-start, 48px);
+    inset-inline-end: var(--lyss-modern-desktop-logo-end, auto);
+    top: 50%;
+    z-index: 1;
+    width: 80px;
+    height: 46px;
+    margin: 0;
+    transform: var(--lyss-modern-desktop-logo-transform, translateY(-50%));
+  }
+
+  #header-component[data-lyss-header-style='classic'][data-lyss-desktop-logo-alignment='left'] .header__column--left:has(.lyss-header-logo):has(.lyss-header-menu) {
+    gap: var(--lyss-modern-logo-menu-gap, 32px);
+  }
+
+  #header-component[data-lyss-header-style='classic'][data-lyss-desktop-logo-alignment='left'] .header__column--left:has(.lyss-header-logo):has(.lyss-header-menu) .lyss-header-logo {
+    position: relative;
+    inset: auto;
+    top: auto;
+    transform: none;
+  }
+
+  #header-component[data-lyss-header-style='classic'] .lyss-header-menu {
+    position: static;
+    inset: auto;
+    top: auto;
+    right: auto;
+    left: auto;
+    width: auto;
+    height: auto;
+    z-index: auto;
+    transform: none;
+  }
+
+  #header-component[data-lyss-header-style='classic'] header-actions {
+    position: static;
+    inset: auto;
+    top: auto;
+    right: auto;
+    transform: none;
+    z-index: auto;
+    margin: 0;
   }
 }
