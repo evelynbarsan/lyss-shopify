@@ -1005,6 +1005,12 @@ body:has(#header-component[data-lyss-header-style='modern']) {
 
 }
 
+@media screen and (min-width: 770px) {
+  #header-component[data-menu-style='drawer'] .lyss-header-menu {
+    display: none;
+  }
+}
+
 #header-component .lyss-header-menu a,
 .lyss-preview-header .lyss-header-menu a,
 #header-component .lyss-mobile-menu__link,
