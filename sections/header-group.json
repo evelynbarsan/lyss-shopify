@@ -55,7 +55,7 @@
         "lyss_desktop_logo_alignment": "left",
         "lyss_desktop_logo_padding": 48,
         "lyss_mobile_logo_alignment": "left",
-        "lyss_mobile_logo_padding": 20,
+        "lyss_mobile_logo_padding": 32,
         "lyss_modern_shadow_size": 28,
         "lyss_modern_shadow_intensity": 16,
         "bubble_style": "default",
