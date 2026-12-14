@@ -1040,7 +1040,7 @@ body:has(#header-component[data-lyss-header-style='modern']) {
   content: '';
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 450ms linear;
+  transition: none;
 }
 
 #header-component .lyss-header-menu a:is(:hover, :focus-visible),
@@ -1059,6 +1059,7 @@ body:has(#header-component[data-lyss-header-style='modern']) {
 .lyss-preview-header .lyss-header-menu a:is(:hover, :focus-visible)::after,
 .lyss-preview-header .lyss-mobile-nav__links a:is(:hover, :focus-visible) .lyss-mobile-nav__link-label::after {
   transform: scaleX(1);
+  transition: transform 450ms linear;
 }
 
 #header-component :is(a, button, summary):not(.lyss-header-logo):is(:hover, :focus-visible),
