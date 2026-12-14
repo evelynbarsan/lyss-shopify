@@ -187,6 +187,15 @@
   margin-top: 0;
 }
 
+@media screen and (max-width: 769px) {
+  #header-group:has(> .header-section > #header-component[data-lyss-header-style='modern'][transparent])
+    ~ .content-for-layout[data-template^='product']
+    > .shopify-section:first-child
+    > .product-information:has(.product-information__breadcrumb) {
+    --section-top-offset: 0px;
+  }
+}
+
 #header-component[data-lyss-header-style='modern'] .header__row--top .header__columns {
   box-sizing: border-box;
   height: 68px;
