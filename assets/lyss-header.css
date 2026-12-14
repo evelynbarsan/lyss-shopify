@@ -203,6 +203,7 @@
 #header-component[data-lyss-header-style='modern'] .header__columns .lyss-header-logo {
   position: relative;
   inset: auto;
+  grid-area: auto;
   width: 80px;
   height: 46px;
   margin: 0;
@@ -216,6 +217,9 @@
 
 @media screen and (min-width: 750px) {
   #header-component[data-lyss-header-style='modern'] .lyss-header-menu {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
     gap: var(--lyss-modern-menu-gap, 24px);
     font-size: 15px;
   }
