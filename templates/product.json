@@ -6,7 +6,8 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */{
+ */
+{
   "sections": {
     "main": {
       "type": "product-information",
@@ -174,6 +175,7 @@
                 "stacking": false,
                 "text_color": "",
                 "show_pickup_availability": false,
+                "show_physical_stores": true,
                 "gift_card_form": true,
                 "recipient_button_style": "default",
                 "recipient_button_background": "{{ settings.color_palette.background }}",
@@ -287,6 +289,7 @@
                 "border_opacity": 100,
                 "border_color": "",
                 "border_radius": 0,
+                "link": "",
                 "open_in_new_tab": false,
                 "placeholder": "",
                 "padding-block-start": 8,
@@ -326,6 +329,7 @@
                     "border_opacity": 100,
                     "border_color": "",
                     "border_radius": 0,
+                    "link": "",
                     "open_in_new_tab": false,
                     "placeholder": "",
                     "padding-block-start": 0,
@@ -365,6 +369,7 @@
                         "border_opacity": 100,
                         "border_color": "",
                         "border_radius": 10,
+                        "link": "",
                         "open_in_new_tab": false,
                         "placeholder": "",
                         "padding-block-start": 42,
@@ -379,6 +384,7 @@
                           "settings": {
                             "icon": "heart",
                             "width": 24,
+                            "link": "",
                             "open_in_new_tab": false,
                             "icon_color": ""
                           },
@@ -447,6 +453,7 @@
                         "border_opacity": 100,
                         "border_color": "",
                         "border_radius": 10,
+                        "link": "",
                         "open_in_new_tab": false,
                         "placeholder": "",
                         "padding-block-start": 42,
@@ -461,6 +468,7 @@
                           "settings": {
                             "icon": "price_tag",
                             "width": 24,
+                            "link": "",
                             "open_in_new_tab": false,
                             "icon_color": ""
                           },
@@ -535,6 +543,7 @@
                     "border_opacity": 100,
                     "border_color": "",
                     "border_radius": 0,
+                    "link": "",
                     "open_in_new_tab": false,
                     "placeholder": "",
                     "padding-block-start": 0,
@@ -574,6 +583,7 @@
                         "border_opacity": 100,
                         "border_color": "",
                         "border_radius": 10,
+                        "link": "",
                         "open_in_new_tab": false,
                         "placeholder": "",
                         "padding-block-start": 42,
@@ -588,6 +598,7 @@
                           "settings": {
                             "icon": "plant",
                             "width": 24,
+                            "link": "",
                             "open_in_new_tab": false,
                             "icon_color": ""
                           },
@@ -656,6 +667,7 @@
                         "border_opacity": 100,
                         "border_color": "",
                         "border_radius": 10,
+                        "link": "",
                         "open_in_new_tab": false,
                         "placeholder": "",
                         "padding-block-start": 42,
@@ -670,6 +682,7 @@
                           "settings": {
                             "icon": "leather",
                             "width": 24,
+                            "link": "",
                             "open_in_new_tab": false,
                             "icon_color": ""
                           },
@@ -842,20 +855,29 @@
         "disclosures_3Uh8eA"
       ],
       "settings": {
+        "show_breadcrumb": true,
+        "breadcrumb_label": "Catálogo",
         "content_width": "content-center-aligned",
         "desktop_media_position": "left",
         "equal_columns": false,
         "limit_details_width": false,
         "gap": 48,
         "enable_sticky_add_to_cart": true,
-        "background_color": "{{ settings.color_palette.background }}",
+        "background_color": "#D8D5CE",
         "padding-block-start": 0,
         "padding-block-end": 32
       }
     },
     "lyss_product_description": {
       "type": "lyss-product-description",
-      "settings": {}
+      "settings": {
+        "description_heading": "Descrição do produto",
+        "specifications_heading": "Especificações",
+        "specifications": "",
+        "background_color": "{{ settings.color_palette.background }}",
+        "text_color": "#242424",
+        "font": "body"
+      }
     },
     "product_list_zR9Cym": {
       "type": "product-recommendations",
@@ -881,11 +903,18 @@
             "background_color": "",
             "video_position": "cover",
             "background_image_position": "cover",
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
             "border_color": "",
             "border_radius": 0,
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
@@ -989,6 +1018,7 @@
                 "border_opacity": 100,
                 "border_color": "",
                 "border_radius": 0,
+                "link": "",
                 "open_in_new_tab": false,
                 "padding-block-start": 12,
                 "padding-block-end": 12,
@@ -1072,12 +1102,14 @@
           ]
         }
       },
-      "block_order": ["static-header"],
+      "block_order": [
+        "static-header"
+      ],
       "name": "t:names.product_recommendations",
       "settings": {
+        "swatches_on_image": true,
         "product": "{{ closest.product }}",
         "recommendation_type": "related",
-        "swatches_on_image": true,
         "layout_type": "carousel",
         "carousel_on_mobile": false,
         "max_products": 5,
