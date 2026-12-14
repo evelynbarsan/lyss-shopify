@@ -585,7 +585,7 @@
   }
 
   #header-component[data-lyss-header-style='classic'] header-actions {
-    inset-inline-end: 42px;
+    inset-inline-end: 52px;
   }
 
   #header-component header-actions .header-actions__action:not(.account-button),
