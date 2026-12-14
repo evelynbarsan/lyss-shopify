@@ -295,6 +295,7 @@
 
 @media screen and (max-width: 769px) {
   #header-component[data-lyss-header-style='modern'] .header__row--top {
+    position: relative;
     width: calc(100% - 32px);
     height: 56px;
     margin-top: 8px;
@@ -308,11 +309,11 @@
     position: absolute;
     inset-inline-start: var(--lyss-modern-mobile-logo-start, clamp(32px, 8vw, 44px));
     inset-inline-end: var(--lyss-modern-mobile-logo-end, auto);
-    top: 7px;
+    top: 50%;
     width: 68px;
     height: 40px;
     margin: 0;
-    transform: none;
+    transform: translateY(-50%) !important;
   }
 
   .lyss-home #header-component[data-lyss-header-style='modern'][transparent]:not([data-sticky-state='active']) .lyss-header-logo {
@@ -320,23 +321,23 @@
   }
 
   #header-component[data-lyss-header-style='modern'] header-actions {
-    top: 5px;
-    inset-block-start: 5px;
-    inset-inline-end: calc(1rem + 40px);
+    top: 50%;
+    inset-block-start: 50%;
+    inset-inline-end: calc(1rem + 16px);
     height: 44px;
     margin: 0;
-    transform: none;
+    transform: translateY(-50%) !important;
   }
 
   #header-component[data-lyss-header-style='modern'] .lyss-mobile-nav {
     display: flex;
-    top: 14px;
-    inset-block-start: 14px;
+    top: 50%;
+    inset-block-start: 50%;
     inset-inline-end: 1rem;
     height: 44px;
     align-items: center;
-    margin: 0;
-    transform: none;
+    margin: 4px 0 0;
+    transform: translateY(-50%) !important;
   }
 
   #header-component[data-lyss-header-style='modern'] header-actions .header-actions__action:not(.account-button),
@@ -461,6 +462,16 @@
     margin: 0;
   }
 
+  #header-component[data-lyss-header-style='classic'] .lyss-header-logo {
+    position: absolute;
+    left: 16px;
+    inset-inline-start: 16px;
+    inset-inline-end: auto;
+    top: 11px;
+    width: 82px;
+    height: 48px;
+  }
+
   #header-component[data-lyss-header-style='classic'] .header__navigation-bar-row {
     position: absolute;
     z-index: 19;
@@ -469,6 +480,20 @@
     right: 132px;
     width: auto;
     height: 48px;
+  }
+
+  #header-component[data-lyss-header-style='classic'] .lyss-header-menu {
+    position: absolute;
+    z-index: 19;
+    top: 11px;
+    left: 110px;
+    right: 132px;
+    display: flex;
+    width: auto;
+    height: 48px;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
   }
 
   #header-component[data-lyss-header-style='classic'] .lyss-mobile-menu {
