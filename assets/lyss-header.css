@@ -1040,4 +1040,23 @@ body:has(#header-component[data-lyss-header-style='modern']) {
     z-index: auto;
     margin: 0;
   }
+
+  #header-component[data-lyss-header-style='classic'] .lyss-header-menu a:is(:hover, :focus-visible) {
+    color: #87651e;
+    filter: none;
+  }
+
+  #header-component[data-lyss-header-style='classic'] .header__row--top :is(a, button, summary):not(.lyss-header-logo):is(:hover, :focus-visible),
+  #header-component[data-lyss-header-style='classic'] .header__row--top .header-actions__action:is(:hover, :focus-visible),
+  #header-component[data-lyss-header-style='classic'] .header__row--top .search-action:is(:hover, :focus-visible) {
+    --button-color: #87651e;
+    color: #87651e;
+  }
+}
+
+@media screen and (min-width: 770px) and (prefers-reduced-motion: no-preference) {
+  #header-component[data-lyss-header-style='classic'] .lyss-header-menu a::after {
+    transform-origin: left;
+    transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
 }
