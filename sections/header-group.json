@@ -14,7 +14,7 @@
     "header_section": {
       "type": "header",
       "settings": {
-        "lyss_header_style": "classic",
+        "lyss_header_style": "modern",
         "logo_position": "left",
         "menu_position": "left",
         "menu_row": "top",
@@ -48,9 +48,9 @@
         "background_color_bottom": "",
         "text_color_bottom": "",
         "lyss_header_shadow": true,
-        "lyss_modern_menu_gap": 24,
-        "lyss_modern_icon_gap": 24,
-        "lyss_modern_logo_menu_gap": 32,
+        "lyss_modern_menu_gap": 30,
+        "lyss_modern_icon_gap": 8,
+        "lyss_modern_logo_menu_gap": 68,
         "lyss_modern_menu_icons_gap": 32,
         "lyss_desktop_logo_alignment": "left",
         "lyss_desktop_logo_padding": 48,
