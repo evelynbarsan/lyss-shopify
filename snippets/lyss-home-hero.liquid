@@ -40,7 +40,9 @@
       "
       {{ hero_background.shopify_attributes }}
     >
-      <div class=overlay style=background:var(--g-color-primary);opacity:0></div>
+      {% if section.settings.hero_gradient_enabled %}
+        <div class="overlay lyss-hero-gradient" style="background: linear-gradient(to right, {{ section.settings.hero_gradient_color | default: '#000000' }}, transparent); opacity: {{ section.settings.hero_gradient_opacity | default: 50 | divided_by: 100.0 }};" aria-hidden="true"></div>
+      {% endif %}
       <div class="center centralizar">
         <div class="lyss-hero-copy{% unless section.settings.show_hero_button %} lyss-hero-copy--centered{% endunless %}">
           <div
@@ -53,7 +55,7 @@
             id=e_3647728_1_179002315894121373
             class="element gpc-blocos_bloco_elemento elemento_titulo gpc-e e_titulo e_3647728_1_179002315894121373 gpr3"
           >
-            <div class="conteudo elemento_titulo typography-custom-0 c e_titulo" style=z-index:7;text-align:left;opacity:1><h2 style=color:var(--g-color-secondary)>{{ section.settings.hero_subheading | escape }}</h2></div>
+            <div class="conteudo elemento_titulo typography-custom-0 c e_titulo" style=z-index:7;text-align:left;opacity:1><h2 style="color:var(--lyss-hero-subheading-color, var(--g-color-secondary))">{{ section.settings.hero_subheading | escape }}</h2></div>
           </div>
         </div>
         {% if section.settings.show_hero_button %}
@@ -116,7 +118,7 @@
           <div class="conteudo elemento_titulo typography-custom-0 c e_titulo"><h2 {{ hero_heading_style }}>{{ section.settings.hero_heading | escape }}</h2></div>
         </div>
         <div id="e_3647728_1_179064182164373876_m" class="element gpc-e e_titulo dm">
-          <div class="conteudo elemento_titulo typography-custom-0 c e_titulo"><h2>{{ section.settings.hero_subheading | escape }}</h2></div>
+          <div class="conteudo elemento_titulo typography-custom-0 c e_titulo"><h2{% if section.settings.hero_subheading_color != blank %} style="color: var(--lyss-hero-subheading-color)"{% endif %}>{{ section.settings.hero_subheading | escape }}</h2></div>
         </div>
       </div>
     </div>

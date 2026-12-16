@@ -1,5 +1,12 @@
 <div class="lyss-landing-section" {% render 'lyss-button-color-vars', section: section %}>
-  <div class="gp-page gp-design-root">
+  <div
+    class="gp-page gp-design-root"
+    style="
+      --lyss-hero-shadow-opacity: {{ section.settings.hero_shadow_intensity | default: 35 | divided_by: 100.0 }};
+      {% if section.settings.hero_heading_color != blank %}--lyss-hero-heading-color: {{ section.settings.hero_heading_color }};{% endif %}
+      {% if section.settings.hero_subheading_color != blank %}--lyss-hero-subheading-color: {{ section.settings.hero_subheading_color }};{% endif %}
+    "
+  >
     {% render 'lyss-home-hero', section: section %}
   </div>
 </div>
@@ -34,7 +41,33 @@
       "label": "Texto de apoio",
       "default": "Peças com modelagem moderna, feitas para quem trabalha com presença."
     },
+    { "type": "color", "id": "hero_heading_color", "label": "Cor do título" },
+    { "type": "color", "id": "hero_subheading_color", "label": "Cor do texto de apoio" },
     { "type": "checkbox", "id": "hero_text_shadow", "label": "Sombra no texto", "default": true },
+    {
+      "type": "range",
+      "id": "hero_shadow_intensity",
+      "label": "Intensidade da sombra",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 35
+    },
+    { "type": "header", "content": "Degradê sobre a imagem" },
+    { "type": "checkbox", "id": "hero_gradient_enabled", "label": "Mostrar degradê", "default": false },
+    { "type": "color", "id": "hero_gradient_color", "label": "Cor do degradê", "default": "#000000" },
+    {
+      "type": "range",
+      "id": "hero_gradient_opacity",
+      "label": "Intensidade do degradê",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 50
+    },
+    { "type": "header", "content": "Botão" },
     { "type": "checkbox", "id": "show_hero_button", "label": "Mostrar botão", "default": true },
     {
       "type": "text",
