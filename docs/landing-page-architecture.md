@@ -12,7 +12,7 @@ Cada área principal da página inicial é uma seção Shopify independente, lis
 
 O HTML de cada área fica no snippet de mesmo nome em `snippets/`. Os blocos dentro dessas seções são para editar conteúdo repetível, como públicos, diferenciais e fotos; não substituem as seções independentes.
 
-No **Banner inicial**, as configurações da seção permitem definir as cores do título e do texto de apoio, ativar a sombra e ajustar sua intensidade, além de ativar e personalizar um degradê da esquerda para a direita sobre a imagem. As cores dos textos vazias preservam as cores originais de cada dispositivo. No celular, a transição branca existente na base da imagem permanece independente do degradê configurável.
+No **Banner inicial**, as configurações da seção permitem definir as cores do título e do texto de apoio, ativar a sombra e ajustar sua cor e intensidade, além de ativar e personalizar um degradê da esquerda para a direita sobre a imagem. As cores dos textos vazias preservam as cores originais de cada dispositivo. No celular, a transição branca existente na base da imagem permanece independente do degradê configurável.
 
 Ao alterar a página:
 

@@ -2565,7 +2565,7 @@ a:hover {
 
 #b_3647728_1_mubnss3ffdqmds6a9e.lyss-hero--text-shadow .lyss-hero-copy h2,
 #b_3647728_1_179064158586504648.lyss-hero--text-shadow h2 {
-  text-shadow: 0 2px 8px rgba(0, 0, 0, var(--lyss-hero-shadow-opacity, 0.35));
+  text-shadow: 0 2px 8px var(--lyss-hero-shadow-color, rgba(0, 0, 0, 0.35));
 }
 
 :is(
