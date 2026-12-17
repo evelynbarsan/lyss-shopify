@@ -116,6 +116,10 @@
     display: none;
   }
 
+  .lyss-shipping-calculator__status[hidden] {
+    display: none;
+  }
+
   .lyss-shipping-calculator__rates {
     display: grid;
     gap: 0;
@@ -141,6 +145,20 @@
   .lyss-shipping-calculator__rate-price {
     margin: 0;
     font-size: 13px;
+  }
+
+  .lyss-shipping-calculator__rate-details {
+    min-width: 0;
+  }
+
+  .lyss-shipping-calculator__rate-name {
+    font-weight: 500;
+  }
+
+  .lyss-shipping-calculator__rate-deadline {
+    margin: 4px 0 0;
+    color: rgb(var(--color-foreground-rgb) / 55%);
+    font-size: 12px;
   }
 
   @media screen and (max-width: 749px) {
