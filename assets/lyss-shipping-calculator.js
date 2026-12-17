@@ -86,26 +86,43 @@ class LyssShippingCalculator extends HTMLElement {
         if (!response.ok) throw new Error(await response.text());
       });
 
-      const shippingAddress = new URLSearchParams({
-        'shipping_address[country]': 'BR',
-        'shipping_address[zip]': cep,
-      });
+      const shippingAddress = {
+        country: 'BR',
+        zip: cep,
+      };
 
-      const shippingResponse = await fetch('/cart/shipping_rates.json', {
+      await fetch('/cart/prepare_shipping_rates.json', {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
+          'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: shippingAddress,
+        body: JSON.stringify({ shipping_address: shippingAddress }),
       });
 
-      if (!shippingResponse.ok) {
-        throw new Error('Não foi possível calcular o frete.');
+      let rates = [];
+      for (let attempt = 0; attempt < 10 && rates.length === 0; attempt++) {
+        await new Promise((resolve) => window.setTimeout(resolve, attempt === 0 ? 300 : 500));
+
+        const query = new URLSearchParams({
+          'shipping_address[country]': 'BR',
+          'shipping_address[zip]': cep,
+        });
+        const shippingResponse = await fetch(`/cart/async_shipping_rates.json?${query}`, {
+          headers: { Accept: 'application/json' },
+        });
+
+        if (!shippingResponse.ok) continue;
+
+        const shippingData = await shippingResponse.json();
+        rates =
+          shippingData.shipping_rates ??
+          shippingData.rates ??
+          shippingData ?? [];
+
+        if (!Array.isArray(rates)) rates = [];
       }
 
-      const shippingData = await shippingResponse.json();
-      const rates = shippingData.shipping_rates ?? [];
       this.renderRates(rates);
     } catch (error) {
       console.error('[lyss-shipping-calculator]', error);

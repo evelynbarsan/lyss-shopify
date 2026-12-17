@@ -10,7 +10,7 @@
   {% endif %}
 
   <form class="lyss-shipping-calculator__form">
-    <label class="lyss-shipping-calculator__label" for="lyss-cep-{{ block.id }}">
+    <label class="visually-hidden" for="lyss-cep-{{ block.id }}">
       {{ block.settings.label | escape }}
     </label>
     <div class="lyss-shipping-calculator__row">
@@ -46,64 +46,116 @@
 {% stylesheet %}
   .lyss-shipping-calculator {
     display: block;
+    max-width: 100%;
   }
 
   .lyss-shipping-calculator__heading {
-    margin: 0 0 var(--gap-sm);
-    font-size: var(--font-h5--size);
-    line-height: var(--font-h5--line-height);
-  }
-
-  .lyss-shipping-calculator__label {
-    display: block;
-    margin-bottom: var(--gap-xs);
-    font-size: var(--font-paragraph--size);
+    margin: 0 0 12px;
+    font-size: 16px;
+    line-height: 1.35;
+    font-weight: 500;
   }
 
   .lyss-shipping-calculator__row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: var(--gap-xs);
+    align-items: center;
+    gap: 8px;
   }
 
   .lyss-shipping-calculator__input {
     min-width: 0;
-    min-height: 44px;
-    border: var(--style-border-width-inputs) solid var(--color-border);
-    border-radius: var(--style-border-radius-inputs);
-    padding-inline: var(--padding-sm);
+    width: 100%;
+    height: 48px;
+    border: 1px solid rgb(var(--color-foreground-rgb) / 18%);
+    border-radius: 999px;
+    background: rgb(var(--color-background-rgb));
+    color: rgb(var(--color-foreground-rgb));
+    padding-inline: 18px;
+    outline: none;
+  }
+
+  .lyss-shipping-calculator__input::placeholder {
+    color: rgb(var(--color-foreground-rgb) / 55%);
+  }
+
+  .lyss-shipping-calculator__input:focus {
+    border-color: rgb(var(--color-foreground-rgb) / 45%);
+    box-shadow: 0 0 0 3px rgb(var(--color-foreground-rgb) / 7%);
   }
 
   .lyss-shipping-calculator__button {
-    min-height: 44px;
+    min-width: 104px;
+    height: 48px;
+    border: 0;
+    border-radius: 999px;
+    background: #202a4a;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .lyss-shipping-calculator__button:hover {
+    background: #151d38;
+  }
+
+  .lyss-shipping-calculator__button:disabled,
+  .lyss-shipping-calculator__input:disabled {
+    opacity: 0.65;
+    cursor: wait;
   }
 
   .lyss-shipping-calculator__status {
-    margin: var(--gap-sm) 0 0;
+    margin: 10px 2px 0;
+    color: rgb(var(--color-foreground-rgb) / 75%);
+    font-size: 13px;
+  }
+
+  .lyss-shipping-calculator__status:empty {
+    display: none;
   }
 
   .lyss-shipping-calculator__rates {
     display: grid;
-    gap: var(--gap-xs);
-    margin-top: var(--gap-sm);
+    gap: 0;
+    margin-top: 8px;
+    border: 1px solid rgb(var(--color-foreground-rgb) / 10%);
+    border-radius: 14px;
+    overflow: hidden;
   }
 
   .lyss-shipping-calculator__rate {
     display: flex;
     justify-content: space-between;
-    gap: var(--gap-md);
-    border-bottom: 1px solid var(--color-border);
-    padding-block: var(--gap-xs);
+    gap: 12px;
+    border-bottom: 1px solid rgb(var(--color-foreground-rgb) / 8%);
+    padding: 10px 14px;
+  }
+
+  .lyss-shipping-calculator__rate:last-child {
+    border-bottom: 0;
   }
 
   .lyss-shipping-calculator__rate-name,
   .lyss-shipping-calculator__rate-price {
     margin: 0;
+    font-size: 13px;
   }
 
   @media screen and (max-width: 749px) {
     .lyss-shipping-calculator__row {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 6px;
+    }
+
+    .lyss-shipping-calculator__input {
+      height: 46px;
+      padding-inline: 15px;
+    }
+
+    .lyss-shipping-calculator__button {
+      min-width: 92px;
+      height: 46px;
     }
   }
 {% endstylesheet %}
