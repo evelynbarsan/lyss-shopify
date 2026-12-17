@@ -230,6 +230,21 @@
               },
               "block_order": []
             },
+            "lyss_shipping_calculator": {
+              "type": "lyss-shipping-calculator",
+              "name": "Calculadora de frete",
+              "settings": {
+                "heading": "Calcule o frete",
+                "label": "Informe seu CEP",
+                "placeholder": "00000-000",
+                "button_label": "Calcular",
+                "padding-block-start": 12,
+                "padding-block-end": 12,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
             "product_description_LfDYCg": {
               "type": "product-description",
               "name": "t:names.product_description",
@@ -845,6 +860,7 @@
             "price_a7krng",
             "variant_picker_R3rGDr",
             "buy_buttons_eYQEYi",
+            "lyss_shipping_calculator",
             "product_description_LfDYCg",
             "group_X39hBc",
             "accordion_g8EVVp"

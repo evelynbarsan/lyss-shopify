@@ -1,0 +1,182 @@
+<lyss-shipping-calculator
+  class="lyss-shipping-calculator spacing-style"
+  style="{% render 'spacing-style', settings: block.settings %}"
+  data-currency="{{ cart.currency.iso_code }}"
+  data-variant-id="{{ closest.product.selected_or_first_available_variant.id }}"
+  {{ block.shopify_attributes }}
+>
+  {% if block.settings.heading != blank %}
+    <p class="lyss-shipping-calculator__heading">{{ block.settings.heading | escape }}</p>
+  {% endif %}
+
+  <form class="lyss-shipping-calculator__form">
+    <label class="lyss-shipping-calculator__label" for="lyss-cep-{{ block.id }}">
+      {{ block.settings.label | escape }}
+    </label>
+    <div class="lyss-shipping-calculator__row">
+      <input
+        class="lyss-shipping-calculator__input"
+        id="lyss-cep-{{ block.id }}"
+        name="postal_code"
+        type="text"
+        inputmode="numeric"
+        autocomplete="postal-code"
+        maxlength="9"
+        placeholder="{{ block.settings.placeholder | escape }}"
+        aria-describedby="lyss-shipping-status-{{ block.id }}"
+        required
+      >
+      <button class="lyss-shipping-calculator__button button" type="submit">
+        {{ block.settings.button_label | escape }}
+      </button>
+    </div>
+  </form>
+
+  <p
+    class="lyss-shipping-calculator__status"
+    id="lyss-shipping-status-{{ block.id }}"
+    role="status"
+    aria-live="polite"
+  ></p>
+  <div class="lyss-shipping-calculator__rates"></div>
+</lyss-shipping-calculator>
+
+<script type="module" src="{{ 'lyss-shipping-calculator.js' | asset_url }}"></script>
+
+{% stylesheet %}
+  .lyss-shipping-calculator {
+    display: block;
+  }
+
+  .lyss-shipping-calculator__heading {
+    margin: 0 0 var(--gap-sm);
+    font-size: var(--font-h5--size);
+    line-height: var(--font-h5--line-height);
+  }
+
+  .lyss-shipping-calculator__label {
+    display: block;
+    margin-bottom: var(--gap-xs);
+    font-size: var(--font-paragraph--size);
+  }
+
+  .lyss-shipping-calculator__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--gap-xs);
+  }
+
+  .lyss-shipping-calculator__input {
+    min-width: 0;
+    min-height: 44px;
+    border: var(--style-border-width-inputs) solid var(--color-border);
+    border-radius: var(--style-border-radius-inputs);
+    padding-inline: var(--padding-sm);
+  }
+
+  .lyss-shipping-calculator__button {
+    min-height: 44px;
+  }
+
+  .lyss-shipping-calculator__status {
+    margin: var(--gap-sm) 0 0;
+  }
+
+  .lyss-shipping-calculator__rates {
+    display: grid;
+    gap: var(--gap-xs);
+    margin-top: var(--gap-sm);
+  }
+
+  .lyss-shipping-calculator__rate {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--gap-md);
+    border-bottom: 1px solid var(--color-border);
+    padding-block: var(--gap-xs);
+  }
+
+  .lyss-shipping-calculator__rate-name,
+  .lyss-shipping-calculator__rate-price {
+    margin: 0;
+  }
+
+  @media screen and (max-width: 749px) {
+    .lyss-shipping-calculator__row {
+      grid-template-columns: 1fr;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Calculadora de frete",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título",
+      "default": "Calcule o frete"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Texto do campo",
+      "default": "Informe seu CEP"
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Exemplo no campo",
+      "default": "00000-000"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Texto do botão",
+      "default": "Calcular"
+    },
+    {
+      "type": "header",
+      "content": "Espaçamento"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "Superior",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "Inferior",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-start",
+      "label": "Esquerda",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-end",
+      "label": "Direita",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    }
+  ]
+}
+{% endschema %}
