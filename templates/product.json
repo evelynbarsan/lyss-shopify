@@ -223,6 +223,7 @@
                 },
                 "accelerated-checkout": {
                   "type": "accelerated-checkout",
+                  "disabled": true,
                   "static": true,
                   "settings": {},
                   "blocks": {}
@@ -879,7 +880,7 @@
         "limit_details_width": false,
         "gap": 48,
         "enable_sticky_add_to_cart": true,
-        "background_color": "#E2DED5",
+        "background_color": "#e2ded5",
         "padding-block-start": 0,
         "padding-block-end": 32
       }
