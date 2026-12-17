@@ -890,7 +890,7 @@
         "description_heading": "Descrição do produto",
         "specifications_heading": "Especificações",
         "specifications": "",
-        "background_color": "#E2DED5",
+        "background_color": "#e2ded5",
         "text_color": "#242424",
         "font": "body"
       }
@@ -1137,7 +1137,7 @@
         "icons_shape": "none",
         "section_width": "page-width",
         "gap": 28,
-        "background_color": "#E2DED5",
+        "background_color": "#e2ded5",
         "padding-block-start": 60,
         "padding-block-end": 72
       }
