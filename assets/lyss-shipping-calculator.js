@@ -99,8 +99,24 @@ class LyssShippingCalculator extends HTMLElement {
         if (!response.ok) throw new Error(await response.text());
       });
 
+      let province = '';
+      try {
+        const postalResponse = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+        if (postalResponse.ok) {
+          const postalData = await postalResponse.json();
+          province = postalData.uf || '';
+        }
+      } catch (error) {
+        console.warn('[lyss-shipping-calculator] Não foi possível consultar o UF pelo CEP:', error);
+      }
+
+      if (!province) province = this.getProvinceFromCep(cep);
+      if (!province) throw new Error('Não foi possível identificar o estado do CEP.');
+
       const shippingAddress = {
         country: 'BR',
+        province,
+        province_code: province,
         zip: cep,
       };
 
@@ -119,6 +135,8 @@ class LyssShippingCalculator extends HTMLElement {
 
         const query = new URLSearchParams({
           'shipping_address[country]': 'BR',
+          'shipping_address[province]': province,
+          'shipping_address[province_code]': province,
           'shipping_address[zip]': cep,
         });
         const shippingResponse = await fetch(`/cart/async_shipping_rates.json?${query}`, {
@@ -231,6 +249,16 @@ class LyssShippingCalculator extends HTMLElement {
   }
 
   getDeliveryDeadline(rate) {
+    if (Array.isArray(rate.delivery_days) && rate.delivery_days.length) {
+      const minimum = Number(rate.delivery_days[0]);
+      const maximum = Number(rate.delivery_days[rate.delivery_days.length - 1]);
+      if (Number.isFinite(minimum) && Number.isFinite(maximum)) {
+        return minimum === maximum
+          ? `${minimum} dias úteis`
+          : `${minimum} a ${maximum} dias úteis`;
+      }
+    }
+
     const minimum = rate.delivery_min ?? rate.min_delivery_days ?? rate.delivery_days_min;
     const maximum = rate.delivery_max ?? rate.max_delivery_days ?? rate.delivery_days_max;
 
@@ -258,6 +286,42 @@ class LyssShippingCalculator extends HTMLElement {
     this.status.textContent = '';
     this.status.hidden = false;
     this.ratesContainer.replaceChildren();
+  }
+
+  getProvinceFromCep(cep) {
+    const prefix = Number(cep.slice(0, 5));
+
+    if (prefix >= 100000 && prefix <= 199999) return 'SP';
+    if (prefix >= 200000 && prefix <= 289999) return 'RJ';
+    if (prefix >= 290000 && prefix <= 299999) return 'ES';
+    if (prefix >= 300000 && prefix <= 399999) return 'MG';
+    if (prefix >= 400000 && prefix <= 489999) return 'BA';
+    if (prefix >= 490000 && prefix <= 499999) return 'SE';
+    if (prefix >= 500000 && prefix <= 569999) return 'PE';
+    if (prefix >= 570000 && prefix <= 579999) return 'AL';
+    if (prefix >= 580000 && prefix <= 589999) return 'PB';
+    if (prefix >= 590000 && prefix <= 599999) return 'RN';
+    if (prefix >= 600000 && prefix <= 639999) return 'CE';
+    if (prefix >= 640000 && prefix <= 649999) return 'PI';
+    if (prefix >= 650000 && prefix <= 659999) return 'MA';
+    if (prefix >= 660000 && prefix <= 688999) return 'PA';
+    if (prefix >= 689000 && prefix <= 689999) return 'AP';
+    if (prefix >= 690000 && prefix <= 692999) return 'AM';
+    if (prefix >= 693000 && prefix <= 693999) return 'RR';
+    if (prefix >= 694000 && prefix <= 698999) return 'AM';
+    if (prefix >= 699000 && prefix <= 699999) return 'AC';
+    if (prefix >= 700000 && prefix <= 709999) return 'DF';
+    if (prefix >= 720000 && prefix <= 729999) return 'DF';
+    if (prefix >= 730000 && prefix <= 736999) return 'DF';
+    if (prefix >= 740000 && prefix <= 767999) return 'GO';
+    if (prefix >= 770000 && prefix <= 779999) return 'TO';
+    if (prefix >= 780000 && prefix <= 788999) return 'MT';
+    if (prefix >= 789000 && prefix <= 789999) return 'RO';
+    if (prefix >= 790000 && prefix <= 799999) return 'MS';
+    if (prefix >= 800000 && prefix <= 879999) return 'PR';
+    if (prefix >= 880000 && prefix <= 899999) return 'SC';
+    if (prefix >= 900000 && prefix <= 999999) return 'RS';
+    return '';
   }
 
   setLoading(isLoading) {
