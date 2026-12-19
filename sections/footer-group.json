@@ -25,7 +25,7 @@
           "type": "pages",
           "settings": {
             "heading": "Informações",
-            "show_about": true,
+            "show_about": false,
             "about_label": "Sobre nós",
             "about_link": "/pages/sobre-a-lyss",
             "show_policy": true,

@@ -33,6 +33,20 @@
   </a>
 {%- endcapture -%}
 
+{%- capture about_link -%}
+  <a
+    href="/pages/sobre-a-lyss"
+    {% if link_class != blank %}
+      class="{{ link_class }}"
+    {% endif %}
+    {% if page.handle == 'sobre-a-lyss' %}
+      aria-current="page"
+    {% endif %}
+  >
+    Sobre
+  </a>
+{%- endcapture -%}
+
 {% if variant == 'mobile' %}
   <div
     class="menu-list menu-list--mobile lyss-mobile-menu"
@@ -46,6 +60,9 @@
         <li class="menu-list__list-item">
           {{ catalog_link }}
         </li>
+        <li class="menu-list__list-item">
+          {{ about_link }}
+        </li>
       </ul>
     </div>
   </div>
@@ -53,5 +70,6 @@
   <nav class="lyss-header-menu" aria-label="Navegação principal">
     {{ home_link }}
     {{ catalog_link }}
+    {{ about_link }}
   </nav>
 {% endif %}

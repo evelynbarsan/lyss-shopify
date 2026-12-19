@@ -32,7 +32,13 @@
               {% if block.settings.eyebrow != blank %}<p class="lyss-about__eyebrow">{{ block.settings.eyebrow | escape }}</p>{% endif %}
               <h2>{{ block.settings.heading | escape }}</h2>
             </div>
-            <div class="lyss-about__story-copy rte">{{ page.content }}</div>
+            <div class="lyss-about__story-copy rte">
+              {% if block.settings.text != blank %}
+                {{ block.settings.text }}
+              {% else %}
+                {{ page.content }}
+              {% endif %}
+            </div>
           </section>
         {% when 'purpose' %}
           <section class="lyss-about__purpose" style="{{ block_style | strip }}" {{ block.shopify_attributes }}>
@@ -209,6 +215,7 @@
       "settings": [
         { "type": "text", "id": "eyebrow", "label": "Chamada", "default": "Nossa história" },
         { "type": "text", "id": "heading", "label": "Título", "default": "Feita para quem cuida." },
+        { "type": "richtext", "id": "text", "label": "Texto da história" },
         { "type": "color", "id": "background_color", "label": "Cor de fundo" },
         { "type": "color", "id": "text_color", "label": "Cor dos textos" },
         { "type": "select", "id": "body_font", "label": "Fonte dos textos", "default": "default", "options": [{"value":"default","label":"Padrão"},{"value":"body","label":"Corpo"},{"value":"heading","label":"Título"},{"value":"subheading","label":"Subtítulo"},{"value":"accent","label":"Destaque"}] },
