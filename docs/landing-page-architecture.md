@@ -14,6 +14,8 @@ O HTML de cada área fica no snippet de mesmo nome em `snippets/`. Os blocos den
 
 No **Banner inicial**, configure separadamente para computador e celular as cores e o alinhamento do título e do texto de apoio. As cores móveis vazias usam as cores do computador. Também é possível ajustar a sombra, o degradê sobre a imagem e a cor e opacidade da transição na base do celular. A logo é exibida no cabeçalho, não no banner.
 
+No celular, o link da coleção aparece quando o botão principal está desativado e pode ser alterado ou ocultado no editor. Ao centralizar a logo no cabeçalho, o menu fica à esquerda e a sacola à direita; o alinhamento à esquerda mantém o layout anterior.
+
 Ao alterar a página:
 
 - Mantenha cada área de página como uma seção de nível superior em `templates/index.json`; não agrupe as cinco em uma seção pai.

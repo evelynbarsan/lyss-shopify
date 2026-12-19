@@ -18,7 +18,7 @@
             "image": "shopify://shop_images/LP_Lyss_Jalecos_18.jpg",
             "image_crop_position": "top",
             "desktop_height": 500,
-            "mobile_height": 501
+            "mobile_height": 337
           }
         }
       },
@@ -46,6 +46,9 @@
         "show_hero_button": false,
         "hero_button_label": "Quero fazer meu orçamento",
         "hero_button_url": "",
+        "show_hero_mobile_link": true,
+        "hero_mobile_link_label": "Explorar a coleção",
+        "hero_mobile_link_url": "",
         "button_background": "",
         "button_text": "",
         "button_hover_background": "",

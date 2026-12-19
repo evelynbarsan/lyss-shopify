@@ -1168,3 +1168,22 @@ body {
     transition: none;
   }
 }
+
+@media screen and (max-width: 769px) {
+  #header-component[data-lyss-mobile-logo-alignment='center'] .header__columns .header__column .lyss-header-logo {
+    position: absolute;
+    inset-inline-start: 50%;
+    inset-inline-end: auto;
+    top: 50%;
+    transform: translate(-50%, -50%) !important;
+  }
+
+  #header-component[data-lyss-mobile-logo-alignment='center'] .lyss-mobile-nav {
+    inset-inline-start: 16px;
+    inset-inline-end: auto;
+  }
+
+  #header-component[data-lyss-mobile-logo-alignment='center'] .header__column--right header-actions {
+    inset-inline-end: 16px;
+  }
+}

@@ -343,6 +343,7 @@
   class="{{ class }}"
   data-lyss-header-style="{{ section.settings.lyss_header_style | default: 'classic' }}"
   data-lyss-desktop-logo-alignment="{{ desktop_logo_alignment }}"
+  data-lyss-mobile-logo-alignment="{{ mobile_logo_alignment }}"
   data-theme-color="rgb({{ top_row_color.rgb | default: settings.page_background_color.rgb }})"
   data-bubble-style="{{ section.settings.bubble_style }}"
   {% if section.settings.lyss_logo_color != blank %}data-lyss-logo-color{% endif %}
@@ -2001,13 +2002,13 @@
     },
     {
       "type": "header",
-      "content": "Logo no celular (modo moderno)"
+      "content": "Logo no celular"
     },
     {
       "type": "select",
       "id": "lyss_mobile_logo_alignment",
       "label": "Alinhamento da logo",
-      "info": "Aplica-se apenas ao modo moderno no celular; o cabeçalho clássico não é alterado.",
+      "info": "Ao centralizar a logo, o menu fica à esquerda e a sacola à direita.",
       "options": [
         { "value": "left", "label": "Esquerda" },
         { "value": "center", "label": "Centro" },
@@ -2019,7 +2020,7 @@
       "type": "range",
       "id": "lyss_mobile_logo_padding",
       "label": "Distância da logo à margem",
-      "info": "De 20 a 200 px nos alinhamentos à esquerda ou à direita. No centro, a logo permanece centralizada.",
+      "info": "No modo moderno, ajusta a distância da logo à margem nos alinhamentos à esquerda ou à direita.",
       "min": 20,
       "max": 200,
       "step": 4,

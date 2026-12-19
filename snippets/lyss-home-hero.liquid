@@ -79,16 +79,20 @@
     </div>
     <div id=b_3647728_1_179064158586504648 class="block gpc-b gpr24{% unless section.settings.show_hero_button %} lyss-hero--without-button{% endunless %}{% if section.settings.hero_text_shadow %} lyss-hero--text-shadow{% endif %}">
       <div class="center centralizar">
-        {% if section.settings.show_hero_button %}
-        <div id="e_3647728_1_179002317926242806_m" class="element gpc-blocos_bloco_elemento elemento_botao gpc-e e_botao dm">
-          <a class="conteudo borda_igual elemento_botao typography-button-large c e_botao" href="{{ hero_button_url }}" target="_blank" rel="noopener noreferrer"><span>{{ section.settings.hero_button_label | escape }}</span></a>
-        </div>
-        {% endif %}
         <div id="e_3647728_1_179064176703267442_m" class="element gpc-e e_titulo dm">
           <div class="conteudo elemento_titulo typography-custom-0 c e_titulo"><h2 {{ hero_heading_style }}>{{ section.settings.hero_heading | escape }}</h2></div>
         </div>
         <div id="e_3647728_1_179064182164373876_m" class="element gpc-e e_titulo dm">
           <div class="conteudo elemento_titulo typography-custom-0 c e_titulo"><h2>{{ section.settings.hero_subheading | escape }}</h2></div>
         </div>
+        {% if section.settings.show_hero_button %}
+          <div id="e_3647728_1_179002317926242806_m" class="element gpc-blocos_bloco_elemento elemento_botao gpc-e e_botao dm">
+            <a class="conteudo borda_igual elemento_botao typography-button-large c e_botao" href="{{ hero_button_url }}" target="_blank" rel="noopener noreferrer"><span>{{ section.settings.hero_button_label | escape }}</span></a>
+          </div>
+        {% elsif section.settings.show_hero_mobile_link and section.settings.hero_mobile_link_label != blank %}
+          <div class="element lyss-hero-mobile-link">
+            <a href="{{ section.settings.hero_mobile_link_url | default: routes.all_products_collection_url }}">{{ section.settings.hero_mobile_link_label | escape }} <span aria-hidden="true">→</span></a>
+          </div>
+        {% endif %}
       </div>
     </div>

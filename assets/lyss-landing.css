@@ -2371,15 +2371,13 @@ a:hover {
     bottom: 0;
     height: 260px;
     background:
-      linear-gradient(to bottom, transparent, var(--lyss-hero-mobile-fade-color, rgba(79, 40, 21, 0.5)) 85%),
-      linear-gradient(to bottom, transparent, var(--g-color-base) 85%);
+      linear-gradient(to bottom, transparent, var(--lyss-hero-mobile-fade-color, rgba(79, 40, 21, 0.5)) 55%, transparent),
+      linear-gradient(to bottom, transparent, var(--g-color-base));
     pointer-events: none;
     content: '';
   }
   #b_3647728_1_179064158586504648 {
-    background:
-      linear-gradient(var(--lyss-hero-mobile-fade-color, rgba(79, 40, 21, 0.5)), var(--lyss-hero-mobile-fade-color, rgba(79, 40, 21, 0.5))),
-      var(--g-color-base);
+    background: var(--g-color-base);
   }
   #b_3647728_1_179064158586504648 > .center {
     z-index: 5;
@@ -2457,25 +2455,36 @@ a:hover {
 }
 
 @media (max-width: 769px) {
-  #b_3647728_1_179064158586504648.lyss-hero--without-button {
+  #b_3647728_1_179064158586504648 {
     height: auto;
   }
 
-  #b_3647728_1_179064158586504648.lyss-hero--without-button > .center {
+  #b_3647728_1_179064158586504648 > .center {
     display: flex;
     height: auto;
     flex-direction: column;
     align-items: center;
     gap: 12px;
-    padding: 0 16px 20px;
+    padding: 0 16px 28px;
     transform: translateY(-35px);
     margin-bottom: -35px;
   }
 
-  #b_3647728_1_179064158586504648.lyss-hero--without-button > .center > .element {
+  #b_3647728_1_179064158586504648 > .center > .element {
     position: relative;
     inset: auto;
     max-width: 100%;
+  }
+
+  #b_3647728_1_179064158586504648 .lyss-hero-mobile-link a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 12px;
+    color: #94583c;
+    font-size: 14px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 }
 
