@@ -46,28 +46,41 @@
   transform: scale(1.05);
 }
 
-#header-component .header-actions__cart-icon {
-  --cart-bubble-top: -6px;
-  --cart-bubble-right: -2px;
-}
-
 #header-component .header-actions__cart-icon .cart-bubble {
-  color: inherit;
+  top: calc(50% + 1px);
+  inset-inline-end: calc(50% - 17px);
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 16px;
+  height: 16px;
+  padding-inline: 4px;
+  aspect-ratio: auto;
+  color: #fff;
 }
 
 #header-component .header-actions__cart-icon .cart-bubble__text {
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 600;
 }
 
-#header-component .header-actions__cart-icon .cart-bubble:not([data-maintain-ratio]) {
-  width: max-content;
-  min-width: var(--cart-bubble-size, 20px);
-  aspect-ratio: auto;
+#header-component .header-actions__cart-icon .cart-bubble__background {
+  border-radius: 999px;
+  background: #1d2b3c;
 }
 
-#header-component .header-actions__cart-icon .cart-bubble__background {
-  background: transparent;
+#header-component[data-bubble-style='custom'] .header-actions__cart-icon .cart-bubble {
+  color: var(--cart-bubble-text, #fff);
+}
+
+#header-component[data-bubble-style='custom'] .header-actions__cart-icon .cart-bubble__background {
+  background: var(--cart-bubble-background, #1d2b3c);
+}
+
+@media screen and (min-width: 750px) {
+  #header-component .header-actions__cart-icon--text .cart-bubble {
+    top: 0;
+    inset-inline-end: 0;
+  }
 }
 
 #header-component .header-actions__cart-icon.header-actions__cart-icon--has-cart svg {
@@ -228,12 +241,6 @@
   width: 80px;
   height: 46px;
   margin: 0;
-}
-
-#header-component[data-lyss-header-style='modern'] .header-actions__cart-icon .cart-bubble {
-  --cart-bubble-background: transparent;
-  --cart-bubble-text: #8d7238;
-  color: #8d7238;
 }
 
 @media screen and (min-width: 750px) {
@@ -1138,11 +1145,6 @@ body {
   --color-account-icon: var(--lyss-icons-color);
 }
 
-#header-component[data-lyss-icons-color] .header-actions__cart-icon .cart-bubble {
-  --cart-bubble-text: var(--lyss-icons-color);
-  color: var(--lyss-icons-color);
-}
-
 #header-component[data-lyss-icons-hover-color] :is(.search-action .header-actions__action, header-actions .header-actions__action:not(.account-button), .lyss-mobile-nav__toggle):is(:hover, :focus-visible) {
   --button-color: var(--lyss-icons-hover-color);
   color: var(--lyss-icons-hover-color);
@@ -1150,11 +1152,6 @@ body {
 
 #header-component[data-lyss-icons-hover-color] .account-button:is(:hover, :focus-within, :focus-visible) {
   --color-account-icon: var(--lyss-icons-hover-color);
-}
-
-#header-component[data-lyss-icons-hover-color] header-actions .header-actions__action:is(:hover, :focus-visible) .cart-bubble {
-  --cart-bubble-text: var(--lyss-icons-hover-color);
-  color: var(--lyss-icons-hover-color);
 }
 
 @media (prefers-reduced-motion: reduce) {
