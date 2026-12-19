@@ -67,6 +67,7 @@
             "eyebrow": "O universo Lyss",
             "heading": "Estilo para acompanhar sua história.",
             "text": "<p>Peças pensadas para unir personalidade e elegância em cada momento da sua jornada.</p>",
+            "image": "shopify://shop_images/WhatsApp_Image_2026-12-12_at_09.45.24_1.jpg",
             "link_label": "Conheça a coleção",
             "link": "shopify://collections/all",
             "background_color": "",
@@ -86,54 +87,11 @@
             "body_font": "default",
             "heading_font": "default"
           }
-        },
-        "purpose": {
-          "type": "purpose",
-          "settings": {
-            "eyebrow": "O que nos inspira",
-            "heading": "Vista sua essência.",
-            "text": "<p>Para jornadas cheias de significado, peças que acompanham você com estilo e personalidade.</p>",
-            "background_color": "#614D1F",
-            "text_color": "",
-            "body_font": "default",
-            "heading_font": "default"
-          }
-        },
-        "values": {
-          "type": "values",
-          "settings": {
-            "eyebrow": "Nossa essência",
-            "heading": "O que nos inspira todos os dias.",
-            "value_1": "Cuidado",
-            "value_2": "Personalidade",
-            "value_3": "Elegância",
-            "value_4": "Confiança",
-            "background_color": "",
-            "text_color": "",
-            "body_font": "default",
-            "heading_font": "default"
-          }
-        },
-        "invitation": {
-          "type": "invitation",
-          "settings": {
-            "eyebrow": "Essa história também é sua",
-            "heading": "Vamos continuar juntas?",
-            "link_label": "Explore a coleção",
-            "link": "shopify://collections/all",
-            "background_color": "",
-            "text_color": "",
-            "body_font": "default",
-            "heading_font": "default"
-          }
         }
       },
       "block_order": [
         "intro",
-        "story",
-        "purpose",
-        "values",
-        "invitation"
+        "story"
       ],
       "name": "Sobre a Lyss",
       "settings": {}
