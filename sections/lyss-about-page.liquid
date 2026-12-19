@@ -74,15 +74,29 @@
 
 {% stylesheet %}
   .lyss-about {
+    position: relative;
+    isolation: isolate;
     max-width: 1280px;
     margin: 0 auto;
-    background: #f7f5f0;
+    background: transparent;
     color: #342d28;
     font-family: var(--font-body--family, sans-serif);
-    font-size: 16px;
-    line-height: 1.65;
+    font-size: 17px;
+    line-height: 1.75;
   }
-  .lyss-about__inset { padding: clamp(40px, 6vw, 88px); }
+  .lyss-about::before {
+    position: absolute;
+    z-index: -1;
+    inset-block: 0;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    background: #f7f5f0;
+    content: '';
+  }
+  .lyss-about__inset {
+    padding: clamp(56px, 7vw, 104px);
+  }
   .lyss-about section {
     background-color: var(--lyss-block-background, transparent);
     color: var(--lyss-block-color, inherit);
@@ -91,14 +105,30 @@
   .lyss-about h1, .lyss-about h2 {
     margin: 0;
     color: inherit;
-    font-family: var(--lyss-block-heading-font, "Open Sans", sans-serif);
+    font-family: var(--lyss-block-heading-font, var(--font-heading--family, "Open Sans", sans-serif));
     font-weight: 400;
     letter-spacing: -0.035em;
     line-height: 1.1;
   }
-  .lyss-about h1 { font-size: clamp(42px, 5vw, 68px); }
-  .lyss-about h2 { font-size: clamp(32px, 3.5vw, 48px); }
-  .lyss-about p { margin: 0 0 1em; }
+  .lyss-about h1 {
+    max-width: 620px;
+    font-size: clamp(42px, 5.2vw, 72px);
+    text-wrap: balance;
+  }
+  .lyss-about h1::after {
+    display: block;
+    width: 48px;
+    height: 2px;
+    margin-top: 24px;
+    background: #bba77e;
+    content: '';
+  }
+  .lyss-about h2 {
+    font-size: clamp(34px, 3.8vw, 52px);
+    text-wrap: balance;
+  }
+  .lyss-about__story h2 { max-width: 500px; }
+  .lyss-about p { margin: 0 0 1.15em; }
   .lyss-about__eyebrow {
     color: var(--lyss-block-color, #8b6d38);
     font-size: 11px;
@@ -110,28 +140,54 @@
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
     align-items: center;
-    gap: clamp(32px, 6vw, 80px);
+    gap: clamp(36px, 7vw, 96px);
   }
-  .lyss-about__lead { max-width: 460px; margin-top: 24px; }
+  .lyss-about__lead {
+    max-width: 460px;
+    margin-top: 24px;
+    color: #625a52;
+    font-size: clamp(17px, 1.25vw, 19px);
+    line-height: 1.7;
+  }
   .lyss-about__text-link {
     display: inline-flex;
     gap: 24px;
+    margin-top: 10px;
     padding: 8px 0;
     border-bottom: 1px solid currentColor;
     color: var(--lyss-block-color, #614d1f);
     font-size: 14px;
     text-decoration: none;
   }
-  .lyss-about__image { min-width: 0; aspect-ratio: 1.15; overflow: hidden; }
+  .lyss-about__image {
+    min-width: 0;
+    aspect-ratio: 1.15;
+    overflow: hidden;
+    border-radius: 8px;
+  }
   .lyss-about__image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 72% center; }
   .lyss-about__story {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(32px, 6vw, 80px);
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(36px, 7vw, 96px);
     border-top: 1px solid #ded7c9;
   }
-  .lyss-about__story-copy { max-width: 600px; }
+  .lyss-about__story-copy {
+    max-width: 680px;
+    color: #514a43;
+    font-size: clamp(16px, 1.05vw, 18px);
+    line-height: 1.8;
+  }
   .lyss-about__story-copy p:first-child { margin-top: 0; }
+  .lyss-about__story-copy p:last-child {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #ded7c9;
+    color: #614d1f;
+    font-family: var(--font-heading--family, "Open Sans", sans-serif);
+    font-size: clamp(18px, 1.35vw, 21px);
+    line-height: 1.5;
+  }
   .lyss-about .lyss-about__purpose {
     padding: clamp(56px, 7vw, 100px) 24px;
     background: var(--lyss-block-background, #614d1f);
@@ -174,9 +230,10 @@
     text-decoration: none;
   }
   @media screen and (max-width: 749px) {
-    .lyss-about__inset { padding: 40px 24px; }
+    .lyss-about__inset { padding: 48px 24px; }
     .lyss-about__intro, .lyss-about__story { grid-template-columns: 1fr; gap: 28px; }
     .lyss-about__image { aspect-ratio: 1.15; }
+    .lyss-about__story-copy { max-width: none; }
     .lyss-about__value-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .lyss-about__value-grid > div { min-height: 85px; padding: 20px; }
     .lyss-about__invitation { align-items: flex-start; flex-direction: column; }
