@@ -15,7 +15,7 @@
       aria-current="page"
     {% endif %}
   >
-    Catálogo
+    Coleção
   </a>
 {%- endcapture -%}
 
@@ -41,17 +41,17 @@
     <div class="menu-list__scroll-container">
       <ul class="menu-list__list list-unstyled" role="list">
         <li class="menu-list__list-item">
-          {{ catalog_link }}
+          {{ about_link }}
         </li>
         <li class="menu-list__list-item">
-          {{ about_link }}
+          {{ catalog_link }}
         </li>
       </ul>
     </div>
   </div>
 {% else %}
   <nav class="lyss-header-menu" aria-label="Navegação principal">
-    {{ catalog_link }}
     {{ about_link }}
+    {{ catalog_link }}
   </nav>
 {% endif %}
