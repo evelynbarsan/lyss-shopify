@@ -977,7 +977,7 @@ body {
   }
 
   #header-component[data-lyss-header-style='classic'][data-lyss-desktop-logo-alignment='left'] .header__column--left {
-    min-width: calc(90px + var(--lyss-modern-desktop-logo-padding, 48px));
+    min-width: calc(100px + var(--lyss-modern-desktop-logo-padding, 48px));
   }
 
   #header-component[data-lyss-header-style='classic'] .header__row--top .header__columns .header__column .lyss-header-logo {
@@ -986,8 +986,8 @@ body {
     inset-inline-end: var(--lyss-modern-desktop-logo-end, auto);
     top: 50%;
     z-index: 1;
-    width: 90px;
-    height: 52px;
+    width: 100px;
+    height: 58px;
     margin: 0;
     transform: var(--lyss-modern-desktop-logo-transform, translateY(-50%));
   }

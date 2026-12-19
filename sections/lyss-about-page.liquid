@@ -31,6 +31,13 @@
             <div>
               {% if block.settings.eyebrow != blank %}<p class="lyss-about__eyebrow">{{ block.settings.eyebrow | escape }}</p>{% endif %}
               <h2>{{ block.settings.heading | escape }}</h2>
+              <div class="lyss-about__story-image">
+                {% if block.settings.image != blank %}
+                  {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '375, 550, 750, 900' }}
+                {% else %}
+                  <img src="{{ 'lyss-image-07.jpg' | asset_url }}" width="768" height="1151" alt="Detalhe do bolso e acabamento de um jaleco Lyss" loading="lazy">
+                {% endif %}
+              </div>
             </div>
             <div class="lyss-about__story-copy rte">
               {% if block.settings.text != blank %}
@@ -62,6 +69,7 @@
             <div>
               {% if block.settings.eyebrow != blank %}<p class="lyss-about__eyebrow">{{ block.settings.eyebrow | escape }}</p>{% endif %}
               <h2>{{ block.settings.heading | escape }}</h2>
+              {% if block.settings.text != blank %}<div class="lyss-about__invitation-text">{{ block.settings.text }}</div>{% endif %}
             </div>
             {% if block.settings.link_label != blank and block.settings.link != blank %}
               <a class="lyss-about__button" href="{{ block.settings.link }}">{{ block.settings.link_label | escape }} <span aria-hidden="true">↗</span></a>
@@ -73,9 +81,10 @@
 {% endif %}
 
 {% stylesheet %}
+  .shopify-section:has(> .lyss-about) {
+    background: #f7f5f0;
+  }
   .lyss-about {
-    position: relative;
-    isolation: isolate;
     max-width: 1280px;
     margin: 0 auto;
     background: transparent;
@@ -83,16 +92,6 @@
     font-family: var(--font-body--family, sans-serif);
     font-size: 17px;
     line-height: 1.75;
-  }
-  .lyss-about::before {
-    position: absolute;
-    z-index: -1;
-    inset-block: 0;
-    left: 50%;
-    width: 100vw;
-    transform: translateX(-50%);
-    background: #f7f5f0;
-    content: '';
   }
   .lyss-about__inset {
     padding: clamp(56px, 7vw, 104px);
@@ -148,6 +147,8 @@
     color: #625a52;
     font-size: clamp(17px, 1.25vw, 19px);
     line-height: 1.7;
+    text-align: justify;
+    hyphens: auto;
   }
   .lyss-about__text-link {
     display: inline-flex;
@@ -165,7 +166,7 @@
     overflow: hidden;
     border-radius: 8px;
   }
-  .lyss-about__image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 72% center; }
+  .lyss-about__image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 72% top; }
   .lyss-about__story {
     display: grid;
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
@@ -177,6 +178,21 @@
     color: #514a43;
     font-size: clamp(16px, 1.05vw, 18px);
     line-height: 1.8;
+    text-align: justify;
+    hyphens: auto;
+  }
+  .lyss-about__story-image {
+    width: min(100%, 340px);
+    aspect-ratio: 4 / 5;
+    margin-top: 40px;
+    overflow: hidden;
+    border-radius: 8px;
+  }
+  .lyss-about__story-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
   .lyss-about__story-copy p:first-child { margin-top: 0; }
   .lyss-about__story-copy p:last-child {
@@ -187,6 +203,7 @@
     font-family: var(--font-heading--family, "Open Sans", sans-serif);
     font-size: clamp(18px, 1.35vw, 21px);
     line-height: 1.5;
+    text-align: start;
   }
   .lyss-about .lyss-about__purpose {
     padding: clamp(56px, 7vw, 100px) 24px;
@@ -215,28 +232,38 @@
   .lyss-about__invitation {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 32px;
+    flex-direction: column;
+    gap: 20px;
     border-top: 1px solid #ded7c9;
+    text-align: center;
+  }
+  .lyss-about__invitation-text {
+    max-width: 600px;
+    margin-top: 16px;
   }
   .lyss-about__button {
     display: inline-flex;
-    justify-content: space-between;
-    gap: 32px;
+    align-items: center;
+    gap: 16px;
     padding: 16px 22px;
     background: #614d1f;
     color: #fff;
     font-size: 14px;
     text-decoration: none;
   }
+  .lyss-about__button:hover,
+  .lyss-about__button:focus-visible {
+    background: #463715;
+    color: #fff;
+  }
   @media screen and (max-width: 749px) {
     .lyss-about__inset { padding: 48px 24px; }
     .lyss-about__intro, .lyss-about__story { grid-template-columns: 1fr; gap: 28px; }
     .lyss-about__image { aspect-ratio: 1.15; }
     .lyss-about__story-copy { max-width: none; }
+    .lyss-about__story-image { width: min(100%, 420px); aspect-ratio: 4 / 3; margin-top: 24px; }
     .lyss-about__value-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .lyss-about__value-grid > div { min-height: 85px; padding: 20px; }
-    .lyss-about__invitation { align-items: flex-start; flex-direction: column; }
   }
 {% endstylesheet %}
 
@@ -273,6 +300,7 @@
         { "type": "text", "id": "eyebrow", "label": "Chamada", "default": "Nossa história" },
         { "type": "text", "id": "heading", "label": "Título", "default": "Feita para quem cuida." },
         { "type": "richtext", "id": "text", "label": "Texto da história" },
+        { "type": "image_picker", "id": "image", "label": "Imagem da história", "info": "Se estiver vazia, usa uma foto de detalhe da Lyss." },
         { "type": "color", "id": "background_color", "label": "Cor de fundo" },
         { "type": "color", "id": "text_color", "label": "Cor dos textos" },
         { "type": "select", "id": "body_font", "label": "Fonte dos textos", "default": "default", "options": [{"value":"default","label":"Padrão"},{"value":"body","label":"Corpo"},{"value":"heading","label":"Título"},{"value":"subheading","label":"Subtítulo"},{"value":"accent","label":"Destaque"}] },
@@ -314,6 +342,7 @@
       "settings": [
         { "type": "text", "id": "eyebrow", "label": "Chamada", "default": "Essa história também é sua" },
         { "type": "text", "id": "heading", "label": "Título", "default": "Vamos continuar juntas?" },
+        { "type": "richtext", "id": "text", "label": "Texto de apoio" },
         { "type": "text", "id": "link_label", "label": "Texto do botão", "default": "Explore a coleção" },
         { "type": "url", "id": "link", "label": "Destino do botão", "default": "/collections/all" },
         { "type": "color", "id": "background_color", "label": "Cor de fundo" },
