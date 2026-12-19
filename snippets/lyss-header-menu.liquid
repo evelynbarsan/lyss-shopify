@@ -5,20 +5,6 @@
   endif
 -%}
 
-{%- capture home_link -%}
-  <a
-    href="{{ routes.root_url }}"
-    {% if link_class != blank %}
-      class="{{ link_class }}"
-    {% endif %}
-    {% if request.page_type == 'index' %}
-      aria-current="page"
-    {% endif %}
-  >
-    Início
-  </a>
-{%- endcapture -%}
-
 {%- capture catalog_link -%}
   <a
     href="{{ routes.all_products_collection_url }}"
@@ -55,9 +41,6 @@
     <div class="menu-list__scroll-container">
       <ul class="menu-list__list list-unstyled" role="list">
         <li class="menu-list__list-item">
-          {{ home_link }}
-        </li>
-        <li class="menu-list__list-item">
           {{ catalog_link }}
         </li>
         <li class="menu-list__list-item">
@@ -68,7 +51,6 @@
   </div>
 {% else %}
   <nav class="lyss-header-menu" aria-label="Navegação principal">
-    {{ home_link }}
     {{ catalog_link }}
     {{ about_link }}
   </nav>
