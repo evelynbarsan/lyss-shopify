@@ -2,7 +2,7 @@
 
 {% liquid
   assign block_settings = block.settings
-  assign image = settings.logo
+  assign image = brand.logo | default: settings.logo
 
   if block_settings.inverse and settings.logo_inverse
     assign image = settings.logo_inverse

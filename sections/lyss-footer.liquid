@@ -9,18 +9,17 @@
       {% endcapture %}
       {% case block.type %}
         {% when 'logo' %}
+          {% assign footer_logo = brand.logo | default: settings.logo %}
           <div
             class="lyss-footer__brand"
             style="--lyss-footer-logo-width: {{ block.settings.width }}px; --lyss-footer-logo-width-mobile: {{ block.settings.width_mobile }}px;"
             {{ block.shopify_attributes }}
           >
             <a href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} - início">
-              {% if block.settings.image != blank %}
-                {{ block.settings.image | image_url: width: 600 | image_tag: class: 'lyss-footer__logo', alt: shop.name }}
-              {% elsif settings.logo != blank %}
-                {{ settings.logo | image_url: width: 600 | image_tag: class: 'lyss-footer__logo', alt: shop.name }}
+              {% if footer_logo != blank %}
+                {{ footer_logo | image_url: width: 600 | image_tag: class: 'lyss-footer__logo', alt: shop.name }}
               {% else %}
-                <img class="lyss-footer__logo" src="{{ 'lyss-image-18.webp' | asset_url }}" width="99" height="56" alt="{{ shop.name | escape }}" loading="lazy">
+                <img class="lyss-footer__logo" src="{{ 'Lyss-Jalecos-dourado.svg' | asset_url }}" width="842" height="595" alt="{{ shop.name | escape }}" loading="lazy">
               {% endif %}
             </a>
           </div>
@@ -308,12 +307,6 @@
       "name": "Logo",
       "limit": 1,
       "settings": [
-        {
-          "type": "image_picker",
-          "id": "image",
-          "label": "Logo do rodapé",
-          "info": "Se estiver vazia, usa a logo do tema ou a logo original da Lyss."
-        },
         {
           "type": "range",
           "id": "width",

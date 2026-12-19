@@ -3,15 +3,15 @@
   class="header-logo lyss-header-logo"
   aria-label="{{ 'accessibility.home_logo_alt' | t: store_name: shop.name | escape }}"
 >
-  {% assign header_logo = settings.logo_inverse | default: settings.logo %}
+  {% assign header_logo = brand.logo | default: settings.logo_inverse | default: settings.logo %}
   {% if header_logo != blank %}
     {{ header_logo | image_url: width: 600 | image_tag: class: 'lyss-header-logo__image', alt: shop.name }}
   {% else %}
     <img
-      src="{{ 'lyss-image-14.webp' | asset_url }}"
+      src="{{ 'Lyss-Jalecos-branco.svg' | asset_url }}"
       class="lyss-header-logo__image lyss-header-logo__image--default"
-      width="136"
-      height="78"
+      width="842"
+      height="595"
       alt="{{ shop.name | escape }}"
     >
   {% endif %}

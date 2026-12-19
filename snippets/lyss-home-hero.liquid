@@ -3,7 +3,7 @@
 {%- assign whatsapp_url = 'https://wa.me/' | append: whatsapp_phone | append: '?text=' | append: whatsapp_message -%}
 {%- assign hero_background = section.blocks | where: 'type', 'hero_background' | first -%}
 {%- assign hero_art = section.blocks | where: 'type', 'hero_art' | first -%}
-{%- assign hero_logo = hero_art.settings.image | default: settings.logo -%}
+{%- assign hero_logo = hero_art.settings.image | default: brand.logo | default: settings.logo -%}
 {%- assign hero_button_url = section.settings.hero_button_url | default: whatsapp_url -%}
 {%- capture hero_heading_style -%}
   {%- case section.settings.hero_heading_font -%}
@@ -80,7 +80,7 @@
             {% if hero_logo != blank %}
               {{ hero_logo | image_url: width: 2049 | image_tag: class: 'imagem_fundo', alt: hero_logo.alt }}
             {% else %}
-              <img src="{{ 'lyss-image-14.webp' | asset_url }}" alt class=imagem_fundo width=2049 height=1152>
+              <img src="{{ 'Lyss-Jalecos-branco.svg' | asset_url }}" alt="" class="imagem_fundo" width="842" height="595">
             {% endif %}
           </picture></div>
         </div>
@@ -101,7 +101,7 @@
             {% if hero_logo != blank %}
               {{ hero_logo | image_url: width: 400 | image_tag: class: 'imagem_fundo', alt: hero_logo.alt }}
             {% else %}
-              <img src="{{ 'lyss-image-14.webp' | asset_url }}" alt="" class="imagem_fundo" width="136" height="78">
+              <img src="{{ 'Lyss-Jalecos-branco.svg' | asset_url }}" alt="" class="imagem_fundo" width="842" height="595">
             {% endif %}
           </picture></div>
         </div>

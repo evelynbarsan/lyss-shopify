@@ -121,16 +121,17 @@
 
     <main class="gift-card__main">
       <div class="gift-card__image-wrapper">
-        {%- if settings.logo != blank -%}
-          {%- assign logo_alt = settings.logo.alt | default: shop.name | escape -%}
-          {{ settings.logo | image_url: width: 324 | image_tag: class: 'gift-card__image', alt: logo_alt }}
+        {%- assign gift_card_logo = brand.logo | default: settings.logo -%}
+        {%- if gift_card_logo != blank -%}
+          {%- assign logo_alt = gift_card_logo.alt | default: shop.name | escape -%}
+          {{ gift_card_logo | image_url: width: 324 | image_tag: class: 'gift-card__image', alt: logo_alt }}
         {%- else %}
           <img
             class="gift-card__image gift-card__image-generic"
-            src="{{ 'gift-card/card.svg' | shopify_asset_url }}"
-            alt=""
-            height="200"
-            width="334"
+            src="{{ 'Lyss-Jalecos.svg' | asset_url }}"
+            alt="{{ shop.name | escape }}"
+            height="595"
+            width="842"
             loading="eager"
           >
         {%- endif %}
