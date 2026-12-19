@@ -85,8 +85,6 @@
     background: #f7f5f0;
   }
   .lyss-about {
-    max-width: 1280px;
-    margin: 0 auto;
     background: transparent;
     color: #342d28;
     font-family: var(--font-body--family, sans-serif);
@@ -94,7 +92,8 @@
     line-height: 1.75;
   }
   .lyss-about__inset {
-    padding: clamp(56px, 7vw, 104px);
+    padding-block: clamp(56px, 7vw, 104px);
+    padding-inline: max(clamp(56px, 7vw, 104px), calc(50% - 640px + clamp(56px, 7vw, 104px)));
   }
   .lyss-about section {
     background-color: var(--lyss-block-background, transparent);
