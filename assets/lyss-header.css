@@ -121,10 +121,6 @@
     display: none !important;
   }
 
-  .lyss-home #header-component[transparent]:not([data-sticky-state='active']) .lyss-header-logo,
-  .lyss-home .lyss-preview-header__logo {
-    visibility: hidden;
-  }
 }
 
 .lyss-home #header-component[transparent][data-sticky-state='active'] .header__row--top,
@@ -356,10 +352,6 @@
     height: 40px;
     margin: 0;
     transform: var(--lyss-modern-mobile-logo-transform, translateY(-50%)) !important;
-  }
-
-  .lyss-home #header-component[data-lyss-header-style='modern'][transparent]:not([data-sticky-state='active']) .lyss-header-logo {
-    visibility: visible;
   }
 
   #header-component[data-lyss-header-style='modern'] header-actions {

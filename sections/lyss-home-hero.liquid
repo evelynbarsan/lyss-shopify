@@ -1,11 +1,17 @@
 {% assign hero_shadow_opacity = section.settings.hero_shadow_intensity | default: 35 | divided_by: 100.0 %}
+{% assign hero_mobile_fade_opacity = section.settings.hero_mobile_fade_opacity | default: 50 | divided_by: 100.0 %}
 <div class="lyss-landing-section" {% render 'lyss-button-color-vars', section: section %}>
   <div
     class="gp-page gp-design-root"
     style="
       --lyss-hero-shadow-color: {{ section.settings.hero_shadow_color | default: '#000000' | color_modify: 'alpha', hero_shadow_opacity }};
+      --lyss-hero-mobile-fade-color: {{ section.settings.hero_mobile_fade_color | default: '#4f2815' | color_modify: 'alpha', hero_mobile_fade_opacity }};
+      --lyss-hero-align-desktop: {{ section.settings.hero_text_alignment_desktop | default: 'left' }};
+      --lyss-hero-align-mobile: {{ section.settings.hero_text_alignment_mobile | default: 'center' }};
       {% if section.settings.hero_heading_color != blank %}--lyss-hero-heading-color: {{ section.settings.hero_heading_color }};{% endif %}
       {% if section.settings.hero_subheading_color != blank %}--lyss-hero-subheading-color: {{ section.settings.hero_subheading_color }};{% endif %}
+      {% if section.settings.hero_heading_color_mobile != blank %}--lyss-hero-heading-color-mobile: {{ section.settings.hero_heading_color_mobile }};{% endif %}
+      {% if section.settings.hero_subheading_color_mobile != blank %}--lyss-hero-subheading-color-mobile: {{ section.settings.hero_subheading_color_mobile }};{% endif %}
     "
   >
     {% render 'lyss-home-hero', section: section %}
@@ -42,8 +48,33 @@
       "label": "Texto de apoio",
       "default": "Peças com modelagem moderna, feitas para quem trabalha com presença."
     },
-    { "type": "color", "id": "hero_heading_color", "label": "Cor do título" },
-    { "type": "color", "id": "hero_subheading_color", "label": "Cor do texto de apoio" },
+    { "type": "header", "content": "Cores e alinhamento dos textos" },
+    { "type": "color", "id": "hero_heading_color", "label": "Cor do título no computador" },
+    { "type": "color", "id": "hero_subheading_color", "label": "Cor do texto de apoio no computador" },
+    { "type": "color", "id": "hero_heading_color_mobile", "label": "Cor do título no celular", "default": "#342d28" },
+    { "type": "color", "id": "hero_subheading_color_mobile", "label": "Cor do texto de apoio no celular", "default": "#342d28" },
+    {
+      "type": "select",
+      "id": "hero_text_alignment_desktop",
+      "label": "Alinhamento no computador",
+      "options": [
+        { "value": "left", "label": "Esquerda" },
+        { "value": "center", "label": "Centro" },
+        { "value": "right", "label": "Direita" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "hero_text_alignment_mobile",
+      "label": "Alinhamento no celular",
+      "options": [
+        { "value": "left", "label": "Esquerda" },
+        { "value": "center", "label": "Centro" },
+        { "value": "right", "label": "Direita" }
+      ],
+      "default": "center"
+    },
     { "type": "checkbox", "id": "hero_text_shadow", "label": "Sombra no texto", "default": true },
     { "type": "color", "id": "hero_shadow_color", "label": "Cor da sombra", "default": "#000000" },
     {
@@ -63,6 +94,18 @@
       "type": "range",
       "id": "hero_gradient_opacity",
       "label": "Intensidade do degradê",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 50
+    },
+    { "type": "header", "content": "Degradê da base no celular" },
+    { "type": "color", "id": "hero_mobile_fade_color", "label": "Cor do degradê", "default": "#4f2815" },
+    {
+      "type": "range",
+      "id": "hero_mobile_fade_opacity",
+      "label": "Opacidade do degradê",
       "min": 0,
       "max": 100,
       "step": 5,
@@ -127,22 +170,13 @@
           "default": 501
         }
       ]
-    },
-    {
-      "type": "hero_art",
-      "name": "Logo do banner",
-      "limit": 1,
-      "settings": [
-        { "type": "image_picker", "id": "image", "label": "Logo" }
-      ]
     }
   ],
   "presets": [
     {
       "name": "Banner inicial",
       "blocks": [
-        { "type": "hero_background" },
-        { "type": "hero_art" }
+        { "type": "hero_background" }
       ]
     }
   ]

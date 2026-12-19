@@ -4,7 +4,7 @@ Cada área principal da página inicial é uma seção Shopify independente, lis
 
 | Nome no editor | Arquivo da seção | Conteúdo |
 | --- | --- | --- |
-| Banner inicial | `sections/lyss-home-hero.liquid` | Banner e logo |
+| Banner inicial | `sections/lyss-home-hero.liquid` | Imagem e textos do banner |
 | Galeria de modelos | `sections/lyss-home-collection.liquid` | Imagens da coleção |
 | Públicos atendidos | `sections/lyss-home-audiences.liquid` | Título, públicos e botão |
 | Diferenciais Lyss | `sections/lyss-home-benefits.liquid` | Carrossel de fotos e diferenciais |
@@ -12,7 +12,7 @@ Cada área principal da página inicial é uma seção Shopify independente, lis
 
 O HTML de cada área fica no snippet de mesmo nome em `snippets/`. Os blocos dentro dessas seções são para editar conteúdo repetível, como públicos, diferenciais e fotos; não substituem as seções independentes.
 
-No **Banner inicial**, as configurações da seção permitem definir as cores do título e do texto de apoio, ativar a sombra e ajustar sua cor e intensidade, além de ativar e personalizar um degradê da esquerda para a direita sobre a imagem. As cores dos textos vazias preservam as cores originais de cada dispositivo. No celular, a transição branca existente na base da imagem permanece independente do degradê configurável.
+No **Banner inicial**, configure separadamente para computador e celular as cores e o alinhamento do título e do texto de apoio. As cores móveis vazias usam as cores do computador. Também é possível ajustar a sombra, o degradê sobre a imagem e a cor e opacidade da transição na base do celular. A logo é exibida no cabeçalho, não no banner.
 
 Ao alterar a página:
 

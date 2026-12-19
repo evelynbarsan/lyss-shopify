@@ -2,8 +2,6 @@
 {%- assign whatsapp_message = settings.whatsapp_message | default: 'Olá! Vim pelo anúncio do google ads e quero saber mais!' | url_encode -%}
 {%- assign whatsapp_url = 'https://wa.me/' | append: whatsapp_phone | append: '?text=' | append: whatsapp_message -%}
 {%- assign hero_background = section.blocks | where: 'type', 'hero_background' | first -%}
-{%- assign hero_art = section.blocks | where: 'type', 'hero_art' | first -%}
-{%- assign hero_logo = hero_art.settings.image | default: brand.logo | default: settings.logo -%}
 {%- assign hero_button_url = section.settings.hero_button_url | default: whatsapp_url -%}
 {%- capture hero_heading_style -%}
   {%- case section.settings.hero_heading_font -%}
@@ -49,13 +47,13 @@
             id=e_3647728_1_179002020522660889
             class="element gpc-blocos_bloco_elemento elemento_titulo gpc-e e_titulo e_3647728_1_179002020522660889 gpr1"
           >
-            <div class="conteudo elemento_titulo typography-custom-0 c e_titulo" style=z-index:7;text-align:left;opacity:1><h2 class="gpr2" {{ hero_heading_style }}>{{ section.settings.hero_heading | escape }}</h2></div>
+            <div class="conteudo elemento_titulo typography-custom-0 c e_titulo" style="z-index:7;opacity:1"><h2 class="gpr2" {{ hero_heading_style }}>{{ section.settings.hero_heading | escape }}</h2></div>
           </div>
           <div
             id=e_3647728_1_179002315894121373
             class="element gpc-blocos_bloco_elemento elemento_titulo gpc-e e_titulo e_3647728_1_179002315894121373 gpr3"
           >
-            <div class="conteudo elemento_titulo typography-custom-0 c e_titulo" style=z-index:7;text-align:left;opacity:1><h2 style="color:var(--lyss-hero-subheading-color, var(--g-color-secondary))">{{ section.settings.hero_subheading | escape }}</h2></div>
+            <div class="conteudo elemento_titulo typography-custom-0 c e_titulo" style="z-index:7;opacity:1"><h2>{{ section.settings.hero_subheading | escape }}</h2></div>
           </div>
         </div>
         {% if section.settings.show_hero_button %}
@@ -70,21 +68,6 @@
 ><span class=gpr6>{{ section.settings.hero_button_label | escape }}</span></a></div>
         {% endif %}
         <div
-          id=e_3647728_1_179002364158606223
-          class="element gpc-blocos_bloco_elemento elemento_imagem gpc-e e_imagem e_3647728_1_179002364158606223 gpr7"
-        >
-          <div
-            class="conteudo imagem elemento_imagem c e_imagem"
-            style="z-index:15;border-color:var(--g-border-none-color);border-style:var(--g-border-none-style);border-width:var(--g-border-none-width);filter:saturate(0) brightness(2);opacity:1;border-radius:var(--g-border-none-radius)"
-          ><picture>
-            {% if hero_logo != blank %}
-              {{ hero_logo | image_url: width: 2049 | image_tag: class: 'imagem_fundo', alt: hero_logo.alt }}
-            {% else %}
-              <img src="{{ 'Lyss-Jalecos-branco.svg' | asset_url }}" alt="" class="imagem_fundo" width="842" height="595">
-            {% endif %}
-          </picture></div>
-        </div>
-        <div
           id=e_3647728_1_179064166163273302_m
           class="element gpc-blocos_bloco_elemento elemento_caixa e_3647728_1_179064166163273302 dm gpc-e e_caixa e_3647728_1_179064166163273302_m gpc-sombra-none gpr8"
         ><div class="conteudo borda_igual elemento_caixa c e_caixa gpr9"></div></div>
@@ -92,19 +75,6 @@
           id=e_3647728_1_179064169444292259_m
           class="element gpc-blocos_bloco_elemento elemento_caixa e_3647728_1_179064169444292259 dm gpc-e e_caixa e_3647728_1_179064169444292259_m gpc-sombra-none gpr10"
         ><div class="conteudo borda_igual elemento_caixa c e_caixa gpr11"></div></div>
-        <div
-          id=e_3647728_1_179064187545019497
-          class="element gpc-blocos_bloco_elemento elemento_imagem gpc-e e_imagem e_3647728_1_179064187545019497 gpr12"
-          {{ hero_art.shopify_attributes }}
-        >
-          <div class="conteudo imagem elemento_imagem c e_imagem gpr13"><picture>
-            {% if hero_logo != blank %}
-              {{ hero_logo | image_url: width: 400 | image_tag: class: 'imagem_fundo', alt: hero_logo.alt }}
-            {% else %}
-              <img src="{{ 'Lyss-Jalecos-branco.svg' | asset_url }}" alt="" class="imagem_fundo" width="842" height="595">
-            {% endif %}
-          </picture></div>
-        </div>
       </div>
     </div>
     <div id=b_3647728_1_179064158586504648 class="block gpc-b gpr24{% unless section.settings.show_hero_button %} lyss-hero--without-button{% endunless %}{% if section.settings.hero_text_shadow %} lyss-hero--text-shadow{% endif %}">
@@ -118,7 +88,7 @@
           <div class="conteudo elemento_titulo typography-custom-0 c e_titulo"><h2 {{ hero_heading_style }}>{{ section.settings.hero_heading | escape }}</h2></div>
         </div>
         <div id="e_3647728_1_179064182164373876_m" class="element gpc-e e_titulo dm">
-          <div class="conteudo elemento_titulo typography-custom-0 c e_titulo"><h2{% if section.settings.hero_subheading_color != blank %} style="color: var(--lyss-hero-subheading-color)"{% endif %}>{{ section.settings.hero_subheading | escape }}</h2></div>
+          <div class="conteudo elemento_titulo typography-custom-0 c e_titulo"><h2>{{ section.settings.hero_subheading | escape }}</h2></div>
         </div>
       </div>
     </div>
