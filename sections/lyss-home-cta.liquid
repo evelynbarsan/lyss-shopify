@@ -10,6 +10,7 @@
   "settings": [
     { "type": "paragraph", "content": "Edite o texto, o botão e a imagem da chamada final." },
     { "type": "text", "id": "cta_heading", "label": "Título", "default": "Vista-se com estilo." },
+    {"type":"select","id":"cta_heading_font_choice","label":"Fonte: Título","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
     {
       "type": "font_picker",
       "id": "cta_heading_font",
@@ -22,6 +23,7 @@
       "label": "Texto de apoio",
       "default": "Fale agora com a Lyss Jalecos e garanta o jaleco ou scrub da sua turma ou clínica. Condições especiais também para pedidos em atacado."
     },
+    {"type":"select","id":"cta_body_font_choice","label":"Fonte: Texto de apoio","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
     { "type": "checkbox", "id": "show_cta_button", "label": "Mostrar botão", "default": true },
     {
       "type": "text",
@@ -29,6 +31,7 @@
       "label": "Texto do botão",
       "default": "Quero fazer meu pedido"
     },
+    {"type":"select","id":"cta_button_label_font_choice","label":"Fonte: Texto do botão","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
     { "type": "url", "id": "cta_button_url", "label": "Link do botão" },
     { "type": "header", "content": "Cores do botão" },
     { "type": "paragraph", "content": "Deixe as cores vazias para manter a aparência atual." },

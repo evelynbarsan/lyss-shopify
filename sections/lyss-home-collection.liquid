@@ -10,6 +10,7 @@
   "settings": [
     { "type": "paragraph", "content": "Edite o texto e as imagens da galeria de modelos." },
     { "type": "text", "id": "collection_heading", "label": "Título", "default": "Conheça a coleção." },
+    {"type":"select","id":"collection_heading_font_choice","label":"Fonte: Título","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
     {
       "type": "font_picker",
       "id": "collection_heading_font",
@@ -22,6 +23,7 @@
       "label": "Texto de apoio",
       "default": "Modelos, cores e detalhes para todos os estilos."
     },
+    {"type":"select","id":"collection_subheading_font_choice","label":"Fonte: Texto de apoio","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
     { "type": "checkbox", "id": "show_collection_button", "label": "Mostrar botão", "default": true },
     {
       "type": "text",
@@ -29,6 +31,7 @@
       "label": "Texto do botão",
       "default": "Quero ver os modelos"
     },
+    {"type":"select","id":"collection_button_label_font_choice","label":"Fonte: Texto do botão","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
     {
       "type": "url",
       "id": "collection_button_url",

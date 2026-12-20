@@ -16,7 +16,7 @@
   <button
     on:click="/showDialog"
     class="button button-unstyled popup-link__button text-left spacing-style {{ block_settings.type_preset }}"
-    style="{% render 'spacing-style', settings: block_settings %}"
+    style="{% render 'spacing-style', settings: block_settings %}{% render 'lyss-font-style', font_settings: block_settings, font_setting: 'heading_font' %}"
   >
     {{- block_settings.heading }}
     {{- 'icon-external.svg' | inline_asset_content -}}
@@ -187,6 +187,17 @@
       "id": "heading",
       "label": "t:settings.text",
       "default": "t:text_defaults.popup_link"
+    },
+    {
+      "type": "select",
+      "id": "heading_font",
+      "label": "Fonte",
+      "options": [
+        {"value": "default", "label": "Padrão"},
+        {"value": "calibri", "label": "Calibri"},
+        {"value": "glacial", "label": "Glacial Indifference"}
+      ],
+      "default": "default"
     },
     {
       "type": "select",

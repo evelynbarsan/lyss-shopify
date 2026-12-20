@@ -1,0 +1,7 @@
+{%- assign selected_font = font_settings[font_setting] -%}
+{%- case selected_font -%}
+  {%- when 'calibri' -%}
+    font-family: Calibri, sans-serif;
+  {%- when 'glacial' -%}
+    font-family: "Glacial Indifference", sans-serif;
+{%- endcase -%}

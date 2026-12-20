@@ -1,5 +1,19 @@
 
-{% render 'button', link: block.settings.link %}
+<span
+  style="
+    display: contents;
+    {% render 'lyss-font-style', font_settings: block.settings, font_setting: 'label_font' %}
+    {% if block.settings.label_font == 'calibri' %}
+      --button-font-family-primary: Calibri, sans-serif;
+      --button-font-family-secondary: Calibri, sans-serif;
+    {% elsif block.settings.label_font == 'glacial' %}
+      --button-font-family-primary: 'Glacial Indifference', sans-serif;
+      --button-font-family-secondary: 'Glacial Indifference', sans-serif;
+    {% endif %}
+  "
+>
+  {% render 'button', link: block.settings.link %}
+</span>
 
 {% schema %}
 {
@@ -11,6 +25,17 @@
       "id": "label",
       "label": "t:settings.label",
       "default": "t:text_defaults.button_label"
+    },
+    {
+      "type": "select",
+      "id": "label_font",
+      "label": "Fonte",
+      "options": [
+        {"value": "default", "label": "Padrão"},
+        {"value": "calibri", "label": "Calibri"},
+        {"value": "glacial", "label": "Glacial Indifference"}
+      ],
+      "default": "default"
     },
     {
       "type": "url",

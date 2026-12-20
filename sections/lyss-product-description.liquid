@@ -6,14 +6,14 @@
     <div class="lyss-product-description">
       {% if product.description != blank %}
         <details class="lyss-product-description__panel" open>
-          <summary>{{ section.settings.description_heading | escape }}</summary>
+          <summary style="{% render 'lyss-font-style', font_settings: section.settings, font_setting: 'description_heading_font_choice' %}">{{ section.settings.description_heading | escape }}</summary>
           <div class="lyss-product-description__content rte">{{ product.description }}</div>
         </details>
       {% endif %}
       {% if section.settings.specifications != blank %}
         <details class="lyss-product-description__panel" open>
-          <summary>{{ section.settings.specifications_heading | escape }}</summary>
-          <div class="lyss-product-description__content rte">{{ section.settings.specifications }}</div>
+          <summary style="{% render 'lyss-font-style', font_settings: section.settings, font_setting: 'specifications_heading_font_choice' %}">{{ section.settings.specifications_heading | escape }}</summary>
+          <div class="lyss-product-description__content rte" style="{% render 'lyss-font-style', font_settings: section.settings, font_setting: 'specifications_font_choice' %}">{{ section.settings.specifications }}</div>
         </details>
       {% endif %}
     </div>
@@ -59,8 +59,11 @@
   "settings": [
     { "type": "paragraph", "content": "A descrição é editada no cadastro de cada produto. Para especificações diferentes por produto, conecte o campo abaixo a um metafield." },
     { "type": "text", "id": "description_heading", "label": "Título da descrição", "default": "Descrição do produto" },
+    {"type":"select","id":"description_heading_font_choice","label":"Fonte: Título da descrição","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
     { "type": "text", "id": "specifications_heading", "label": "Título das especificações", "default": "Especificações" },
+    {"type":"select","id":"specifications_heading_font_choice","label":"Fonte: Título das especificações","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
     { "type": "richtext", "id": "specifications", "label": "Especificações" },
+    {"type":"select","id":"specifications_font_choice","label":"Fonte: Especificações","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
     { "type": "color", "id": "background_color", "label": "Cor de fundo", "default": "#ffffff" },
     { "type": "color", "id": "text_color", "label": "Cor dos textos", "default": "#242424" },
     { "type": "select", "id": "font", "label": "Fonte", "default": "body", "options": [

@@ -8,7 +8,7 @@
     {% if page.content != blank %}
       {{ page.content }}
     {% else %}
-      {{ section.settings.content }}
+      <div style="{% render 'lyss-font-style', font_settings: section.settings, font_setting: 'content_font_choice' %}">{{ section.settings.content }}</div>
     {% endif %}
   </div>
   {% if page.handle == 'trocas-e-devolucoes' %}
@@ -151,6 +151,7 @@
       "id": "content",
       "label": "Texto da página"
     }
-  ]
+  ,
+    {"type":"select","id":"content_font_choice","label":"Fonte: Texto da página","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]}]
 }
 {% endschema %}

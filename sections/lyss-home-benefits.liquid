@@ -15,6 +15,7 @@
       "label": "Título",
       "default": "Por que escolher a Lyss Jalecos"
     },
+    {"type":"select","id":"features_heading_font_choice","label":"Fonte: Título","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
     {
       "type": "font_picker",
       "id": "features_heading_font",
@@ -38,13 +39,15 @@
       "settings": [
         { "type": "image_picker", "id": "icon", "label": "Ícone" },
         { "type": "text", "id": "title", "label": "Título", "default": "Modelagem moderna" },
+        {"type":"select","id":"title_font_choice","label":"Fonte: Título","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
         {
           "type": "textarea",
           "id": "description",
           "label": "Descrição",
           "default": "Peças que valorizam o corpo, sem o modelo tradicional."
         }
-      ]
+      ,
+        {"type":"select","id":"description_font_choice","label":"Fonte: Descrição","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]}]
     },
     {
       "type": "gallery_image",

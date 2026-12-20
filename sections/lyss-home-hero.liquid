@@ -1,22 +1,6 @@
 {% assign hero_shadow_opacity_desktop = section.settings.hero_shadow_intensity | default: 35 | divided_by: 100.0 %}
 {% assign hero_shadow_opacity_mobile = section.settings.hero_shadow_intensity_mobile | default: 100 | divided_by: 100.0 %}
 {% assign hero_mobile_fade_opacity = section.settings.hero_mobile_fade_opacity | default: 50 | divided_by: 100.0 %}
-<style>
-  @font-face {
-    font-family: "Glacial Indifference";
-    src: url('{{ "GlacialIndifference-Regular.otf" | asset_url }}') format("opentype");
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-  }
-  @font-face {
-    font-family: "Glacial Indifference";
-    src: url('{{ "GlacialIndifference-Bold.otf" | asset_url }}') format("opentype");
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
-  }
-</style>
 <div class="lyss-landing-section lyss-landing-section--hero" {% render 'lyss-button-color-vars', section: section %}>
   <div
     class="gp-page gp-design-root"
@@ -48,6 +32,7 @@
       "label": "Título",
       "default": "Estilo e atitude para quem veste a própria profissão."
     },
+    {"type":"select","id":"hero_heading_font_choice","label":"Fonte: Título","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
     {
       "type": "range",
       "id": "hero_heading_offset_desktop",
@@ -76,6 +61,7 @@
       "label": "Fonte do título",
       "options": [
         { "value": "original", "label": "Original (Open Sans)" },
+        { "value": "calibri", "label": "Calibri" },
         { "value": "glacial_regular", "label": "Glacial Indifference - Regular" },
         { "value": "glacial_bold", "label": "Glacial Indifference - Bold" },
         { "value": "body", "label": "Corpo" },
@@ -91,6 +77,7 @@
       "label": "Texto de apoio",
       "default": "Peças com modelagem moderna, feitas para quem trabalha com presença."
     },
+    {"type":"select","id":"hero_subheading_font_choice","label":"Fonte: Texto de apoio","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
     { "type": "header", "content": "Cores e alinhamento dos textos" },
     { "type": "color", "id": "hero_heading_color", "label": "Cor do título no computador" },
     { "type": "color", "id": "hero_subheading_color", "label": "Cor do texto de apoio no computador" },
@@ -204,11 +191,13 @@
       "label": "Texto do botão",
       "default": "Quero fazer meu orçamento"
     },
+    {"type":"select","id":"hero_button_label_font_choice","label":"Fonte: Texto do botão","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
     { "type": "url", "id": "hero_button_url", "label": "Link do botão" },
     { "type": "header", "content": "Link da coleção no celular" },
     { "type": "paragraph", "content": "Exibido no celular quando o botão principal estiver desativado." },
     { "type": "checkbox", "id": "show_hero_mobile_link", "label": "Mostrar link da coleção", "default": true },
     { "type": "text", "id": "hero_mobile_link_label", "label": "Texto do link", "default": "Explorar a coleção" },
+    {"type":"select","id":"hero_mobile_link_label_font_choice","label":"Fonte: Texto do link","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
     { "type": "url", "id": "hero_mobile_link_url", "label": "Destino do link" },
     { "type": "header", "content": "Cores do botão" },
     { "type": "paragraph", "content": "Deixe as cores vazias para manter a aparência atual." },

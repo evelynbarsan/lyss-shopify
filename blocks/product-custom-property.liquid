@@ -48,6 +48,7 @@
   {% if block_settings.property_heading != blank %}
     <p
       class="__heading"
+      style="{% render 'lyss-font-style', font_settings: block_settings, font_setting: 'property_heading_font' %}"
     >
       {{ block_settings.property_heading | escape }}
     </p>
@@ -56,12 +57,18 @@
   {% if block_settings.property_description != blank %}
     <p
       class="__description"
+      style="{% render 'lyss-font-style', font_settings: block_settings, font_setting: 'property_description_font' %}"
     >
       {{ block_settings.property_description | escape }}
     </p>
   {% endif %}
 
-  <div class="__field">
+  <div
+    class="__field"
+    {% if actual_input_type == 'checkbox' %}
+      style="{% render 'lyss-font-style', font_settings: block_settings, font_setting: 'checkbox_label_font' %}"
+    {% endif %}
+  >
     {% if actual_input_type == 'textarea' %}
       <div class="__input-wrapper">
         <textarea
@@ -70,6 +77,7 @@
           id="{{ element_id }}"
           name="{{ property_name }}"
           class="field__input custom-property__input"
+          style="{% render 'lyss-font-style', font_settings: block_settings, font_setting: 'placeholder_textarea_font' %}"
           placeholder="{{ block_settings.placeholder_textarea | escape }}"
           form="{{ product_form_id }}"
           maxlength="{{ block_settings.max_length }}"
@@ -101,6 +109,7 @@
           id="{{ element_id }}"
           name="{{ property_name }}"
           class="field__input"
+          style="{% render 'lyss-font-style', font_settings: block_settings, font_setting: 'placeholder_font' %}"
           placeholder="{{ block_settings.placeholder | escape }}"
           form="{{ product_form_id }}"
           maxlength="{{ block_settings.max_length }}"
@@ -224,9 +233,31 @@
       "default": "t:settings.product_custom_property.default_heading"
     },
     {
+      "type": "select",
+      "id": "property_heading_font",
+      "label": "Fonte",
+      "options": [
+        {"value": "default", "label": "Padrão"},
+        {"value": "calibri", "label": "Calibri"},
+        {"value": "glacial", "label": "Glacial Indifference"}
+      ],
+      "default": "default"
+    },
+    {
       "type": "text",
       "id": "property_description",
       "label": "t:settings.product_custom_property.description"
+    },
+    {
+      "type": "select",
+      "id": "property_description_font",
+      "label": "Fonte",
+      "options": [
+        {"value": "default", "label": "Padrão"},
+        {"value": "calibri", "label": "Calibri"},
+        {"value": "glacial", "label": "Glacial Indifference"}
+      ],
+      "default": "default"
     },
     {
       "type": "text",
@@ -273,6 +304,18 @@
       "visible_if": "{{ block.settings.input_type == \"checkbox\" }}"
     },
     {
+      "type": "select",
+      "id": "checkbox_label_font",
+      "label": "Fonte",
+      "options": [
+        {"value": "default", "label": "Padrão"},
+        {"value": "calibri", "label": "Calibri"},
+        {"value": "glacial", "label": "Glacial Indifference"}
+      ],
+      "default": "default",
+      "visible_if": "{{ block.settings.input_type == \"checkbox\" }}"
+    },
+    {
       "type": "checkbox",
       "id": "required",
       "label": "t:settings.product_custom_property.required",
@@ -286,10 +329,34 @@
       "visible_if": "{{ block.settings.input_type == \"text\" and block.settings.max_length <= 45 }}"
     },
     {
+      "type": "select",
+      "id": "placeholder_font",
+      "label": "Fonte",
+      "options": [
+        {"value": "default", "label": "Padrão"},
+        {"value": "calibri", "label": "Calibri"},
+        {"value": "glacial", "label": "Glacial Indifference"}
+      ],
+      "default": "default",
+      "visible_if": "{{ block.settings.input_type == \"text\" and block.settings.max_length <= 45 }}"
+    },
+    {
       "type": "textarea",
       "id": "placeholder_textarea",
       "label": "t:settings.product_custom_property.placeholder_text",
       "default": "t:settings.product_custom_property.default_placeholder",
+      "visible_if": "{{ block.settings.input_type == \"text\" and block.settings.max_length > 45 }}"
+    },
+    {
+      "type": "select",
+      "id": "placeholder_textarea_font",
+      "label": "Fonte",
+      "options": [
+        {"value": "default", "label": "Padrão"},
+        {"value": "calibri", "label": "Calibri"},
+        {"value": "glacial", "label": "Glacial Indifference"}
+      ],
+      "default": "default",
       "visible_if": "{{ block.settings.input_type == \"text\" and block.settings.max_length > 45 }}"
     },
     {

@@ -5,12 +5,14 @@
 {%- assign hero_button_url = section.settings.hero_button_url | default: whatsapp_url -%}
 {%- capture hero_heading_style -%}
   {%- case section.settings.hero_heading_font -%}
+    {%- when 'calibri' -%}
+      font-family: Calibri, sans-serif;
     {%- when 'glacial_regular' -%}
-      style="font-family: 'Glacial Indifference', sans-serif; font-weight: 400"
+      font-family: 'Glacial Indifference', sans-serif; font-weight: 400;
     {%- when 'glacial_bold' -%}
-      style="font-family: 'Glacial Indifference', sans-serif; font-weight: 700"
+      font-family: 'Glacial Indifference', sans-serif; font-weight: 700;
     {%- when 'body', 'heading', 'subheading', 'accent' -%}
-      style="font-family: var(--font-{{ section.settings.hero_heading_font }}--family)"
+      font-family: var(--font-{{ section.settings.hero_heading_font }}--family);
   {%- endcase -%}
 {%- endcapture -%}
 {%- liquid
@@ -53,13 +55,13 @@
             id=e_3647728_1_179002020522660889
             class="element gpc-blocos_bloco_elemento elemento_titulo gpc-e e_titulo e_3647728_1_179002020522660889 gpr1"
           >
-            <div class="conteudo elemento_titulo typography-custom-0 c e_titulo" style="z-index:7;opacity:1"><h2 class="gpr2" {{ hero_heading_style }}>{{ section.settings.hero_heading | escape }}</h2></div>
+            <div class="conteudo elemento_titulo typography-custom-0 c e_titulo" style="z-index:7;opacity:1"><h2 class="gpr2" style="{{ hero_heading_style }}{% render 'lyss-font-style', font_settings: section.settings, font_setting: 'hero_heading_font_choice' %}">{{ section.settings.hero_heading | escape }}</h2></div>
           </div>
           <div
             id=e_3647728_1_179002315894121373
             class="element gpc-blocos_bloco_elemento elemento_titulo gpc-e e_titulo e_3647728_1_179002315894121373 gpr3"
           >
-            <div class="conteudo elemento_titulo typography-custom-0 c e_titulo" style="z-index:7;opacity:1"><h2>{{ section.settings.hero_subheading | escape }}</h2></div>
+            <div class="conteudo elemento_titulo typography-custom-0 c e_titulo" style="z-index:7;opacity:1"><h2 style="{% render 'lyss-font-style', font_settings: section.settings, font_setting: 'hero_subheading_font_choice' %}">{{ section.settings.hero_subheading | escape }}</h2></div>
           </div>
         </div>
         {% if section.settings.show_hero_button %}
@@ -71,7 +73,7 @@
   target="_blank"
   rel="noopener noreferrer"
   href="{{ hero_button_url }}"
-><span class=gpr6>{{ section.settings.hero_button_label | escape }}</span></a></div>
+><span class=gpr6 style="{% render 'lyss-font-style', font_settings: section.settings, font_setting: 'hero_button_label_font_choice' %}">{{ section.settings.hero_button_label | escape }}</span></a></div>
         {% endif %}
         <div
           id=e_3647728_1_179064166163273302_m
@@ -90,18 +92,18 @@
     >
       <div class="center centralizar">
         <div id="e_3647728_1_179064176703267442_m" class="element gpc-e e_titulo dm">
-          <div class="conteudo elemento_titulo typography-custom-0 c e_titulo"><h2 {{ hero_heading_style }}>{{ section.settings.hero_heading | escape }}</h2></div>
+          <div class="conteudo elemento_titulo typography-custom-0 c e_titulo"><h2 style="{{ hero_heading_style }}{% render 'lyss-font-style', font_settings: section.settings, font_setting: 'hero_heading_font_choice' %}">{{ section.settings.hero_heading | escape }}</h2></div>
         </div>
         <div id="e_3647728_1_179064182164373876_m" class="element gpc-e e_titulo dm">
-          <div class="conteudo elemento_titulo typography-custom-0 c e_titulo"><h2>{{ section.settings.hero_subheading | escape }}</h2></div>
+          <div class="conteudo elemento_titulo typography-custom-0 c e_titulo"><h2 style="{% render 'lyss-font-style', font_settings: section.settings, font_setting: 'hero_subheading_font_choice' %}">{{ section.settings.hero_subheading | escape }}</h2></div>
         </div>
         {% if section.settings.show_hero_button %}
           <div id="e_3647728_1_179002317926242806_m" class="element gpc-blocos_bloco_elemento elemento_botao gpc-e e_botao dm">
-            <a class="conteudo borda_igual elemento_botao typography-button-large c e_botao" href="{{ hero_button_url }}" target="_blank" rel="noopener noreferrer"><span>{{ section.settings.hero_button_label | escape }}</span></a>
+            <a class="conteudo borda_igual elemento_botao typography-button-large c e_botao" href="{{ hero_button_url }}" target="_blank" rel="noopener noreferrer"><span style="{% render 'lyss-font-style', font_settings: section.settings, font_setting: 'hero_button_label_font_choice' %}">{{ section.settings.hero_button_label | escape }}</span></a>
           </div>
         {% elsif section.settings.show_hero_mobile_link and section.settings.hero_mobile_link_label != blank %}
           <div class="element lyss-hero-mobile-link">
-            <a href="{{ section.settings.hero_mobile_link_url | default: routes.all_products_collection_url }}">{{ section.settings.hero_mobile_link_label | escape }} <span aria-hidden="true">→</span></a>
+            <a href="{{ section.settings.hero_mobile_link_url | default: routes.all_products_collection_url }}" style="{% render 'lyss-font-style', font_settings: section.settings, font_setting: 'hero_mobile_link_label_font_choice' %}">{{ section.settings.hero_mobile_link_label | escape }} <span aria-hidden="true">→</span></a>
           </div>
         {% endif %}
       </div>

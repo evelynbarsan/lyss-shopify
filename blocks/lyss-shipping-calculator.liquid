@@ -6,7 +6,10 @@
   {{ block.shopify_attributes }}
 >
   {% if block.settings.heading != blank %}
-    <p class="lyss-shipping-calculator__heading">{{ block.settings.heading | escape }}</p>
+    <p
+      class="lyss-shipping-calculator__heading"
+      style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'heading_font' %}"
+    >{{ block.settings.heading | escape }}</p>
   {% endif %}
 
   <form class="lyss-shipping-calculator__form">
@@ -16,6 +19,7 @@
     <div class="lyss-shipping-calculator__row">
       <input
         class="lyss-shipping-calculator__input"
+        style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'placeholder_font' %}"
         id="lyss-cep-{{ block.id }}"
         name="postal_code"
         type="text"
@@ -26,7 +30,11 @@
         aria-describedby="lyss-shipping-status-{{ block.id }}"
         required
       >
-      <button class="lyss-shipping-calculator__button button" type="submit">
+      <button
+        class="lyss-shipping-calculator__button button"
+        type="submit"
+        style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'button_label_font' %}{% if block.settings.button_label_font == 'calibri' %}--button-font-family-primary: Calibri, sans-serif; --button-font-family-secondary: Calibri, sans-serif;{% elsif block.settings.button_label_font == 'glacial' %}--button-font-family-primary: 'Glacial Indifference', sans-serif; --button-font-family-secondary: 'Glacial Indifference', sans-serif;{% endif %}"
+      >
         {{ block.settings.button_label | escape }}
       </button>
     </div>
@@ -191,6 +199,17 @@
       "default": "Calcule o frete"
     },
     {
+      "type": "select",
+      "id": "heading_font",
+      "label": "Fonte",
+      "options": [
+        {"value": "default", "label": "Padrão"},
+        {"value": "calibri", "label": "Calibri"},
+        {"value": "glacial", "label": "Glacial Indifference"}
+      ],
+      "default": "default"
+    },
+    {
       "type": "text",
       "id": "label",
       "label": "Texto do campo",
@@ -203,10 +222,32 @@
       "default": "00000-000"
     },
     {
+      "type": "select",
+      "id": "placeholder_font",
+      "label": "Fonte",
+      "options": [
+        {"value": "default", "label": "Padrão"},
+        {"value": "calibri", "label": "Calibri"},
+        {"value": "glacial", "label": "Glacial Indifference"}
+      ],
+      "default": "default"
+    },
+    {
       "type": "text",
       "id": "button_label",
       "label": "Texto do botão",
       "default": "Calcular"
+    },
+    {
+      "type": "select",
+      "id": "button_label_font",
+      "label": "Fonte",
+      "options": [
+        {"value": "default", "label": "Padrão"},
+        {"value": "calibri", "label": "Calibri"},
+        {"value": "glacial", "label": "Glacial Indifference"}
+      ],
+      "default": "default"
     },
     {
       "type": "header",

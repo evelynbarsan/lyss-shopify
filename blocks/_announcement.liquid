@@ -22,6 +22,7 @@
     style="
       {% render 'typography-style', settings: block_settings, preset: 'custom' %}
       {% if block_settings.text_color != blank %}--color: {{ block_settings.text_color }}; --color-rgb: {{ block_settings.text_color.rgb }};{% endif %}
+      {% render 'lyss-font-style', font_settings: block_settings, font_setting: 'text_font' %}
       --width: 100%;
       --text-align: center;
       --line-height: 1;
@@ -55,6 +56,17 @@
       "type": "inline_richtext",
       "id": "text",
       "label": "t:settings.text",
+    },
+    {
+      "type": "select",
+      "id": "text_font",
+      "label": "Fonte",
+      "options": [
+        {"value": "default", "label": "Padrão"},
+        {"value": "calibri", "label": "Calibri"},
+        {"value": "glacial", "label": "Glacial Indifference"}
+      ],
+      "default": "default",
       "default": "t:text_defaults.shop_our_latest_arrivals"
     },
     {

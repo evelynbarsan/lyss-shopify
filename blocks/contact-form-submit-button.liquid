@@ -4,7 +4,7 @@
 <button
   type="submit"
   class="button submit-button size-style {{ block_settings.style_class }} {{ block_settings.style_class }}--{{ block.id }}"
-  style="{% render 'size-style', settings: block_settings %}"
+  style="{% render 'size-style', settings: block_settings %}{% render 'lyss-font-style', font_settings: block_settings, font_setting: 'label_font' %}{% if block_settings.label_font == 'calibri' %}--button-font-family-primary: Calibri, sans-serif; --button-font-family-secondary: Calibri, sans-serif;{% elsif block_settings.label_font == 'glacial' %}--button-font-family-primary: 'Glacial Indifference', sans-serif; --button-font-family-secondary: 'Glacial Indifference', sans-serif;{% endif %}"
   {{ block.shopify_attributes }}
 >
   {{ block_settings.label }}
@@ -26,6 +26,17 @@
       "id": "label",
       "label": "t:settings.label",
       "default": "t:text_defaults.contact_form_button_label"
+    },
+    {
+      "type": "select",
+      "id": "label_font",
+      "label": "Fonte",
+      "options": [
+        {"value": "default", "label": "Padrão"},
+        {"value": "calibri", "label": "Calibri"},
+        {"value": "glacial", "label": "Glacial Indifference"}
+      ],
+      "default": "default"
     },
     {
       "type": "select",

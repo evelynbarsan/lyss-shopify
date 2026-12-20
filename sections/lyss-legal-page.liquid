@@ -1,9 +1,9 @@
 {% if page.handle == 'trocas-e-devolucoes' or page.handle == 'privacidade-e-cookies' %}
   <div class="lyss-legal" style="{% if section.settings.background_color != blank %}--lyss-legal-background: {{ section.settings.background_color }};{% endif %}{% if section.settings.header_color != blank %}--lyss-legal-header-background: {{ section.settings.header_color }};{% endif %}{% if section.settings.text_color != blank %}--lyss-legal-text: {{ section.settings.text_color }};{% endif %}{% if section.settings.body_font != 'default' and section.settings.body_font != blank %}--lyss-legal-body-font: var(--font-{{ section.settings.body_font }}--family);{% endif %}{% if section.settings.heading_font != 'default' and section.settings.heading_font != blank %}--lyss-legal-heading-font: var(--font-{{ section.settings.heading_font }}--family);{% endif %}">
     <header class="lyss-legal__header">
-      {% if section.settings.eyebrow != blank %}<p>{{ section.settings.eyebrow | escape }}</p>{% endif %}
+      {% if section.settings.eyebrow != blank %}<p style="{% render 'lyss-font-style', font_settings: section.settings, font_setting: 'eyebrow_font_choice' %}">{{ section.settings.eyebrow | escape }}</p>{% endif %}
       <h1>{{ page.title | escape }}</h1>
-      {% if section.settings.intro != blank %}<div>{{ section.settings.intro }}</div>{% endif %}
+      {% if section.settings.intro != blank %}<div style="{% render 'lyss-font-style', font_settings: section.settings, font_setting: 'intro_font_choice' %}">{{ section.settings.intro }}</div>{% endif %}
     </header>
     <div class="lyss-legal__body rte">{{ page.content }}</div>
   </div>
@@ -64,7 +64,9 @@
   "settings": [
     { "type": "paragraph", "content": "Edite o título e o texto de cada política em Loja virtual > Páginas. Estas configurações de aparência são compartilhadas pelas duas políticas." },
     { "type": "text", "id": "eyebrow", "label": "Chamada", "default": "Informações Lyss" },
+    {"type":"select","id":"eyebrow_font_choice","label":"Fonte: Chamada","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
     { "type": "richtext", "id": "intro", "label": "Texto de apresentação" },
+    {"type":"select","id":"intro_font_choice","label":"Fonte: Texto de apresentação","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
     { "type": "color", "id": "background_color", "label": "Cor de fundo" },
     { "type": "color", "id": "header_color", "label": "Cor de fundo do título" },
     { "type": "color", "id": "text_color", "label": "Cor dos textos" },

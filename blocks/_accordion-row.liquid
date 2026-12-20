@@ -10,7 +10,10 @@
     {% endif %}
     {{ block.shopify_attributes }}
   >
-    <summary class="details__header">
+    <summary
+      class="details__header"
+      style="{% render 'lyss-font-style', font_settings: block_settings, font_setting: 'heading_font' %}"
+    >
       {% render 'icon-or-image',
         icon: block_settings.icon,
         image_upload: block_settings.image_upload,
@@ -55,6 +58,17 @@
       "id": "heading",
       "label": "t:settings.heading",
       "default": "t:text_defaults.accordion_heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_font",
+      "label": "Fonte",
+      "options": [
+        {"value": "default", "label": "Padrão"},
+        {"value": "calibri", "label": "Calibri"},
+        {"value": "glacial", "label": "Glacial Indifference"}
+      ],
+      "default": "default"
     },
     {
       "type": "checkbox",

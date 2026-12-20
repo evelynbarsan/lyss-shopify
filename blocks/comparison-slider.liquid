@@ -87,7 +87,10 @@
               style="--color: {{ block.settings.text_color }}; --color-rgb: {{ block.settings.text_color.rgb }}"
             {% endif %}
           >
-            <div class="{{ block.settings.text_preset | default: 'h6' }}">{{ block.settings.before_text }}</div>
+            <div
+              class="{{ block.settings.text_preset | default: 'h6' }}"
+              style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'before_text_font' %}"
+            >{{ block.settings.before_text }}</div>
           </div>
         {% endif %}
       </div>
@@ -122,7 +125,10 @@
               style="--color: {{ block.settings.text_color }}; --color-rgb: {{ block.settings.text_color.rgb }}"
             {% endif %}
           >
-            <div class="{{ block.settings.text_preset | default: 'h6' }}">{{ block.settings.after_text }}</div>
+            <div
+              class="{{ block.settings.text_preset | default: 'h6' }}"
+              style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'after_text_font' %}"
+            >{{ block.settings.after_text }}</div>
           </div>
         {% endif %}
       </div>
@@ -461,9 +467,33 @@
       "visible_if": "{{ block.settings.show_text }}"
     },
     {
+      "type": "select",
+      "id": "before_text_font",
+      "label": "Fonte",
+      "options": [
+        {"value": "default", "label": "Padrão"},
+        {"value": "calibri", "label": "Calibri"},
+        {"value": "glacial", "label": "Glacial Indifference"}
+      ],
+      "default": "default",
+      "visible_if": "{{ block.settings.show_text }}"
+    },
+    {
       "type": "text",
       "id": "after_text",
       "label": "t:settings.image_2",
+      "visible_if": "{{ block.settings.show_text }}"
+    },
+    {
+      "type": "select",
+      "id": "after_text_font",
+      "label": "Fonte",
+      "options": [
+        {"value": "default", "label": "Padrão"},
+        {"value": "calibri", "label": "Calibri"},
+        {"value": "glacial", "label": "Glacial Indifference"}
+      ],
+      "default": "default",
       "visible_if": "{{ block.settings.show_text }}"
     },
     {

@@ -30,7 +30,10 @@
       style="--disclosures-icon-size: calc(var(--font-{{ block.settings.disclosure_heading_preset | default: 'h5' }}--size) * 1.2); --disclosures-symbol-aspect-ratio: {{ disclosures_symbol_aspect_ratio }}; {% render 'spacing-style', settings: block.settings %}{% if block.settings.text_color != blank %} --color: {{ block.settings.text_color }}; --color-rgb: {{ block.settings.text_color.rgb }};{% endif %}{% if block.settings.divider_color != blank %} --color-border: {{ block.settings.divider_color }};{% endif %}"
     >
       {%- if block.settings.heading != blank -%}
-        <h2 class="disclosures__heading {{ block.settings.heading_preset }}">
+        <h2
+          class="disclosures__heading {{ block.settings.heading_preset }}"
+          style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'heading_font' %}"
+        >
           {{ block.settings.heading | escape }}
         </h2>
       {%- endif -%}
@@ -446,6 +449,17 @@
       "id": "heading",
       "label": "t:settings.heading",
       "default": "t:text_defaults.disclosures"
+    },
+    {
+      "type": "select",
+      "id": "heading_font",
+      "label": "Fonte",
+      "options": [
+        {"value": "default", "label": "Padrão"},
+        {"value": "calibri", "label": "Calibri"},
+        {"value": "glacial", "label": "Glacial Indifference"}
+      ],
+      "default": "default"
     },
     {
       "type": "select",

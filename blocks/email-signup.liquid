@@ -19,7 +19,7 @@
   {% if block_settings.heading != blank %}
     <div
       class="email-signup__heading {{ block_settings.heading_preset }}"
-      style="{% if block_settings.heading_text_color != blank %}--color: {{ block_settings.heading_text_color }}; --color-rgb: {{ block_settings.heading_text_color.rgb }};{% endif %}"
+      style="{% if block_settings.heading_text_color != blank %}--color: {{ block_settings.heading_text_color }}; --color-rgb: {{ block_settings.heading_text_color.rgb }};{% endif %}{% render 'lyss-font-style', font_settings: block_settings, font_setting: 'heading_font' %}"
     >
       {{ block_settings.heading | escape }}
     </div>
@@ -76,6 +76,16 @@
       >
       <button
         class="email-signup__button {% if block_settings.integrated_button or block_settings.border_style == 'underline' %}email-signup__button--integrated{% endif %} email-signup__button--{{ block_settings.display_type }} {{ block_settings.button_type_preset }} {{ block_settings.style_class }} {{ block_settings.style_class }}--{{ block.id }}"
+        style="
+          {% render 'lyss-font-style', font_settings: block_settings, font_setting: 'label_font' %}
+          {% if block_settings.label_font == 'calibri' %}
+            --button-font-family-primary: Calibri, sans-serif;
+            --button-font-family-secondary: Calibri, sans-serif;
+          {% elsif block_settings.label_font == 'glacial' %}
+            --button-font-family-primary: 'Glacial Indifference', sans-serif;
+            --button-font-family-secondary: 'Glacial Indifference', sans-serif;
+          {% endif %}
+        "
         {% if block_settings.display_type != 'text' %}
           aria-label="{{ 'actions.sign_up' | t }}"
         {% endif %}
@@ -463,6 +473,17 @@
       "label": "t:settings.text"
     },
     {
+      "type": "select",
+      "id": "heading_font",
+      "label": "Fonte",
+      "options": [
+        {"value": "default", "label": "Padrão"},
+        {"value": "calibri", "label": "Calibri"},
+        {"value": "glacial", "label": "Glacial Indifference"}
+      ],
+      "default": "default"
+    },
+    {
       "type": "color",
       "id": "heading_text_color",
       "label": "t:settings.color"
@@ -720,6 +741,18 @@
       "id": "label",
       "label": "t:settings.label",
       "default": "t:text_defaults.sign_up",
+      "visible_if": "{{ block.settings.display_type == \"text\" }}"
+    },
+    {
+      "type": "select",
+      "id": "label_font",
+      "label": "Fonte",
+      "options": [
+        {"value": "default", "label": "Padrão"},
+        {"value": "calibri", "label": "Calibri"},
+        {"value": "glacial", "label": "Glacial Indifference"}
+      ],
+      "default": "default",
       "visible_if": "{{ block.settings.display_type == \"text\" }}"
     },
     {

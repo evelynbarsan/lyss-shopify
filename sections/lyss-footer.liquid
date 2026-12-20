@@ -55,24 +55,24 @@
           %}
           {% if show_pages %}
             <nav class="lyss-footer__column{% if block.settings.font != 'default' and block.settings.font != blank %} lyss-footer__column--custom-font{% endif %}" style="{{ block_style | strip }}" aria-label="{{ block.settings.heading | escape }}" {{ block.shopify_attributes }}>
-              <h2>{{ block.settings.heading | escape }}</h2>
+              <h2 style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'heading_font_choice' %}">{{ block.settings.heading | escape }}</h2>
               {% if block.settings.show_about %}
                 {% if about_url != blank %}
-                  <a href="{{ about_url }}">{{ block.settings.about_label | escape }}</a>
+                  <a href="{{ about_url }}" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'about_label_font_choice' %}">{{ block.settings.about_label | escape }}</a>
                 {% elsif request.design_mode %}
                   <span>Selecione a página Sobre nós.</span>
                 {% endif %}
               {% endif %}
               {% if block.settings.show_policy %}
                 {% if policy_url != blank %}
-                  <a href="{{ policy_url }}">{{ block.settings.policy_label | escape }}</a>
+                  <a href="{{ policy_url }}" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'policy_label_font_choice' %}">{{ block.settings.policy_label | escape }}</a>
                 {% elsif request.design_mode %}
                   <span>Selecione a página de trocas e devoluções.</span>
                 {% endif %}
               {% endif %}
               {% if block.settings.show_privacy %}
                 {% if privacy_url != blank %}
-                  <a href="{{ privacy_url }}">{{ block.settings.privacy_label | escape }}</a>
+                  <a href="{{ privacy_url }}" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'privacy_label_font_choice' %}">{{ block.settings.privacy_label | escape }}</a>
                 {% elsif request.design_mode %}
                   <span>Publique ou selecione a página de privacidade e cookies.</span>
                 {% endif %}
@@ -81,7 +81,7 @@
           {% endif %}
         {% when 'social' %}
           <div class="lyss-footer__column{% if block.settings.font != 'default' and block.settings.font != blank %} lyss-footer__column--custom-font{% endif %}" style="{{ block_style | strip }}" {{ block.shopify_attributes }}>
-            <h2>{{ block.settings.heading | escape }}</h2>
+            <h2 style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'heading_font_choice' %}">{{ block.settings.heading | escape }}</h2>
             {% capture social_links %}
               {% if block.settings.show_instagram %}
                 {% if block.settings.instagram_url != blank %}
@@ -118,7 +118,7 @@
                 {% if show_whatsapp %}
                   <a class="lyss-footer__whatsapp" href="https://wa.me/{{ whatsapp_number | escape }}" target="_blank" rel="noopener noreferrer" aria-label="{{ block.settings.whatsapp_label | escape }}: {{ section.settings.whatsapp_number | escape }}">
                     <svg class="lyss-footer__social-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false">{% render 'icon', icon: 'whatsapp' %}</svg>
-                    <span>{{ section.settings.whatsapp_number | escape }}</span>
+                    <span style="{% render 'lyss-font-style', font_settings: section.settings, font_setting: 'whatsapp_number_font_choice' %}">{{ section.settings.whatsapp_number | escape }}</span>
                   </a>
                   {% if social_links != blank %}
                     <span class="lyss-footer__contact-divider" aria-hidden="true"></span>
@@ -132,7 +132,7 @@
           </div>
         {% when 'copyright' %}
           <div class="lyss-footer__copyright" style="{{ block_style | strip }}" {{ block.shopify_attributes }}>
-            &copy; {{ 'now' | date: '%Y' }} {{ block.settings.text | escape }}
+            &copy; {{ 'now' | date: '%Y' }} <span style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'text_font_choice' %}">{{ block.settings.text | escape }}</span>
           </div>
       {% endcase %}
     {% endfor %}
@@ -299,7 +299,8 @@
       "info": "Inclua o código do país e o DDD.",
       "default": "+55 47 98818-5859"
     }
-  ],
+  ,
+    {"type":"select","id":"whatsapp_number_font_choice","label":"Fonte: Telefone do WhatsApp","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]}],
   "blocks": [
     {
       "type": "logo",
@@ -334,14 +335,18 @@
       "limit": 1,
       "settings": [
         { "type": "text", "id": "heading", "label": "Título", "default": "Informações" },
+        {"type":"select","id":"heading_font_choice","label":"Fonte: Título","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
         { "type": "checkbox", "id": "show_about", "label": "Exibir Sobre nós", "default": false },
         { "type": "text", "id": "about_label", "label": "Texto do link Sobre nós", "default": "Sobre nós" },
+        {"type":"select","id":"about_label_font_choice","label":"Fonte: Texto do link Sobre nós","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
         { "type": "url", "id": "about_link", "label": "Página Sobre nós" },
         { "type": "checkbox", "id": "show_policy", "label": "Exibir trocas e devoluções", "default": true },
         { "type": "text", "id": "policy_label", "label": "Texto do link de trocas", "default": "Trocas e devoluções" },
+        {"type":"select","id":"policy_label_font_choice","label":"Fonte: Texto do link de trocas","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
         { "type": "url", "id": "policy_link", "label": "Página de trocas e devoluções" },
         { "type": "checkbox", "id": "show_privacy", "label": "Exibir privacidade e cookies", "default": true },
         { "type": "text", "id": "privacy_label", "label": "Texto do link de privacidade", "default": "Privacidade e cookies" },
+        {"type":"select","id":"privacy_label_font_choice","label":"Fonte: Texto do link de privacidade","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
         { "type": "url", "id": "privacy_link", "label": "Página de privacidade e cookies" },
         { "type": "paragraph", "content": "Crie as páginas no admin da Shopify e selecione seus links aqui. A política da loja será usada se não houver uma página selecionada." },
         { "type": "color", "id": "text_color", "label": "Cor dos textos" },
@@ -354,6 +359,7 @@
       "limit": 1,
       "settings": [
         { "type": "text", "id": "heading", "label": "Título", "default": "Fale com a gente" },
+        {"type":"select","id":"heading_font_choice","label":"Fonte: Título","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
         { "type": "checkbox", "id": "show_whatsapp", "label": "Exibir WhatsApp", "default": true },
         { "type": "text", "id": "whatsapp_label", "label": "Rótulo acessível do WhatsApp", "default": "WhatsApp" },
         { "type": "checkbox", "id": "show_instagram", "label": "Exibir Instagram", "default": true },
@@ -372,6 +378,7 @@
       "limit": 1,
       "settings": [
         { "type": "text", "id": "text", "label": "Texto após o ano", "default": "Lyss Jalecos. Todos os direitos reservados." },
+        {"type":"select","id":"text_font_choice","label":"Fonte: Texto após o ano","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
         { "type": "color", "id": "text_color", "label": "Cor do texto" },
         { "type": "select", "id": "font", "label": "Fonte", "default": "default", "options": [{"value":"default","label":"Padrão"},{"value":"body","label":"Corpo"},{"value":"heading","label":"Título"},{"value":"subheading","label":"Subtítulo"},{"value":"accent","label":"Destaque"}] }
       ]

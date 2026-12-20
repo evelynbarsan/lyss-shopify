@@ -14,13 +14,13 @@
           id=e_3647728_1_179003157066592445
           class="element gpc-blocos_bloco_elemento elemento_titulo gp-group-mubukvl5fehoto gp-group-mubukvl5tdv0tg gpc-e e_titulo e_3647728_1_179003157066592445 gpr115"
         >
-          <div class="conteudo elemento_titulo typography-headings-h2 c e_titulo gpr116"><h2 style="color:var(--g-color-base);{% if section.settings.cta_heading_font != blank %}font-family:{{ section.settings.cta_heading_font.family }}, {{ section.settings.cta_heading_font.fallback_families }};font-style:{{ section.settings.cta_heading_font.style }};font-weight:{{ section.settings.cta_heading_font.weight }}{% endif %}">{{ section.settings.cta_heading | escape }}</h2></div>
+          <div class="conteudo elemento_titulo typography-headings-h2 c e_titulo gpr116"><h2 style="color:var(--g-color-base);{% if section.settings.cta_heading_font != blank %}font-family:{{ section.settings.cta_heading_font.family }}, {{ section.settings.cta_heading_font.fallback_families }};font-style:{{ section.settings.cta_heading_font.style }};font-weight:{{ section.settings.cta_heading_font.weight }}{% endif %};{% render 'lyss-font-style', font_settings: section.settings, font_setting: 'cta_heading_font_choice' %}">{{ section.settings.cta_heading | escape }}</h2></div>
         </div>
         <div
           id=e_3647728_1_179003161398496637
           class="element gpc-blocos_bloco_elemento elemento_titulo gp-group-mubult0gnt5yn7 gp-group-mubult0ggprpnz gp-group-mubult0gc751ku gp-group-mubult0gtzpuo1 gp-group-mubult0gln47ug gpc-e e_titulo e_3647728_1_179003161398496637 gpr117"
         >
-          <div class="conteudo elemento_titulo typography-headings-h2 c e_titulo gpr118"><h2 style=color:var(--g-color-base)>{{ section.settings.cta_body | escape }}</h2></div>
+          <div class="conteudo elemento_titulo typography-headings-h2 c e_titulo gpr118"><h2 style="color:var(--g-color-base);{% render 'lyss-font-style', font_settings: section.settings, font_setting: 'cta_body_font_choice' %}">{{ section.settings.cta_body | escape }}</h2></div>
         </div>
         {% if section.settings.show_cta_button %}
         <div
@@ -31,7 +31,7 @@
   target="_blank"
   rel="noopener noreferrer"
   href="{{ cta_button_url }}"
-><span class=gpr121>{{ section.settings.cta_button_label | escape }}</span></a></div>
+><span class=gpr121 style="{% render 'lyss-font-style', font_settings: section.settings, font_setting: 'cta_button_label_font_choice' %}">{{ section.settings.cta_button_label | escape }}</span></a></div>
         {% endif %}
         <div
           id=e_3647728_1_179064061367800696

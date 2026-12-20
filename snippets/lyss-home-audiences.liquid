@@ -22,7 +22,7 @@
           id=e_3647728_1_179063654416667878
           class="element gpc-blocos_bloco_elemento elemento_titulo gpc-e e_titulo e_3647728_1_179063654416667878 gpr35"
         >
-          <div class="conteudo elemento_titulo typography-custom-0 c e_titulo gpr36"><h2 style="color:var(--g-color-secondary);{% if section.settings.audience_heading_font != blank %}font-family:{{ section.settings.audience_heading_font.family }}, {{ section.settings.audience_heading_font.fallback_families }};font-style:{{ section.settings.audience_heading_font.style }};font-weight:{{ section.settings.audience_heading_font.weight }}{% endif %}">{{ section.settings.audience_heading | escape }}</h2></div>
+          <div class="conteudo elemento_titulo typography-custom-0 c e_titulo gpr36"><h2 style="color:var(--g-color-secondary);{% if section.settings.audience_heading_font != blank %}font-family:{{ section.settings.audience_heading_font.family }}, {{ section.settings.audience_heading_font.fallback_families }};font-style:{{ section.settings.audience_heading_font.style }};font-weight:{{ section.settings.audience_heading_font.weight }}{% endif %};{% render 'lyss-font-style', font_settings: section.settings, font_setting: 'audience_heading_font_choice' %}">{{ section.settings.audience_heading | escape }}</h2></div>
         </div>
         {% for block in audience_items %}
           {% case forloop.index %}
@@ -48,7 +48,7 @@
             class="element gpc-blocos_bloco_elemento elemento_titulo gpc-e e_titulo {{ item_id }} {{ item_outer_class }}"
             {{ block.shopify_attributes }}
           >
-            <div class="conteudo elemento_titulo typography-custom-0 c e_titulo {{ item_inner_class }}"><h2 style=color:var(--g-color-neutral-dark)>{{ block.settings.title | escape }}</h2></div>
+            <div class="conteudo elemento_titulo typography-custom-0 c e_titulo {{ item_inner_class }}"><h2 style="color:var(--g-color-neutral-dark);{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'title_font_choice' %}">{{ block.settings.title | escape }}</h2></div>
           </div>
         {% endfor %}
         <div
@@ -91,7 +91,7 @@
         ><a
   class="conteudo borda_igual elemento_botao typography-button-large c e_botao link_externo botao_conversao gpr54"
   href="{{ audience_button_url }}"
-><span class=gpr55>{{ section.settings.audience_button_label | escape }}</span></a></div>
+><span class=gpr55 style="{% render 'lyss-font-style', font_settings: section.settings, font_setting: 'audience_button_label_font_choice' %}">{{ section.settings.audience_button_label | escape }}</span></a></div>
         {% endif %}
         <div
           id=e_3647728_1_179064105953489017

@@ -23,7 +23,10 @@
   style="{% render 'spacing-style', settings: block_settings %}"
   {{ block.shopify_attributes }}
 >
-  <h1 class="{{ block_settings.type_preset | default: 'h2' }}">
+  <h1
+    class="{{ block_settings.type_preset | default: 'h2' }}"
+    style="{% render 'lyss-font-style', font_settings: block_settings, font_setting: 'title_font' %}"
+  >
     {%- if cart.empty? or force_empty -%}
       {{ 'content.your_cart_is_empty' | t }}
     {%- else -%}
@@ -76,6 +79,17 @@
       "type": "inline_richtext",
       "id": "title",
       "label": "t:settings.cart_title",
+    },
+    {
+      "type": "select",
+      "id": "title_font",
+      "label": "Fonte",
+      "options": [
+        {"value": "default", "label": "Padrão"},
+        {"value": "calibri", "label": "Calibri"},
+        {"value": "glacial", "label": "Glacial Indifference"}
+      ],
+      "default": "default",
       "default": "t:text_defaults.cart"
     },
     {

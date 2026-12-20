@@ -42,7 +42,7 @@
 
   <div class="lyss-catalog-hero__overlay" aria-hidden="true"></div>
   <div class="lyss-catalog-hero__content">
-    <h1 id="CatalogHeroHeading-{{ section.id }}">{{ heading | escape }}</h1>
+    <h1 id="CatalogHeroHeading-{{ section.id }}"{% if collection.handle == 'all' %} style="{% render 'lyss-font-style', font_settings: section.settings, font_setting: 'heading_font_choice' %}"{% endif %}>{{ heading | escape }}</h1>
     {% if collection.handle != 'all' and collection.description != blank %}
       <div class="lyss-catalog-hero__description">
         {{ collection.description }}
@@ -109,6 +109,7 @@
       "info": "Texto sobreposto à imagem do banner.",
       "default": "Produtos"
     },
+    {"type":"select","id":"heading_font_choice","label":"Fonte: Título","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
     { "type": "color", "id": "text_color", "label": "Cor do texto" },
     { "type": "color", "id": "overlay_color", "label": "Cor sobre a imagem", "alpha": true },
     { "type": "select", "id": "font", "label": "Fonte do texto", "default": "default", "options": [

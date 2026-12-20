@@ -246,6 +246,17 @@
       "visible_if": "{{ block.settings.read_only != true }}"
     },
     {
+      "type": "select",
+      "id": "text_font",
+      "label": "Fonte",
+      "options": [
+        {"value": "default", "label": "Padrão"},
+        {"value": "calibri", "label": "Calibri"},
+        {"value": "glacial", "label": "Glacial Indifference"}
+      ],
+      "default": "default"
+    },
+    {
       "type": "checkbox",
       "id": "read_only",
       "label": "t:settings.read_only",

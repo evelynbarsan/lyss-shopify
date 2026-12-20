@@ -11,11 +11,11 @@
         {% when 'intro' %}
           <section class="lyss-about__intro lyss-about__inset" style="{{ block_style | strip }}" {{ block.shopify_attributes }}>
             <div class="lyss-about__intro-copy">
-              {% if block.settings.eyebrow != blank %}<p class="lyss-about__eyebrow">{{ block.settings.eyebrow | escape }}</p>{% endif %}
-              <h1>{{ block.settings.heading | escape }}</h1>
-              {% if block.settings.text != blank %}<div class="lyss-about__lead">{{ block.settings.text }}</div>{% endif %}
+              {% if block.settings.eyebrow != blank %}<p class="lyss-about__eyebrow" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'eyebrow_font_choice' %}">{{ block.settings.eyebrow | escape }}</p>{% endif %}
+              <h1 style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'heading_font_choice' %}">{{ block.settings.heading | escape }}</h1>
+              {% if block.settings.text != blank %}<div class="lyss-about__lead" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'text_font_choice' %}">{{ block.settings.text }}</div>{% endif %}
               {% if block.settings.link_label != blank and block.settings.link != blank %}
-                <a class="lyss-about__text-link" href="{{ block.settings.link }}">{{ block.settings.link_label | escape }} <span aria-hidden="true">↗</span></a>
+                <a class="lyss-about__text-link" href="{{ block.settings.link }}" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'link_label_font_choice' %}">{{ block.settings.link_label | escape }} <span aria-hidden="true">↗</span></a>
               {% endif %}
             </div>
             <div class="lyss-about__image">
@@ -29,8 +29,8 @@
         {% when 'story' %}
           <section class="lyss-about__story lyss-about__inset" style="{{ block_style | strip }}" {{ block.shopify_attributes }}>
             <div>
-              {% if block.settings.eyebrow != blank %}<p class="lyss-about__eyebrow">{{ block.settings.eyebrow | escape }}</p>{% endif %}
-              <h2>{{ block.settings.heading | escape }}</h2>
+              {% if block.settings.eyebrow != blank %}<p class="lyss-about__eyebrow" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'eyebrow_font_choice' %}">{{ block.settings.eyebrow | escape }}</p>{% endif %}
+              <h2 style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'heading_font_choice' %}">{{ block.settings.heading | escape }}</h2>
               <div class="lyss-about__story-image">
                 {% if block.settings.image != blank %}
                   {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '375, 550, 750, 900' }}
@@ -41,7 +41,7 @@
             </div>
             <div class="lyss-about__story-copy rte">
               {% if block.settings.text != blank %}
-                {{ block.settings.text }}
+                <div style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'text_font_choice' %}">{{ block.settings.text }}</div>
               {% else %}
                 {{ page.content }}
               {% endif %}
@@ -49,30 +49,30 @@
           </section>
         {% when 'purpose' %}
           <section class="lyss-about__purpose" style="{{ block_style | strip }}" {{ block.shopify_attributes }}>
-            {% if block.settings.eyebrow != blank %}<p class="lyss-about__eyebrow">{{ block.settings.eyebrow | escape }}</p>{% endif %}
-            <h2>{{ block.settings.heading | escape }}</h2>
-            {% if block.settings.text != blank %}<div>{{ block.settings.text }}</div>{% endif %}
+            {% if block.settings.eyebrow != blank %}<p class="lyss-about__eyebrow" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'eyebrow_font_choice' %}">{{ block.settings.eyebrow | escape }}</p>{% endif %}
+            <h2 style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'heading_font_choice' %}">{{ block.settings.heading | escape }}</h2>
+            {% if block.settings.text != blank %}<div style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'text_font_choice' %}">{{ block.settings.text }}</div>{% endif %}
           </section>
         {% when 'values' %}
           <section class="lyss-about__values lyss-about__inset" style="{{ block_style | strip }}" {{ block.shopify_attributes }}>
-            {% if block.settings.eyebrow != blank %}<p class="lyss-about__eyebrow">{{ block.settings.eyebrow | escape }}</p>{% endif %}
-            <h2>{{ block.settings.heading | escape }}</h2>
+            {% if block.settings.eyebrow != blank %}<p class="lyss-about__eyebrow" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'eyebrow_font_choice' %}">{{ block.settings.eyebrow | escape }}</p>{% endif %}
+            <h2 style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'heading_font_choice' %}">{{ block.settings.heading | escape }}</h2>
             <div class="lyss-about__value-grid">
-              {% if block.settings.value_1 != blank %}<div>{{ block.settings.value_1 | escape }}</div>{% endif %}
-              {% if block.settings.value_2 != blank %}<div>{{ block.settings.value_2 | escape }}</div>{% endif %}
-              {% if block.settings.value_3 != blank %}<div>{{ block.settings.value_3 | escape }}</div>{% endif %}
-              {% if block.settings.value_4 != blank %}<div>{{ block.settings.value_4 | escape }}</div>{% endif %}
+              {% if block.settings.value_1 != blank %}<div style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'value_1_font_choice' %}">{{ block.settings.value_1 | escape }}</div>{% endif %}
+              {% if block.settings.value_2 != blank %}<div style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'value_2_font_choice' %}">{{ block.settings.value_2 | escape }}</div>{% endif %}
+              {% if block.settings.value_3 != blank %}<div style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'value_3_font_choice' %}">{{ block.settings.value_3 | escape }}</div>{% endif %}
+              {% if block.settings.value_4 != blank %}<div style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'value_4_font_choice' %}">{{ block.settings.value_4 | escape }}</div>{% endif %}
             </div>
           </section>
         {% when 'invitation' %}
           <section class="lyss-about__invitation lyss-about__inset" style="{{ block_style | strip }}" {{ block.shopify_attributes }}>
             <div>
-              {% if block.settings.eyebrow != blank %}<p class="lyss-about__eyebrow">{{ block.settings.eyebrow | escape }}</p>{% endif %}
-              <h2>{{ block.settings.heading | escape }}</h2>
-              {% if block.settings.text != blank %}<div class="lyss-about__invitation-text">{{ block.settings.text }}</div>{% endif %}
+              {% if block.settings.eyebrow != blank %}<p class="lyss-about__eyebrow" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'eyebrow_font_choice' %}">{{ block.settings.eyebrow | escape }}</p>{% endif %}
+              <h2 style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'heading_font_choice' %}">{{ block.settings.heading | escape }}</h2>
+              {% if block.settings.text != blank %}<div class="lyss-about__invitation-text" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'text_font_choice' %}">{{ block.settings.text }}</div>{% endif %}
             </div>
             {% if block.settings.link_label != blank and block.settings.link != blank %}
-              <a class="lyss-about__button" href="{{ block.settings.link }}">{{ block.settings.link_label | escape }} <span aria-hidden="true">↗</span></a>
+              <a class="lyss-about__button" href="{{ block.settings.link }}" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'link_label_font_choice' %}">{{ block.settings.link_label | escape }} <span aria-hidden="true">↗</span></a>
             {% endif %}
           </section>
       {% endcase %}
@@ -281,10 +281,14 @@
       "limit": 1,
       "settings": [
         { "type": "text", "id": "eyebrow", "label": "Chamada", "default": "O universo Lyss" },
+        {"type":"select","id":"eyebrow_font_choice","label":"Fonte: Chamada","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
         { "type": "text", "id": "heading", "label": "Título", "default": "Estilo para acompanhar sua história." },
+        {"type":"select","id":"heading_font_choice","label":"Fonte: Título","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
         { "type": "richtext", "id": "text", "label": "Texto", "default": "<p>Peças pensadas para unir personalidade e elegância em cada momento da sua jornada.</p>" },
+        {"type":"select","id":"text_font_choice","label":"Fonte: Texto","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
         { "type": "image_picker", "id": "image", "label": "Imagem" },
         { "type": "text", "id": "link_label", "label": "Texto do link", "default": "Conheça a coleção" },
+        {"type":"select","id":"link_label_font_choice","label":"Fonte: Texto do link","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
         { "type": "url", "id": "link", "label": "Destino do link", "default": "/collections/all" },
         { "type": "color", "id": "background_color", "label": "Cor de fundo" },
         { "type": "color", "id": "text_color", "label": "Cor dos textos" },
@@ -298,8 +302,11 @@
       "limit": 1,
       "settings": [
         { "type": "text", "id": "eyebrow", "label": "Chamada", "default": "Nossa história" },
+        {"type":"select","id":"eyebrow_font_choice","label":"Fonte: Chamada","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
         { "type": "text", "id": "heading", "label": "Título", "default": "Feita para quem cuida." },
+        {"type":"select","id":"heading_font_choice","label":"Fonte: Título","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
         { "type": "richtext", "id": "text", "label": "Texto da história" },
+        {"type":"select","id":"text_font_choice","label":"Fonte: Texto","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
         { "type": "image_picker", "id": "image", "label": "Imagem da história", "info": "Se estiver vazia, usa uma foto de detalhe da Lyss." },
         { "type": "color", "id": "background_color", "label": "Cor de fundo" },
         { "type": "color", "id": "text_color", "label": "Cor dos textos" },
@@ -312,8 +319,11 @@
       "name": "Destaque",
       "settings": [
         { "type": "text", "id": "eyebrow", "label": "Chamada", "default": "O que nos inspira" },
+        {"type":"select","id":"eyebrow_font_choice","label":"Fonte: Chamada","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
         { "type": "text", "id": "heading", "label": "Título", "default": "Vista sua essência." },
+        {"type":"select","id":"heading_font_choice","label":"Fonte: Título","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
         { "type": "richtext", "id": "text", "label": "Texto", "default": "<p>Para jornadas cheias de significado, peças que acompanham você com estilo e personalidade.</p>" },
+        {"type":"select","id":"text_font_choice","label":"Fonte: Texto","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
         { "type": "color", "id": "background_color", "label": "Cor de fundo" },
         { "type": "color", "id": "text_color", "label": "Cor dos textos" },
         { "type": "select", "id": "body_font", "label": "Fonte dos textos", "default": "default", "options": [{"value":"default","label":"Padrão"},{"value":"body","label":"Corpo"},{"value":"heading","label":"Título"},{"value":"subheading","label":"Subtítulo"},{"value":"accent","label":"Destaque"}] },
@@ -325,11 +335,17 @@
       "name": "Valores",
       "settings": [
         { "type": "text", "id": "eyebrow", "label": "Chamada", "default": "Nossa essência" },
+        {"type":"select","id":"eyebrow_font_choice","label":"Fonte: Chamada","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
         { "type": "text", "id": "heading", "label": "Título", "default": "O que nos inspira todos os dias." },
+        {"type":"select","id":"heading_font_choice","label":"Fonte: Título","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
         { "type": "text", "id": "value_1", "label": "Valor 1", "default": "Cuidado" },
+        {"type":"select","id":"value_1_font_choice","label":"Fonte: Valor 1","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
         { "type": "text", "id": "value_2", "label": "Valor 2", "default": "Personalidade" },
+        {"type":"select","id":"value_2_font_choice","label":"Fonte: Valor 2","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
         { "type": "text", "id": "value_3", "label": "Valor 3", "default": "Elegância" },
+        {"type":"select","id":"value_3_font_choice","label":"Fonte: Valor 3","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
         { "type": "text", "id": "value_4", "label": "Valor 4", "default": "Confiança" },
+        {"type":"select","id":"value_4_font_choice","label":"Fonte: Valor 4","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
         { "type": "color", "id": "background_color", "label": "Cor de fundo" },
         { "type": "color", "id": "text_color", "label": "Cor dos textos" },
         { "type": "select", "id": "body_font", "label": "Fonte dos textos", "default": "default", "options": [{"value":"default","label":"Padrão"},{"value":"body","label":"Corpo"},{"value":"heading","label":"Título"},{"value":"subheading","label":"Subtítulo"},{"value":"accent","label":"Destaque"}] },
@@ -341,9 +357,13 @@
       "name": "Convite",
       "settings": [
         { "type": "text", "id": "eyebrow", "label": "Chamada", "default": "Essa história também é sua" },
+        {"type":"select","id":"eyebrow_font_choice","label":"Fonte: Chamada","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
         { "type": "text", "id": "heading", "label": "Título", "default": "Vamos continuar juntas?" },
+        {"type":"select","id":"heading_font_choice","label":"Fonte: Título","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
         { "type": "richtext", "id": "text", "label": "Texto de apoio" },
+        {"type":"select","id":"text_font_choice","label":"Fonte: Texto","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
         { "type": "text", "id": "link_label", "label": "Texto do botão", "default": "Explore a coleção" },
+        {"type":"select","id":"link_label_font_choice","label":"Fonte: Texto do link","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
         { "type": "url", "id": "link", "label": "Destino do botão", "default": "/collections/all" },
         { "type": "color", "id": "background_color", "label": "Cor de fundo" },
         { "type": "color", "id": "text_color", "label": "Cor dos textos" },
