@@ -131,21 +131,6 @@
                   </span>
                 {% endif %}
               {% endif %}
-              {% if block.settings.show_email and block.settings.email_address != blank %}
-                <a class="lyss-footer__social-link" href="mailto:{{ block.settings.email_address | escape }}" aria-label="{{ block.settings.email_label | escape }}: {{ block.settings.email_address | escape }}">
-                  <svg class="lyss-footer__social-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
-                    <rect x="2" y="4" width="16" height="12" rx="2" stroke-width="1.5" />
-                    <path d="m3 6 7 5 7-5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </a>
-              {% elsif block.settings.show_email and request.design_mode %}
-                <span class="lyss-footer__social-link lyss-footer__social-link--unset" role="img" aria-label="Adicione o endereço de e-mail">
-                  <svg class="lyss-footer__social-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
-                    <rect x="2" y="4" width="16" height="12" rx="2" stroke-width="1.5" />
-                    <path d="m3 6 7 5 7-5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </span>
-              {% endif %}
               {% if block.settings.show_google %}
                 {% capture google_icon %}
                   <svg class="lyss-footer__social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
@@ -171,6 +156,13 @@
                   <a class="lyss-footer__whatsapp" href="https://wa.me/{{ whatsapp_number | escape }}" target="_blank" rel="noopener noreferrer" aria-label="{{ block.settings.whatsapp_label | escape }}: {{ section.settings.whatsapp_number | escape }}">
                     <svg class="lyss-footer__social-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false">{% render 'icon', icon: 'whatsapp' %}</svg>
                   </a>
+                {% endif %}
+                {% if block.settings.show_email and block.settings.email_address != blank %}
+                  <a class="lyss-footer__email" href="mailto:{{ block.settings.email_address | escape }}" aria-label="{{ block.settings.email_label | escape }}: {{ block.settings.email_address | escape }}">
+                    <span style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'email_address_font_choice' %}">{{ block.settings.email_address | escape }}</span>
+                  </a>
+                {% elsif block.settings.show_email and request.design_mode %}
+                  <span class="lyss-footer__email lyss-footer__email--unset">Adicione o endereço de e-mail</span>
                 {% endif %}
                 {% if social_links != blank %}
                   <div class="lyss-footer__social-links">{{ social_links }}</div>
@@ -299,6 +291,12 @@
   .lyss-footer__email {
     width: auto;
     min-width: 0;
+    align-items: center;
+    font-size: 14.4px;
+  }
+
+  .lyss-footer__email span {
+    overflow-wrap: anywhere;
   }
 
   .lyss-footer__social-icon {
