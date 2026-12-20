@@ -43,6 +43,7 @@
 html:has(body.lyss-home),
 body.lyss-home,
 .lyss-landing-section,
+body.lyss-home :is(div, span, h2, a, img),
 .lyss-landing-section :is(div, span, h2, a, img) {
   margin: 0;
   padding: 0;
@@ -179,7 +180,7 @@ body.lyss-home a:hover,
   display: block
 }
 @media all and (max-width:500px) {
-  .gpc-e.dd {
+  .lyss-landing-section .gpc-e.dd {
     display: none
   }
   .lyss-landing-section .gpc-e.dm {
@@ -310,7 +311,7 @@ body.lyss-home ::-webkit-scrollbar-thumb:hover {
   background-color: rgba(0,0,0,0.38)
 }
 @media all and (max-width:500px) {
-  body.lyss-home {
+  html:has(body.lyss-home) {
     scrollbar-width: none
   }
   body.lyss-home::-webkit-scrollbar {
@@ -2106,10 +2107,10 @@ body.lyss-home ::-webkit-scrollbar-thumb:hover {
     box-shadow: 0px 0px 0px 15px transparent
   }
 }
-#gpc-lgpd_editar.posicionado {
+body.lyss-home #gpc-lgpd_editar.posicionado {
   transform: translateY(0)
 }
-#gpc-lgpd_editar {
+body.lyss-home #gpc-lgpd_editar {
   cursor: pointer;
   z-index: 10000;
   position: fixed;
@@ -2129,20 +2130,20 @@ body.lyss-home ::-webkit-scrollbar-thumb:hover {
   -o-transition: transform 300ms ease-in-out;
   transition: transform 300ms ease-in-out
 }
-#gpc-lgpd_editar.gpc-lgpd-cor_ffffff {
+body.lyss-home #gpc-lgpd_editar.gpc-lgpd-cor_ffffff {
   background-image: url("lyss-image-05.png")
 }
-.gpc-lgpd-cor_ffffff {
+body.lyss-home .gpc-lgpd-cor_ffffff {
   background-color: #ffffff
 }
-.gsi {
+.lyss-landing-section .gsi {
   width: 100%;
   height: 100%;
   position: relative;
   overflow: hidden;
   border-radius: inherit
 }
-.gsi .gsi_imagens {
+.lyss-landing-section .gsi .gsi_imagens {
   position: relative;
   z-index: 1;
   width: 100%;
@@ -2150,7 +2151,7 @@ body.lyss-home ::-webkit-scrollbar-thumb:hover {
   cursor: grab;
   will-change: transform,opacity
 }
-.gsi .gsi_imagens .imagem {
+.lyss-landing-section .gsi .gsi_imagens .imagem {
   float: left;
   height: 100%;
   background-position: center center;
@@ -2160,7 +2161,8 @@ body.lyss-home ::-webkit-scrollbar-thumb:hover {
   top: 0px;
   display: block
 }
-.gsi .gsi_proximo,.gsi .gsi_anterior {
+.lyss-landing-section .gsi .gsi_proximo,
+.lyss-landing-section .gsi .gsi_anterior {
   cursor: pointer;
   opacity: 0;
   filter: alpha(opacity=0);
@@ -2171,7 +2173,7 @@ body.lyss-home ::-webkit-scrollbar-thumb:hover {
   padding: 8px 4px;
   z-index: 5
 }
-.gsi .gsi_proximo {
+.lyss-landing-section .gsi .gsi_proximo {
   right: 0;
   border-radius: 6px 0 0 6px;
   -webkit-border-radius: 6px 0 0 6px;
@@ -2181,7 +2183,7 @@ body.lyss-home ::-webkit-scrollbar-thumb:hover {
   -webkit-box-sizing: content-box;
   box-sizing: content-box
 }
-.gsi .gsi_anterior {
+.lyss-landing-section .gsi .gsi_anterior {
   left: 0;
   border-radius: 0 6px 6px 0;
   -webkit-border-radius: 0 6px 6px 0;
@@ -2191,7 +2193,8 @@ body.lyss-home ::-webkit-scrollbar-thumb:hover {
   -webkit-box-sizing: content-box;
   box-sizing: content-box
 }
-.gsi .seta_proximo_2:before,.gsi .seta_anterior_2:before {
+.lyss-landing-section .gsi .seta_proximo_2:before,
+.lyss-landing-section .gsi .seta_anterior_2:before {
   content: "";
   display: block;
   width: 1em;
@@ -2204,22 +2207,23 @@ body.lyss-home ::-webkit-scrollbar-thumb:hover {
   -webkit-mask-size: contain;
   mask-size: contain
 }
-.gsi .seta_proximo_2:before {
+.lyss-landing-section .gsi .seta_proximo_2:before {
   -webkit-mask-image: url("lyss-image-06.svg");
   mask-image: url("lyss-image-06.svg")
 }
-.gsi .seta_anterior_2:before {
+.lyss-landing-section .gsi .seta_anterior_2:before {
   -webkit-mask-image: url("lyss-image-06.svg");
   mask-image: url("lyss-image-06.svg");
   -webkit-transform: scale(-1,1);
   -ms-transform: scale(-1,1);
   transform: scale(-1,1)
 }
-.gsi:hover .gsi_proximo,.gsi:hover .gsi_anterior {
+.lyss-landing-section .gsi:hover .gsi_proximo,
+.lyss-landing-section .gsi:hover .gsi_anterior {
   opacity: 1;
   filter: alpha(opacity=100)
 }
-.gsi .efeito {
+.lyss-landing-section .gsi .efeito {
   -webkit-transition: opacity ease-out 0.5s;
   -o-transition: opacity ease-out 0.5s;
   transition: opacity ease-out 0.5s
@@ -2232,26 +2236,26 @@ body.lyss-home ::-webkit-scrollbar-thumb:hover {
   src: url("lyss-font-01.woff2")format("woff2");
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD
 }
-.sf-hidden {
+.lyss-landing-section .sf-hidden {
   display: none!important
 }
 
-.gp-design-root .gsi {
+.lyss-landing-section .gp-design-root .gsi {
   white-space: normal;
 }
-.gsi.lyss-carousel-ready .gsi_imagens {
+.lyss-landing-section .gsi.lyss-carousel-ready .gsi_imagens {
   touch-action: pan-y;
   cursor: grab;
   user-select: none;
 }
-.gsi.lyss-carousel-ready .gsi_imagens.lyss-carousel-dragging {
+.lyss-landing-section .gsi.lyss-carousel-ready .gsi_imagens.lyss-carousel-dragging {
   cursor: grabbing;
 }
-.gsi.lyss-carousel-ready:focus-visible {
+.lyss-landing-section .gsi.lyss-carousel-ready:focus-visible {
   outline: 2px solid #101827;
   outline-offset: 2px;
 }
-.lyss-carousel-status {
+.lyss-landing-section .lyss-carousel-status {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -2281,7 +2285,7 @@ body.lyss-home ::-webkit-scrollbar-thumb:hover {
   object-fit: contain;
 }
 
-.gp-page .gpc-e.e_imagem .c .lyss-collection-art--mobile {
+.lyss-landing-section .gp-page .gpc-e.e_imagem .c .lyss-collection-art--mobile {
   display: none;
 }
 
@@ -2347,11 +2351,11 @@ body.lyss-home ::-webkit-scrollbar-thumb:hover {
     height: auto;
   }
 
-  .gp-page .gpc-e.e_imagem .c .lyss-collection-art--desktop {
+  .lyss-landing-section .gp-page .gpc-e.e_imagem .c .lyss-collection-art--desktop {
     display: none;
   }
 
-  .gp-page .gpc-e.e_imagem .c .lyss-collection-art--mobile {
+  .lyss-landing-section .gp-page .gpc-e.e_imagem .c .lyss-collection-art--mobile {
     display: block;
   }
 }

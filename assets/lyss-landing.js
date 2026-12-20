@@ -158,4 +158,7 @@ function initializeLyssCarousels(root = document) {
 }
 
 initializeLyssCarousels();
-document.addEventListener('shopify:section:load', (event) => initializeLyssCarousels(event.target));
+document.addEventListener('shopify:section:load', (event) => {
+  updateLyssDesktopScale();
+  initializeLyssCarousels(event.target);
+});
