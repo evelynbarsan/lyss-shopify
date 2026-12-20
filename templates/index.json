@@ -18,7 +18,7 @@
             "image": "shopify://shop_images/LP_Lyss_Jalecos_18.jpg",
             "image_crop_position": "top",
             "desktop_height": 500,
-            "mobile_height": 337
+            "mobile_height": 481
           }
         }
       },
@@ -27,12 +27,12 @@
       ],
       "settings": {
         "hero_heading": "Estilo e atitude para quem veste a própria profissão.",
-        "hero_heading_font": "glacial_regular",
+        "hero_heading_font": "body",
         "hero_subheading": "Peças com modelagem moderna, feitas para quem trabalha com presença.",
         "hero_heading_color": "#714e1f",
         "hero_subheading_color": "#ffffff",
-        "hero_heading_color_mobile": "#714E1F",
-        "hero_subheading_color_mobile": "#85795F",
+        "hero_heading_color_mobile": "#342d28",
+        "hero_subheading_color_mobile": "#342d28",
         "hero_text_alignment_desktop": "left",
         "hero_text_alignment_mobile": "center",
         "hero_text_shadow": true,
@@ -47,7 +47,7 @@
         "show_hero_button": false,
         "hero_button_label": "Quero fazer meu orçamento",
         "hero_button_url": "",
-        "show_hero_mobile_link": false,
+        "show_hero_mobile_link": true,
         "hero_mobile_link_label": "Explorar a coleção",
         "hero_mobile_link_url": "",
         "button_background": "",
@@ -459,6 +459,7 @@
       "block_order": [
         "cta_art"
       ],
+      "disabled": true,
       "settings": {
         "cta_heading": "Vista-se com estilo.",
         "cta_body": "Fale agora com a Lyss Jalecos e garanta o jaleco ou scrub da sua turma ou clínica. Condições especiais também para pedidos em atacado.",
