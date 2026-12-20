@@ -1148,8 +1148,10 @@ body {
   color: var(--lyss-nav-hover-color);
 }
 
-#header-component .lyss-mobile-nav__links a:not(:hover):not(:focus-visible) .lyss-mobile-nav__link-label {
-  color: #242424;
+/* Menu do celular: os links usam o marrom do botão "Entrar", e não a cor do menu do desktop. */
+#header-component .lyss-mobile-nav__links a:not(:hover):not(:focus-visible) .lyss-mobile-nav__link-label,
+#header-component[data-lyss-nav-color] .lyss-mobile-nav__links a:not(:hover):not(:focus-visible) .lyss-mobile-nav__link-label {
+  color: #714e1f;
 }
 
 #header-component[data-lyss-icons-color] :is(.search-action .header-actions__action, header-actions .header-actions__action:not(.account-button), .lyss-mobile-nav__toggle):not(:hover):not(:focus-visible) {
