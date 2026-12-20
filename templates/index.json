@@ -18,7 +18,7 @@
             "image": "shopify://shop_images/LP_Lyss_Jalecos_18.jpg",
             "image_crop_position": "top",
             "desktop_height": 500,
-            "mobile_height": 481
+            "mobile_height": 737
           }
         }
       },
@@ -27,12 +27,14 @@
       ],
       "settings": {
         "hero_heading": "Estilo e atitude para quem veste a própria profissão.",
+        "hero_heading_offset_desktop": 0,
+        "hero_heading_offset_mobile": 0,
         "hero_heading_font": "glacial_regular",
         "hero_subheading": "Peças com modelagem moderna, feitas para quem trabalha com presença.",
         "hero_heading_color": "#714e1f",
         "hero_subheading_color": "#ffffff",
-        "hero_heading_color_mobile": "#714E1F",
-        "hero_subheading_color_mobile": "#714E1F",
+        "hero_heading_color_mobile": "#714e1f",
+        "hero_subheading_color_mobile": "#714e1f",
         "hero_text_alignment_desktop": "left",
         "hero_text_alignment_mobile": "center",
         "hero_text_shadow": true,
@@ -60,6 +62,7 @@
       "type": "lyss-home-collection",
       "settings": {
         "collection_heading": "Conheça a coleção.",
+        "collection_heading_font": "open_sans_n4",
         "collection_subheading": "Modelos, cores e detalhes para todos os estilos.",
         "show_collection_button": true,
         "collection_button_label": "Ver todos modelos",
@@ -333,6 +336,7 @@
       ],
       "settings": {
         "audience_heading": "Feito para quem representa a profissão com estilo.",
+        "audience_heading_font": "open_sans_n4",
         "show_audience_button": false,
         "audience_button_label": "Quero ver os modelos",
         "audience_button_url": "shopify://collections/all",
@@ -443,7 +447,8 @@
         "gallery_7"
       ],
       "settings": {
-        "features_heading": "Por que escolher a Lyss Jalecos"
+        "features_heading": "Por que escolher a Lyss Jalecos",
+        "features_heading_font": "open_sans_n4"
       }
     },
     "cta": {
@@ -462,6 +467,7 @@
       "disabled": true,
       "settings": {
         "cta_heading": "Vista-se com estilo.",
+        "cta_heading_font": "open_sans_n4",
         "cta_body": "Fale agora com a Lyss Jalecos e garanta o jaleco ou scrub da sua turma ou clínica. Condições especiais também para pedidos em atacado.",
         "show_cta_button": true,
         "cta_button_label": "Quero fazer meu pedido",
