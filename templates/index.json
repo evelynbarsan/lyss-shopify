@@ -28,7 +28,7 @@
       "settings": {
         "hero_heading": "Estilo e atitude para quem veste a própria profissão.",
         "hero_heading_offset_desktop": -2,
-        "hero_heading_offset_mobile": -14,
+        "hero_heading_offset_mobile": -114,
         "hero_heading_font": "glacial_regular",
         "hero_subheading": "Peças com modelagem moderna, feitas para quem trabalha com presença.",
         "hero_heading_color": "#714e1f",
@@ -300,52 +300,6 @@
         "padding-block-end": 72
       }
     },
-    "audiences": {
-      "type": "lyss-home-audiences",
-      "blocks": {
-        "audience_1": {
-          "type": "audience_item",
-          "settings": {
-            "title": "Turmas de faculdade da área da saúde"
-          }
-        },
-        "audience_2": {
-          "type": "audience_item",
-          "settings": {
-            "title": "Clínicas médicas"
-          }
-        },
-        "audience_3": {
-          "type": "audience_item",
-          "settings": {
-            "title": "Clínicas veterinárias"
-          }
-        },
-        "audience_4": {
-          "type": "audience_item",
-          "settings": {
-            "title": "Clínicas de estética e beleza"
-          }
-        }
-      },
-      "block_order": [
-        "audience_1",
-        "audience_2",
-        "audience_3",
-        "audience_4"
-      ],
-      "settings": {
-        "audience_heading": "Feito para quem representa a profissão com estilo.",
-        "audience_heading_font": "open_sans_n4",
-        "show_audience_button": false,
-        "audience_button_label": "Quero ver os modelos",
-        "audience_button_url": "shopify://collections/all",
-        "button_background": "",
-        "button_text": "",
-        "button_hover_background": "",
-        "button_hover_text": ""
-      }
-    },
     "benefits": {
       "type": "lyss-home-benefits",
       "blocks": {
@@ -451,6 +405,52 @@
         "features_heading_font": "open_sans_n4"
       }
     },
+    "audiences": {
+      "type": "lyss-home-audiences",
+      "blocks": {
+        "audience_1": {
+          "type": "audience_item",
+          "settings": {
+            "title": "Turmas de faculdade da área da saúde"
+          }
+        },
+        "audience_2": {
+          "type": "audience_item",
+          "settings": {
+            "title": "Clínicas médicas"
+          }
+        },
+        "audience_3": {
+          "type": "audience_item",
+          "settings": {
+            "title": "Clínicas veterinárias"
+          }
+        },
+        "audience_4": {
+          "type": "audience_item",
+          "settings": {
+            "title": "Clínicas de estética e beleza"
+          }
+        }
+      },
+      "block_order": [
+        "audience_1",
+        "audience_2",
+        "audience_3",
+        "audience_4"
+      ],
+      "settings": {
+        "audience_heading": "Feito para quem representa a profissão com estilo.",
+        "audience_heading_font": "open_sans_n4",
+        "show_audience_button": false,
+        "audience_button_label": "Quero ver os modelos",
+        "audience_button_url": "shopify://collections/all",
+        "button_background": "",
+        "button_text": "",
+        "button_hover_background": "",
+        "button_hover_text": ""
+      }
+    },
     "cta": {
       "type": "lyss-home-cta",
       "blocks": {
@@ -464,7 +464,6 @@
       "block_order": [
         "cta_art"
       ],
-      "disabled": true,
       "settings": {
         "cta_heading": "Vista-se com estilo.",
         "cta_heading_font": "open_sans_n4",
@@ -483,8 +482,8 @@
     "hero",
     "collection",
     "collection_list_czCMJM",
-    "audiences",
     "benefits",
+    "audiences",
     "cta"
   ]
 }
