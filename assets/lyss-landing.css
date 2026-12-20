@@ -2745,16 +2745,8 @@ body.lyss-home .gpc-lgpd-cor_ffffff {
   #b_3647728_1_179063885209621186 > .center {
     zoom: var(--lyss-s);
     height: 682px;
-    margin-left: calc(var(--lyss-axis-left) / var(--lyss-s) - 43px);
-    margin-right: 0;
-  }
-
-  #e_3647728_1_179063893351412587 {
-    left: 431px;
-  }
-
-  #e_3647728_1_179063893351471348 {
-    left: 166px;
+    margin-left: auto;
+    margin-right: auto;
   }
 
   @media (orientation: landscape) {
