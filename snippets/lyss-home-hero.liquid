@@ -50,6 +50,7 @@
           <div
             id=e_3647728_1_179002020522660889
             class="element gpc-blocos_bloco_elemento elemento_titulo gpc-e e_titulo e_3647728_1_179002020522660889 gpr1"
+            style="transform: translateY({{ section.settings.hero_heading_offset_desktop | default: 0 }}px)"
           >
             <div class="conteudo elemento_titulo typography-custom-0 c e_titulo" style="z-index:7;opacity:1"><h2 class="gpr2" {{ hero_heading_style }}>{{ section.settings.hero_heading | escape }}</h2></div>
           </div>
@@ -83,7 +84,7 @@
     </div>
     <div id=b_3647728_1_179064158586504648 class="block gpc-b gpr24{% unless section.settings.show_hero_button %} lyss-hero--without-button{% endunless %}{% if section.settings.hero_text_shadow %} lyss-hero--text-shadow{% endif %}">
       <div class="center centralizar">
-        <div id="e_3647728_1_179064176703267442_m" class="element gpc-e e_titulo dm">
+        <div id="e_3647728_1_179064176703267442_m" class="element gpc-e e_titulo dm" style="transform: translateY({{ section.settings.hero_heading_offset_mobile | default: 0 }}px)">
           <div class="conteudo elemento_titulo typography-custom-0 c e_titulo"><h2 {{ hero_heading_style }}>{{ section.settings.hero_heading | escape }}</h2></div>
         </div>
         <div id="e_3647728_1_179064182164373876_m" class="element gpc-e e_titulo dm">

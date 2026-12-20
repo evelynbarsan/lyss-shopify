@@ -16,7 +16,7 @@
     font-display: swap;
   }
 </style>
-<div class="lyss-landing-section" {% render 'lyss-button-color-vars', section: section %}>
+<div class="lyss-landing-section lyss-landing-section--hero" {% render 'lyss-button-color-vars', section: section %}>
   <div
     class="gp-page gp-design-root"
     style="
@@ -44,6 +44,28 @@
       "id": "hero_heading",
       "label": "Título",
       "default": "Estilo e atitude para quem veste a própria profissão."
+    },
+    {
+      "type": "range",
+      "id": "hero_heading_offset_desktop",
+      "label": "Posição vertical do título no computador",
+      "info": "Valores positivos movem o título para baixo; negativos, para cima.",
+      "min": -100,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "hero_heading_offset_mobile",
+      "label": "Posição vertical do título no celular",
+      "info": "Valores positivos movem o título para baixo; negativos, para cima.",
+      "min": -100,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0
     },
     {
       "type": "select",

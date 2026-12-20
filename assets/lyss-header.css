@@ -627,6 +627,13 @@
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
   }
 
+  #header-component .lyss-mobile-nav__panel,
+  #header-component .lyss-mobile-nav__welcome h2,
+  #header-component .lyss-mobile-nav__welcome p,
+  #header-component .lyss-mobile-nav__links a {
+    color: #242424;
+  }
+
   .lyss-mobile-nav__panel::backdrop {
     background: rgba(0, 0, 0, 0.4);
   }
@@ -1139,6 +1146,10 @@ body {
 #header-component[data-lyss-nav-hover-color] .lyss-mobile-menu__link:is(:hover, :focus-visible),
 #header-component[data-lyss-nav-hover-color] .lyss-mobile-nav__links a:is(:hover, :focus-visible) .lyss-mobile-nav__link-label {
   color: var(--lyss-nav-hover-color);
+}
+
+#header-component .lyss-mobile-nav__links a:not(:hover):not(:focus-visible) .lyss-mobile-nav__link-label {
+  color: #242424;
 }
 
 #header-component[data-lyss-icons-color] :is(.search-action .header-actions__action, header-actions .header-actions__action:not(.account-button), .lyss-mobile-nav__toggle):not(:hover):not(:focus-visible) {

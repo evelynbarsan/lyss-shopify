@@ -2363,13 +2363,40 @@ a:hover {
 }
 
 @media (max-width: 500px) {
+  .lyss-landing-section--hero {
+    position: relative;
+    z-index: 1;
+    overflow: visible;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .lyss-landing-section--hero .gp-page,
+  .lyss-landing-section--hero .gp-design-root,
+  #b_3647728_1_mubnss3ffdqmds6a9e,
+  #b_3647728_1_179064158586504648 {
+    width: 100%;
+  }
+
+  #b_3647728_1_mubnss3ffdqmds6a9e {
+    height: var(--lyss-hero-height-mobile, 561px);
+    background-size: cover;
+    background-position: center var(--lyss-hero-image-vertical-mobile, 30%);
+  }
+
+  #b_3647728_1_179064158586504648 > .center {
+    width: 100%;
+    max-width: 100%;
+    padding-inline: clamp(20px, 7vw, 32px);
+  }
+
   #b_3647728_1_mubnss3ffdqmds6a9e.lyss-hero--mobile-fade::before {
     position: absolute;
     z-index: 4;
     right: 0;
     left: 0;
-    bottom: 0;
-    height: clamp(140px, 42vw, 220px);
+    bottom: -80px;
+    height: calc(clamp(140px, 42vw, 220px) + 80px);
     background: linear-gradient(
       to top,
       var(--lyss-hero-mobile-fade-color, rgba(79, 40, 21, 1)) 0%,
