@@ -2535,13 +2535,14 @@ body.lyss-home .gpc-lgpd-cor_ffffff {
 
 @media (min-width: 501px) {
   :root {
-    --lyss-desktop-content-width: min(980px, calc(100vw - 96px));
+    --lyss-desktop-content-width: var(--lyss-desktop-content-width, min(980px, calc(100vw - 96px)));
   }
 
   #b_3647728_1_179002589237243521 {
     width: var(--lyss-desktop-content-width);
     max-width: 980px;
-    margin-inline: auto;
+    margin-left: var(--lyss-desktop-content-left, 48px);
+    margin-right: 0;
   }
 
   #b_3647728_1_179002589237243521 > .center {
@@ -2580,7 +2581,8 @@ body.lyss-home .gpc-lgpd-cor_ffffff {
   [data-testid="product-list"] {
     width: var(--lyss-desktop-content-width);
     max-width: 980px;
-    margin-inline: auto;
+    margin-left: var(--lyss-desktop-content-left, 48px);
+    margin-right: 0;
   }
 
   [data-testid="product-list"] .section-resource-list__header,

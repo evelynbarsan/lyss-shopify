@@ -1,6 +1,20 @@
 function updateLyssDesktopScale() {
   const desktopScale = String(Math.min(document.documentElement.clientWidth / 980, 1));
   const mobileScale = String(Math.min(document.documentElement.clientWidth / 360, 1));
+  const scale = Number(desktopScale);
+  const headerLogo = document.querySelector('#header-component .lyss-header-logo');
+  const headerRow = document.querySelector('#header-component .header__row--top');
+
+  if (headerLogo && headerRow) {
+    const logoRect = headerLogo.getBoundingClientRect();
+    const rowRect = headerRow.getBoundingClientRect();
+    const contentLeft = logoRect.left;
+    const contentRight = rowRect.right;
+    document.documentElement.style.setProperty('--lyss-desktop-content-left', `${contentLeft / scale}px`);
+    document.documentElement.style.setProperty('--lyss-desktop-content-width', `${Math.max(320, contentRight - contentLeft) / scale}px`);
+  } else {
+    document.documentElement.style.removeProperty('--lyss-desktop-content-width');
+  }
 
   document.querySelectorAll('.lyss-landing-section').forEach((section) => {
     section.style.setProperty('--lyss-desktop-scale', desktopScale);
