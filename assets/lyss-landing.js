@@ -86,7 +86,9 @@ function updateLyssAxis() {
   root.style.setProperty('--lyss-axis-left', `${left.toFixed(2)}px`);
   root.style.setProperty('--lyss-axis-width', `${(right - left).toFixed(2)}px`);
   root.style.setProperty('--lyss-axis-w', (right - left).toFixed(2));
-  root.style.setProperty('--lyss-axis-right-gap', `${Math.max(0, root.clientWidth - right).toFixed(2)}px`);
+  // A largura útil do rodapé pode ser menor que a da janela (barra de rolagem), então mede o próprio rodapé.
+  const pageRight = (document.querySelector('.lyss-footer') || document.body).getBoundingClientRect().right;
+  root.style.setProperty('--lyss-axis-right-gap', `${Math.max(0, pageRight - right).toFixed(2)}px`);
 
   const footerLogo = document.querySelector('.lyss-footer__logo');
   if (footerLogo) root.style.setProperty('--lyss-footer-logo-inset', `${lyssLogoInsetPx(footerLogo).toFixed(2)}px`);

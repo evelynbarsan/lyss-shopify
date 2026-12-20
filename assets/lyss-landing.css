@@ -87,7 +87,6 @@ html:has(body.lyss-home) {
 }
 body.lyss-home {
   height: auto;
-  min-width: 320px;
   overflow-x: hidden;
   overflow-y: scroll
 }
@@ -2773,6 +2772,32 @@ body.lyss-home .gpc-lgpd-cor_ffffff {
     margin-left: calc(var(--lyss-axis-left) / var(--lyss-s) - 10px);
     margin-right: 0;
   }
+
+  /* O layout compacto de 770-959px não vale mais no web: restaura o layout largo dos públicos. */
+  #b_3647728_1_179002860046306606 {
+    background-size: cover;
+    background-position: 100% 100%;
+  }
+
+  #e_3647728_1_179063654416667878 { left: 10px; top: 107px; width: 517px; --gp-typo-scale: 2.55; }
+  #e_3647728_1_179063654416667878 .gpr36 { text-align: left; }
+  #e_3647728_1_179063699863265850 { left: 40px; top: 220px; width: 391px; --gp-typo-scale: 1.35; }
+  #e_3647728_1_179063703835444396 { left: 32px; top: 287px; width: 166px; --gp-typo-scale: 1.35; }
+  #e_3647728_1_179063703835444396 .gpr39 { text-align: left; }
+  #e_3647728_1_179063705798327578 { left: 249px; top: 287px; width: 194px; --gp-typo-scale: 1.35; }
+  #e_3647728_1_179063705798327578 .gpr41 { text-align: left; }
+  #e_3647728_1_179063708226686888 { left: 98px; top: 354px; width: 275px; --gp-typo-scale: 1.35; }
+  #e_3647728_1_179063708226686888 .gpr43 { text-align: left; }
+  #e_3647728_1_179063710187185546 { left: 10px; top: 206px; height: 49px; width: 451px; }
+  #e_3647728_1_179063720547544843 { left: 10px; top: 273px; height: 49px; width: 210px; }
+  #e_3647728_1_179063727478949465 { left: 230px; top: 273px; height: 49px; width: 231px; }
+  #e_3647728_1_179063731627548804 { left: 10px; top: 340px; height: 49px; width: 451px; }
+  #e_3647728_1_179063710187185546 .gpr45,
+  #e_3647728_1_179063720547544843 .gpr47,
+  #e_3647728_1_179063727478949465 .gpr50,
+  #e_3647728_1_179063731627548804 .gpr52 { opacity: 0.36; }
+  #e_3647728_1_179063725659760744 { left: 10px; top: 81px; width: 54px; }
+  #e_3647728_1_179063738534002826 { left: 10px; top: 404px; height: 60px; width: 455px; }
 
   /* Produtos em destaque: título e carrossel vão de uma borda do eixo à outra. */
   body.lyss-home [data-testid="product-list"] {
