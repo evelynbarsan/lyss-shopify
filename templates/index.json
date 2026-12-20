@@ -27,10 +27,10 @@
       ],
       "settings": {
         "hero_heading": "Estilo e atitude para quem veste a própria profissão.",
-        "hero_heading_font": "body",
+        "hero_heading_font": "glacial_bold",
         "hero_subheading": "Peças com modelagem moderna, feitas para quem trabalha com presença.",
-        "hero_heading_color": "#714E1F",
-        "hero_subheading_color": "#FFFFFF",
+        "hero_heading_color": "#9f815f",
+        "hero_subheading_color": "#fff8e9",
         "hero_heading_color_mobile": "#342d28",
         "hero_subheading_color_mobile": "#342d28",
         "hero_text_alignment_desktop": "left",
@@ -56,20 +56,6 @@
         "button_hover_text": ""
       }
     },
-    "collection": {
-      "type": "lyss-home-collection",
-      "settings": {
-        "collection_heading": "Conheça a coleção.",
-        "collection_subheading": "Modelos, cores e detalhes para todos os estilos.",
-        "show_collection_button": true,
-        "collection_button_label": "Quero ver os modelos",
-        "collection_button_url": "",
-        "button_background": "#714E1F",
-        "button_text": "{{ settings.color_palette.background }}",
-        "button_hover_background": "#7a462e",
-        "button_hover_text": "{{ settings.color_palette.color4 }}"
-      }
-    },
     "collection_list_czCMJM": {
       "type": "product-list",
       "blocks": {
@@ -93,13 +79,11 @@
             "height": "fit",
             "custom_height": 100,
             "background_media": "none",
-            "background_color": "",
             "video_position": "cover",
             "background_image_position": "cover",
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
-            "border_color": "",
             "border_radius": 0,
             "padding-block-start": 0,
             "padding-block-end": 0,
@@ -122,16 +106,11 @@
                 "letter_spacing": "normal",
                 "case": "none",
                 "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
-              },
-              "blocks": {}
+              }
             }
           },
           "block_order": [
@@ -259,11 +238,26 @@
                     "padding-inline-end": 0
                   },
                   "blocks": {}
+                },
+                "swatches_Fhf4Yz": {
+                  "type": "swatches",
+                  "name": "t:names.swatches",
+                  "settings": {
+                    "product_swatches_alignment": "flex-end",
+                    "product_swatches_alignment_mobile": "flex-end",
+                    "hide_padding": false,
+                    "product_swatches_padding_top": 0,
+                    "product_swatches_padding_bottom": 0,
+                    "product_swatches_padding_left": 0,
+                    "product_swatches_padding_right": 0
+                  },
+                  "blocks": {}
                 }
               },
               "block_order": [
                 "product_title_hHha9n",
-                "price_gL8gJK"
+                "price_gL8gJK",
+                "swatches_Fhf4Yz"
               ]
             }
           },
@@ -282,7 +276,7 @@
         "layout_type": "carousel",
         "carousel_on_mobile": false,
         "max_products": 8,
-        "columns": 4,
+        "columns": 3,
         "mobile_columns": "2",
         "mobile_card_size": "60cqw",
         "columns_gap": 12,
@@ -290,11 +284,38 @@
         "icons_style": "arrow",
         "icons_shape": "circle",
         "section_width": "page-width",
-        "horizontal_alignment": "flex-start",
         "gap": 28,
         "background_color": "#e2ded5",
         "padding-block-start": 60,
         "padding-block-end": 72
+      }
+    },
+    "collection": {
+      "type": "lyss-home-collection",
+      "blocks": {
+        "collection_bg": {
+          "type": "collection_background",
+          "settings": {}
+        },
+        "collection_art": {
+          "type": "collection_art",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "collection_bg",
+        "collection_art"
+      ],
+      "settings": {
+        "collection_heading": "Conheça a coleção.",
+        "collection_subheading": "Modelos, cores e detalhes para todos os estilos.",
+        "show_collection_button": true,
+        "collection_button_label": "Quero ver os modelos",
+        "collection_button_url": "",
+        "button_background": "{{ settings.color_palette.color3 }}",
+        "button_text": "{{ settings.color_palette.background }}",
+        "button_hover_background": "#7a462e",
+        "button_hover_text": "{{ settings.color_palette.color4 }}"
       }
     },
     "audiences": {
@@ -474,8 +495,8 @@
   },
   "order": [
     "hero",
-    "collection",
     "collection_list_czCMJM",
+    "collection",
     "audiences",
     "benefits",
     "cta"
