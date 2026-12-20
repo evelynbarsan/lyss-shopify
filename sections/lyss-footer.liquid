@@ -393,7 +393,7 @@
       max-width: none;
       margin: 0;
       padding: 40px var(--lyss-axis-right-gap, 120px) 28px var(--lyss-axis-left, 120px);
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      grid-template-columns: auto minmax(0, 1fr) auto;
       grid-auto-flow: row;
       align-items: center;
       gap: 24px 32px;
@@ -416,10 +416,19 @@
       white-space: nowrap;
     }
 
+    .lyss-footer__column--pages {
+      justify-self: center;
+    }
+
     .lyss-footer__column--contact {
       grid-area: 1 / 3;
       justify-self: end;
       align-items: flex-end;
+    }
+
+    .lyss-footer__column--contact .lyss-footer__contact {
+      flex-wrap: nowrap;
+      white-space: nowrap;
     }
 
     .lyss-footer__column--pages h2,
@@ -459,10 +468,26 @@
     }
   }
 
-  /* Sem espaço para copyright e links legais na mesma linha: os links descem para uma linha própria. */
-  @media screen and (min-width: 770px) and (max-width: 1019px) {
-    .lyss-footer__column--legal {
+  /* Sem espaço para tudo em uma linha: logo e contato ficam juntos, e o resto empilha centralizado. */
+  @media screen and (min-width: 770px) and (max-width: 1099px) {
+    .lyss-footer__content {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .lyss-footer__column--contact {
+      grid-area: 1 / 2;
+    }
+
+    .lyss-footer__column--pages {
+      grid-area: 2 / 1 / 3 / -1;
+    }
+
+    .lyss-footer__copyright {
       grid-area: 3 / 1 / 4 / -1;
+    }
+
+    .lyss-footer__column--legal {
+      grid-area: 4 / 1 / 5 / -1;
       justify-self: center;
       padding-top: 0;
     }
