@@ -16,6 +16,8 @@ No **Banner inicial**, configure separadamente para computador e celular as core
 
 No celular, o link da coleção aparece quando o botão principal está desativado e pode ser alterado ou ocultado no editor. Ao centralizar a logo no cabeçalho, o menu fica à esquerda e a sacola à direita; o alinhamento à esquerda mantém o layout anterior.
 
+O carrossel **Nossos produtos** exibe o catálogo completo quando nenhuma coleção é selecionada. No editor é possível escolher uma coleção específica, alterar a quantidade de produtos e ajustar a centralização e as cores sobre as imagens.
+
 Ao alterar a página:
 
 - Mantenha cada área de página como uma seção de nível superior em `templates/index.json`; não agrupe as cinco em uma seção pai.
