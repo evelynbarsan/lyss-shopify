@@ -49,6 +49,7 @@ html[scroll-lock] {
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
+  overflow-x: clip;
   transition: margin-inline-end var(--animation-speed) var(--animation-timing-fade-out);
 }
 
