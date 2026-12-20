@@ -149,6 +149,10 @@
   "settings": [
     {
       "type": "header",
+      "content": "Computador"
+    },
+    {
+      "type": "header",
       "content": "t:content.size"
     },
     {
@@ -183,6 +187,16 @@
       "visible_if": "{{ block.settings.width == 'custom' }}"
     },
     {
+      "type": "checkbox",
+      "id": "sticky_details_desktop",
+      "label": "t:settings.make_details_sticky_desktop",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Celular"
+    },
+    {
       "type": "select",
       "id": "width_mobile",
       "label": "t:settings.width_mobile",
@@ -212,6 +226,10 @@
       "unit": "%",
       "default": 100,
       "visible_if": "{{ block.settings.width_mobile == 'custom' }}"
+    },
+    {
+      "type": "header",
+      "content": "Ambos"
     },
     {
       "type": "select",
@@ -263,12 +281,6 @@
       "step": 1,
       "unit": "px",
       "default": 12
-    },
-    {
-      "type": "checkbox",
-      "id": "sticky_details_desktop",
-      "label": "t:settings.make_details_sticky_desktop",
-      "default": false
     },
     {
       "type": "header",

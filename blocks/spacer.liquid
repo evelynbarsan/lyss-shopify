@@ -88,6 +88,10 @@
   "tag": null,
   "settings": [
     {
+      "type": "header",
+      "content": "Computador"
+    },
+    {
       "type": "select",
       "id": "size",
       "label": "t:settings.unit",
@@ -124,6 +128,10 @@
       "unit": "px",
       "default": 120,
       "visible_if": "{{ block.settings.size == 'pixel' }}"
+    },
+    {
+      "type": "header",
+      "content": "Celular"
     },
     {
       "type": "checkbox",
@@ -174,6 +182,10 @@
       "unit": "px",
       "default": 120,
       "visible_if": "{{ block.settings.size_mobile == 'pixel' and block.settings.custom_mobile_size == true}}"
+    },
+    {
+      "type": "header",
+      "content": "Ambos"
     }
   ],
   "presets": [

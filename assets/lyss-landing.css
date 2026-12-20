@@ -2307,7 +2307,7 @@ body.lyss-home .gpc-lgpd-cor_ffffff {
 
 @media (max-width: 500px) {
   #b_3647728_1_179002589237243521 {
-    height: 760px;
+    height: auto;
   }
 
   #b_3647728_1_179002589237243521 > .center {
@@ -2437,8 +2437,8 @@ body.lyss-home .gpc-lgpd-cor_ffffff {
     z-index: 4;
     right: 0;
     left: 0;
-    bottom: -80px;
-    height: calc(clamp(140px, 42vw, 220px) + 80px - 14px - var(--lyss-hero-mobile-fade-height, -14px));
+    bottom: 0;
+    height: calc(clamp(140px, 42vw, 220px) - var(--lyss-hero-mobile-fade-height, -14px));
     background: linear-gradient(
       to top,
       var(--lyss-hero-mobile-fade-color, rgba(79, 40, 21, 1)) 0%,
@@ -2539,7 +2539,7 @@ body.lyss-home .gpc-lgpd-cor_ffffff {
     gap: 12px;
     padding: 0 16px 28px;
     transform: translateY(calc(-155px + var(--lyss-hero-offset-mobile, 0px)));
-    margin-bottom: -230px;
+    margin-bottom: -155px;
   }
 
   #b_3647728_1_179064158586504648 > .center > .element {

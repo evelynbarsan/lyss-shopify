@@ -218,24 +218,8 @@
   ],
   "settings": [
     {
-      "type": "paragraph",
-      "content": "t:content.resource_reference_product_recommendations"
-    },
-    {
-      "type": "select",
-      "id": "recommendation_type",
-      "label": "t:settings.type",
-      "options": [
-        {
-          "value": "related",
-          "label": "t:options.related"
-        },
-        {
-          "value": "complementary",
-          "label": "t:options.complementary"
-        }
-      ],
-      "default": "related"
+      "type": "header",
+      "content": "Computador"
     },
     {
       "type": "paragraph",
@@ -262,11 +246,39 @@
       "default": "grid"
     },
     {
+      "type": "header",
+      "content": "Celular"
+    },
+    {
       "type": "checkbox",
       "id": "carousel_on_mobile",
       "label": "t:settings.carousel_on_mobile",
       "default": true,
       "visible_if": "{{ block.settings.layout_type == 'grid' }}"
+    },
+    {
+      "type": "header",
+      "content": "Ambos"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:content.resource_reference_product_recommendations"
+    },
+    {
+      "type": "select",
+      "id": "recommendation_type",
+      "label": "t:settings.type",
+      "options": [
+        {
+          "value": "related",
+          "label": "t:options.related"
+        },
+        {
+          "value": "complementary",
+          "label": "t:options.complementary"
+        }
+      ],
+      "default": "related"
     },
     {
       "type": "range",

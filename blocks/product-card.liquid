@@ -54,19 +54,8 @@
   "tag": null,
   "settings": [
     {
-      "type": "product",
-      "id": "product",
-      "label": "t:settings.product"
-    },
-    {
-      "type": "range",
-      "id": "product_card_gap",
-      "label": "t:settings.vertical_gap",
-      "min": 0,
-      "max": 50,
-      "step": 1,
-      "unit": "px",
-      "default": 16
+      "type": "header",
+      "content": "Computador"
     },
     {
       "type": "header",
@@ -104,6 +93,10 @@
       "visible_if": "{{ block.settings.width == 'custom' }}"
     },
     {
+      "type": "header",
+      "content": "Celular"
+    },
+    {
       "type": "select",
       "id": "width_mobile",
       "label": "t:settings.width_mobile",
@@ -133,6 +126,25 @@
       "unit": "%",
       "default": 100,
       "visible_if": "{{ block.settings.width_mobile == 'custom' }}"
+    },
+    {
+      "type": "header",
+      "content": "Ambos"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:settings.product"
+    },
+    {
+      "type": "range",
+      "id": "product_card_gap",
+      "label": "t:settings.vertical_gap",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "px",
+      "default": 16
     },
     {
       "type": "header",

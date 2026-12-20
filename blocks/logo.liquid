@@ -108,50 +108,8 @@
   "tag": null,
   "settings": [
     {
-      "type": "checkbox",
-      "label": "t:settings.use_inverse_logo",
-      "id": "inverse",
-      "default": false,
-      "visible_if": "{{ settings.logo_inverse }}"
-    },
-    {
-      "type": "select",
-      "id": "font",
-      "label": "t:settings.font",
-      "options": [
-        {
-          "value": "body",
-          "label": "t:options.body"
-        },
-        {
-          "value": "subheading",
-          "label": "t:options.subheading"
-        },
-        {
-          "value": "heading",
-          "label": "t:options.heading"
-        },
-        {
-          "value": "accent",
-          "label": "t:options.accent"
-        },
-        {
-          "value": "calibri",
-          "label": "Calibri"
-        },
-        {
-          "value": "glacial",
-          "label": "Glacial Indifference"
-        }
-      ],
-      "default": "heading",
-      "visible_if": "{{ settings.logo == blank and settings.logo_inverse == blank or block.settings.inverse == false }}"
-    },
-    {
-      "type": "color",
-      "id": "text_color",
-      "label": "t:settings.color",
-      "visible_if": "{{ settings.logo == blank and settings.logo_inverse == blank or block.settings.inverse == false }}"
+      "type": "header",
+      "content": "Computador"
     },
     {
       "type": "paragraph",
@@ -198,6 +156,10 @@
       "unit": "px",
       "default": 48,
       "visible_if": "{{ block.settings.unit == 'pixel' }}"
+    },
+    {
+      "type": "header",
+      "content": "Celular"
     },
     {
       "type": "checkbox",
@@ -248,6 +210,56 @@
       "unit": "px",
       "default": 120,
       "visible_if": "{{ block.settings.unit_mobile == 'pixel' and block.settings.custom_mobile_size == true}}"
+    },
+    {
+      "type": "header",
+      "content": "Ambos"
+    },
+    {
+      "type": "checkbox",
+      "label": "t:settings.use_inverse_logo",
+      "id": "inverse",
+      "default": false,
+      "visible_if": "{{ settings.logo_inverse }}"
+    },
+    {
+      "type": "select",
+      "id": "font",
+      "label": "t:settings.font",
+      "options": [
+        {
+          "value": "body",
+          "label": "t:options.body"
+        },
+        {
+          "value": "subheading",
+          "label": "t:options.subheading"
+        },
+        {
+          "value": "heading",
+          "label": "t:options.heading"
+        },
+        {
+          "value": "accent",
+          "label": "t:options.accent"
+        },
+        {
+          "value": "calibri",
+          "label": "Calibri"
+        },
+        {
+          "value": "glacial",
+          "label": "Glacial Indifference"
+        }
+      ],
+      "default": "heading",
+      "visible_if": "{{ settings.logo == blank and settings.logo_inverse == blank or block.settings.inverse == false }}"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:settings.color",
+      "visible_if": "{{ settings.logo == blank and settings.logo_inverse == blank or block.settings.inverse == false }}"
     },
     {
       "type": "header",
