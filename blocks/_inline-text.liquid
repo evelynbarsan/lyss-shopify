@@ -23,6 +23,11 @@
     style="
       {% render 'typography-style', preset: 'custom', settings: block_settings, type: 'heading' %}
       {% render 'lyss-font-style', font_settings: block_settings, font_setting: 'text_font' %}
+      {% if block_settings.text_font == 'calibri' %}
+        --font-family: Calibri, sans-serif;
+      {% elsif block_settings.text_font == 'glacial' %}
+        --font-family: 'Glacial Indifference', sans-serif;
+      {% endif %}
       --width: fit-content;
     "
     {{ block.shopify_attributes }}
@@ -76,6 +81,14 @@
         {
           "value": "var(--font-accent--family)",
           "label": "t:options.accent"
+        },
+        {
+          "value": "Calibri, sans-serif",
+          "label": "Calibri"
+        },
+        {
+          "value": "\"Glacial Indifference\", sans-serif",
+          "label": "Glacial Indifference"
         }
       ],
       "default": "var(--font-body--family)"

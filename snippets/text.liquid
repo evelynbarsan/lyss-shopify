@@ -62,6 +62,11 @@
     {% render 'spacing-padding', settings: block_settings %}
     {% render 'typography-style', settings: block_settings %}
     {% render 'lyss-font-style', font_settings: block_settings, font_setting: 'text_font' %}
+    {% if block_settings.text_font == 'calibri' %}
+      --font-family: Calibri, sans-serif;
+    {% elsif block_settings.text_font == 'glacial' %}
+      --font-family: 'Glacial Indifference', sans-serif;
+    {% endif %}
     {% if block_settings.text_color != blank %}
       --color: {{ block_settings.text_color }};
       --color-rgb: {{ block_settings.text_color.rgb }};

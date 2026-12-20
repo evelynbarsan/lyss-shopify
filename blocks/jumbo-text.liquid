@@ -1,6 +1,20 @@
 
 
-{% render 'jumbo-text' %}
+<span
+  style="
+    display: contents;
+    --font-calibri--family: Calibri, sans-serif;
+    --font-glacial--family: 'Glacial Indifference', sans-serif;
+    {% if block.settings.text_font == 'calibri' %}
+      --font-{{ block.settings.font | default: 'accent' }}--family: Calibri, sans-serif;
+    {% elsif block.settings.text_font == 'glacial' %}
+      --font-{{ block.settings.font | default: 'accent' }}--family: 'Glacial Indifference', sans-serif;
+    {% endif %}
+    {% render 'lyss-font-style', font_settings: block.settings, font_setting: 'text_font' %}
+  "
+>
+  {% render 'jumbo-text' %}
+</span>
 
 {% schema %}
 {
@@ -12,6 +26,17 @@
       "type": "textarea",
       "label": "t:settings.text",
       "default": "t:text_defaults.be_bold"
+    },
+    {
+      "type": "select",
+      "id": "text_font",
+      "label": "Fonte",
+      "options": [
+        {"value": "default", "label": "Padrão"},
+        {"value": "calibri", "label": "Calibri"},
+        {"value": "glacial", "label": "Glacial Indifference"}
+      ],
+      "default": "default"
     },
     {
       "type": "select",
@@ -33,6 +58,14 @@
         {
           "value": "accent",
           "label": "t:options.accent"
+        },
+        {
+          "value": "calibri",
+          "label": "Calibri"
+        },
+        {
+          "value": "glacial",
+          "label": "Glacial Indifference"
         }
       ],
       "default": "heading"

@@ -17,6 +17,7 @@
       class="header__drawer"
       ref="headerDrawerContainer"
       data-hydration-key="header-drawer-mobile"
+      style="--font-calibri--family: Calibri, sans-serif; --font-glacial--family: 'Glacial Indifference', sans-serif;"
       {{ block.shopify_attributes }}
     >
       {% render 'header-drawer',
@@ -143,7 +144,7 @@
               <div
                 id="submenu-{{ forloop.index }}"
                 class="menu-list__submenu-inner"
-                style="{% render 'submenu-font-styles', settings: block_settings %}"
+                style="--font-calibri--family: Calibri, sans-serif; --font-glacial--family: 'Glacial Indifference', sans-serif; {% render 'submenu-font-styles', settings: block_settings %}"
               >
                 {% assign list_id = 'MegaMenuList-' | append: forloop.index %}
                 <div class="mega-menu section section--full-width-margin section--{{ section.settings.section_width }}">
@@ -201,7 +202,7 @@
         <nav
           class="menu-list"
           aria-label="{{ 'accessibility.header_navigation_label' | t }}"
-          style="{% render 'menu-font-styles', settings: block_settings, menu_type: 'mega_menu' %}"
+          style="--font-calibri--family: Calibri, sans-serif; --font-glacial--family: 'Glacial Indifference', sans-serif; {% render 'menu-font-styles', settings: block_settings, menu_type: 'mega_menu' %}"
         >
           {% assign class = 'overflow-menu' | append: background_color_classes %}
           {% render 'overflow-list',
@@ -1056,6 +1057,14 @@
         {
           "value": "accent",
           "label": "t:options.accent"
+        },
+        {
+          "value": "calibri",
+          "label": "Calibri"
+        },
+        {
+          "value": "glacial",
+          "label": "Glacial Indifference"
         }
       ],
       "default": "heading"

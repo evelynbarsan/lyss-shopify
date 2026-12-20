@@ -23,6 +23,11 @@
       {% render 'typography-style', settings: block_settings, preset: 'custom' %}
       {% if block_settings.text_color != blank %}--color: {{ block_settings.text_color }}; --color-rgb: {{ block_settings.text_color.rgb }};{% endif %}
       {% render 'lyss-font-style', font_settings: block_settings, font_setting: 'text_font' %}
+      {% if block_settings.text_font == 'calibri' %}
+        --font-family: Calibri, sans-serif;
+      {% elsif block_settings.text_font == 'glacial' %}
+        --font-family: 'Glacial Indifference', sans-serif;
+      {% endif %}
       --width: 100%;
       --text-align: center;
       --line-height: 1;
@@ -56,6 +61,7 @@
       "type": "inline_richtext",
       "id": "text",
       "label": "t:settings.text",
+      "default": "t:text_defaults.shop_our_latest_arrivals"
     },
     {
       "type": "select",
@@ -66,8 +72,7 @@
         {"value": "calibri", "label": "Calibri"},
         {"value": "glacial", "label": "Glacial Indifference"}
       ],
-      "default": "default",
-      "default": "t:text_defaults.shop_our_latest_arrivals"
+      "default": "default"
     },
     {
       "type": "url",
@@ -98,6 +103,14 @@
         {
           "value": "var(--font-accent--family)",
           "label": "t:options.accent"
+        },
+        {
+          "value": "Calibri, sans-serif",
+          "label": "Calibri"
+        },
+        {
+          "value": "\"Glacial Indifference\", sans-serif",
+          "label": "Glacial Indifference"
         }
       ],
       "default": "var(--font-body--family)"

@@ -31,6 +31,8 @@
     spacing-style
   "
   style="
+    --font-calibri--family: Calibri, sans-serif;
+    --font-glacial--family: 'Glacial Indifference', sans-serif;
     {% if block_settings.unit == 'percent' %}
       --logo-width: {{ block_settings.percent_width }}%;
     {% else %}
@@ -132,6 +134,14 @@
         {
           "value": "accent",
           "label": "t:options.accent"
+        },
+        {
+          "value": "calibri",
+          "label": "Calibri"
+        },
+        {
+          "value": "glacial",
+          "label": "Glacial Indifference"
         }
       ],
       "default": "heading",
