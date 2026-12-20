@@ -2837,6 +2837,7 @@ body.lyss-home .gpc-lgpd-cor_ffffff {
 .lyss-landing-section .gpc-e.e_imagem .c:has(> .lyss-mosaic) {
   width: 100%;
   height: 100%;
+  background: #fff;
 }
 
 .lyss-mosaic {
