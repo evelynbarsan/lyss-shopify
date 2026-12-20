@@ -41,7 +41,7 @@
         "hero_shadow_color_mobile": "#000000",
         "hero_shadow_intensity_mobile": 35,
         "hero_mobile_fade_enabled": true,
-        "hero_mobile_fade_color": "#f1ece7",
+        "hero_mobile_fade_color": "#F1ECE7",
         "hero_mobile_fade_opacity": 65,
         "hero_mobile_fade_height": -179,
         "show_hero_mobile_link": false,
@@ -290,7 +290,7 @@
       },
       "name": "t:names.products_carousel",
       "settings": {
-        "columns": 4,
+        "columns": 3,
         "carousel_on_mobile": false,
         "mobile_columns": "2",
         "mobile_card_size": "60cqw",
@@ -493,6 +493,7 @@
       "block_order": [
         "cta_art"
       ],
+      "disabled": true,
       "settings": {
         "cta_heading": "Vista-se com estilo.",
         "cta_heading_font_choice": "default",
