@@ -43,7 +43,6 @@
 html:has(body.lyss-home),
 body.lyss-home,
 .lyss-landing-section,
-body.lyss-home :is(div, span, h2, a, img),
 .lyss-landing-section :is(div, span, h2, a, img) {
   margin: 0;
   padding: 0;
@@ -92,12 +91,10 @@ body.lyss-home {
   overflow-x: hidden;
   overflow-y: scroll
 }
-body.lyss-home a,
 .lyss-landing-section a {
   margin: 0;
   vertical-align: baseline
 }
-body.lyss-home a:hover,
 .lyss-landing-section a:hover {
   text-decoration: underline;
   color: inherit
