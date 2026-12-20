@@ -1059,7 +1059,7 @@ a:hover {
   color: var(--g-color-secondary-text);
   text-align: center;
   filter: drop-shadow(var(--g-shadow-medium-x,0px) var(--g-shadow-medium-y,0px) var(--g-shadow-medium-blur,0px) var(--g-shadow-medium-color,transparent));
-  border-radius: var(--g-border-none-radius);
+  border-radius: 0;
   border-width: var(--g-border-none-width);
   border-style: var(--g-border-none-style);
   border-color: var(--g-border-none-color)
