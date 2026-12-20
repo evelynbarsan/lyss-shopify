@@ -1,6 +1,9 @@
 {%- assign collection_background = section.blocks | where: 'type', 'collection_background' | first -%}
 {%- assign collection_art = section.blocks | where: 'type', 'collection_art' | first -%}
 {%- assign collection_button_url = section.settings.collection_button_url | default: routes.all_products_collection_url -%}
+{% if section.settings.collection_heading_font != blank %}
+  <style>{{ section.settings.collection_heading_font | font_face: font_display: 'swap' }}</style>
+{% endif %}
 
     <div
       id=b_3647728_1_179002589237243521
@@ -34,7 +37,7 @@
           id=e_3647728_1_179063572783141908
           class="element gpc-blocos_bloco_elemento elemento_titulo gpc-e e_titulo e_3647728_1_179063572783141908 gpr30"
         >
-          <div class="conteudo elemento_titulo typography-custom-0 c e_titulo" style=z-index:7;text-align:center;text-shadow:none;opacity:1><h2 style=color:var(--g-color-neutral-dark)>{{ section.settings.collection_heading | escape }}</h2></div>
+          <div class="conteudo elemento_titulo typography-custom-0 c e_titulo" style=z-index:7;text-align:center;text-shadow:none;opacity:1><h2 style="color:var(--g-color-neutral-dark);{% if section.settings.collection_heading_font != blank %}font-family:{{ section.settings.collection_heading_font.family }}, {{ section.settings.collection_heading_font.fallback_families }};font-style:{{ section.settings.collection_heading_font.style }};font-weight:{{ section.settings.collection_heading_font.weight }}{% endif %}">{{ section.settings.collection_heading | escape }}</h2></div>
         </div>
         <div
           id=e_3647728_1_179063588008845704

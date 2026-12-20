@@ -168,7 +168,7 @@ a:hover {
 .gpc-e.dd {
   display: block
 }
-@media all and (max-width:769px) {
+@media all and (max-width:500px) {
   .gpc-e.dd {
     display: none
   }
@@ -271,7 +271,7 @@ a:hover {
     background-position: 0% 50%,50% 50%,100% 100%
   }
 }
-@media all and (max-width:769px) {
+@media all and (max-width:500px) {
   .lyss-landing-section {
     min-width: 360px
   }
@@ -297,7 +297,7 @@ a:hover {
 ::-webkit-scrollbar-thumb:hover {
   background-color: rgba(0,0,0,0.38)
 }
-@media all and (max-width:769px) {
+@media all and (max-width:500px) {
   html {
     scrollbar-width: none
   }
@@ -321,7 +321,7 @@ a:hover {
     }
   }
 }
-@media all and (max-width:769px) {
+@media all and (max-width:500px) {
   :where(.gpc-e.e_botao *) {
     font-family: "Open Sans","Open Sans Fallback","Open Sans Fallback Android",sans-serif;
     font-style: normal;
@@ -1297,7 +1297,7 @@ a:hover {
   font-size: calc(16px*var(--gp-typo-scale,1)*var(--gp-text-unzoom,1));
   line-height: 1
 }
-@media (max-width: 769px) {
+@media (max-width: 500px) {
   .gp-page .block>.center {
     width: 360px
   }
@@ -1661,7 +1661,7 @@ a:hover {
   }
 }
 
-@media (max-width: 769px) {
+@media (max-width: 500px) {
   #e_3647728_1_179063893351412587 {
     left: 153px;
     top: 26px;
@@ -2271,7 +2271,7 @@ a:hover {
   object-position: center;
 }
 
-@media (max-width: 769px) {
+@media (max-width: 500px) {
   #b_3647728_1_179002589237243521 {
     height: auto;
   }
@@ -2333,7 +2333,7 @@ a:hover {
   }
 }
 
-@media (min-width: 770px) and (max-width: 989px) {
+@media (min-width: 501px) and (max-width: 989px) {
   .lyss-landing-section {
     zoom: var(--lyss-desktop-scale, 1);
   }
@@ -2346,7 +2346,7 @@ a:hover {
   }
 }
 
-@media (min-width: 770px) and (max-width: 959px) {
+@media (min-width: 501px) and (max-width: 959px) {
   #b_3647728_1_179002860046306606 {
     zoom: calc(1 / var(--lyss-desktop-scale, 1));
   }
@@ -2362,7 +2362,7 @@ a:hover {
   }
 }
 
-@media (max-width: 769px) {
+@media (max-width: 500px) {
   #b_3647728_1_mubnss3ffdqmds6a9e.lyss-hero--mobile-fade::before {
     position: absolute;
     z-index: 4;
@@ -2451,13 +2451,13 @@ a:hover {
   }
 }
 
-@media (min-width: 770px) {
+@media (min-width: 501px) {
   #b_3647728_1_179002589237243521.lyss-collection--without-button {
     height: 580px;
   }
 }
 
-@media (max-width: 769px) {
+@media (max-width: 500px) {
   #b_3647728_1_179064158586504648 {
     height: auto;
   }
@@ -2491,7 +2491,7 @@ a:hover {
   }
 }
 
-@media (min-width: 770px) {
+@media (min-width: 501px) {
   #b_3647728_1_mubnss3ffdqmds6a9e .lyss-hero-copy--centered {
     position: absolute;
     top: 50%;

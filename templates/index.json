@@ -18,7 +18,7 @@
             "image": "shopify://shop_images/LP_Lyss_Jalecos_18.jpg",
             "image_crop_position": "top",
             "desktop_height": 500,
-            "mobile_height": 481
+            "mobile_height": 337
           }
         }
       },
@@ -27,10 +27,10 @@
       ],
       "settings": {
         "hero_heading": "Estilo e atitude para quem veste a própria profissão.",
-        "hero_heading_font": "body",
+        "hero_heading_font": "glacial_bold",
         "hero_subheading": "Peças com modelagem moderna, feitas para quem trabalha com presença.",
-        "hero_heading_color": "#714e1f",
-        "hero_subheading_color": "#ffffff",
+        "hero_heading_color": "#714E1F",
+        "hero_subheading_color": "#FFFFFF",
         "hero_heading_color_mobile": "#342d28",
         "hero_subheading_color_mobile": "#342d28",
         "hero_text_alignment_desktop": "left",
@@ -64,7 +64,7 @@
         "show_collection_button": true,
         "collection_button_label": "Ver todos modelos",
         "collection_button_url": "",
-        "button_background": "#714e1f",
+        "button_background": "#714E1F",
         "button_text": "{{ settings.color_palette.background }}",
         "button_hover_background": "#7a462e",
         "button_hover_text": "{{ settings.color_palette.color4 }}"
@@ -122,7 +122,7 @@
                 "letter_spacing": "normal",
                 "case": "none",
                 "wrap": "pretty",
-                "text_color": "#684d2c",
+                "text_color": "#684D2C",
                 "background": false,
                 "background_color": "#00000026",
                 "corner_radius": 0,
@@ -459,7 +459,6 @@
       "block_order": [
         "cta_art"
       ],
-      "disabled": true,
       "settings": {
         "cta_heading": "Vista-se com estilo.",
         "cta_body": "Fale agora com a Lyss Jalecos e garanta o jaleco ou scrub da sua turma ou clínica. Condições especiais também para pedidos em atacado.",

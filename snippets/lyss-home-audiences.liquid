@@ -4,6 +4,9 @@
 {%- assign audience_background = section.blocks | where: 'type', 'audience_background' | first -%}
 {%- assign audience_items = section.blocks | where: 'type', 'audience_item' -%}
 {%- assign audience_button_url = section.settings.audience_button_url | default: whatsapp_url -%}
+{% if section.settings.audience_heading_font != blank %}
+  <style>{{ section.settings.audience_heading_font | font_face: font_display: 'swap' }}</style>
+{% endif %}
 
     <div
       id=b_3647728_1_179002860046306606
@@ -19,7 +22,7 @@
           id=e_3647728_1_179063654416667878
           class="element gpc-blocos_bloco_elemento elemento_titulo gpc-e e_titulo e_3647728_1_179063654416667878 gpr35"
         >
-          <div class="conteudo elemento_titulo typography-custom-0 c e_titulo gpr36"><h2 style=color:var(--g-color-secondary)>{{ section.settings.audience_heading | escape }}</h2></div>
+          <div class="conteudo elemento_titulo typography-custom-0 c e_titulo gpr36"><h2 style="color:var(--g-color-secondary);{% if section.settings.audience_heading_font != blank %}font-family:{{ section.settings.audience_heading_font.family }}, {{ section.settings.audience_heading_font.fallback_families }};font-style:{{ section.settings.audience_heading_font.style }};font-weight:{{ section.settings.audience_heading_font.weight }}{% endif %}">{{ section.settings.audience_heading | escape }}</h2></div>
         </div>
         {% for block in audience_items %}
           {% case forloop.index %}

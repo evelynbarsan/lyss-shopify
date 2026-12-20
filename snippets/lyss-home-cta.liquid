@@ -3,6 +3,9 @@
 {%- assign whatsapp_url = 'https://wa.me/' | append: whatsapp_phone | append: '?text=' | append: whatsapp_message -%}
 {%- assign cta_art = section.blocks | where: 'type', 'cta_art' | first -%}
 {%- assign cta_button_url = section.settings.cta_button_url | default: whatsapp_url -%}
+{% if section.settings.cta_heading_font != blank %}
+  <style>{{ section.settings.cta_heading_font | font_face: font_display: 'swap' }}</style>
+{% endif %}
 
     <div id=b_3647728_1_179003113323226941 class="block gpc-b gpr123">
       <div class=overlay style=background:var(--g-color-card);opacity:0></div>
@@ -11,7 +14,7 @@
           id=e_3647728_1_179003157066592445
           class="element gpc-blocos_bloco_elemento elemento_titulo gp-group-mubukvl5fehoto gp-group-mubukvl5tdv0tg gpc-e e_titulo e_3647728_1_179003157066592445 gpr115"
         >
-          <div class="conteudo elemento_titulo typography-headings-h2 c e_titulo gpr116"><h2 style=color:var(--g-color-base)>{{ section.settings.cta_heading | escape }}</h2></div>
+          <div class="conteudo elemento_titulo typography-headings-h2 c e_titulo gpr116"><h2 style="color:var(--g-color-base);{% if section.settings.cta_heading_font != blank %}font-family:{{ section.settings.cta_heading_font.family }}, {{ section.settings.cta_heading_font.fallback_families }};font-style:{{ section.settings.cta_heading_font.style }};font-weight:{{ section.settings.cta_heading_font.weight }}{% endif %}">{{ section.settings.cta_heading | escape }}</h2></div>
         </div>
         <div
           id=e_3647728_1_179003161398496637

@@ -6,6 +6,9 @@
 {%- assign benefit_3 = benefit_items[2] -%}
 {%- assign benefit_4 = benefit_items[3] -%}
 {%- assign benefit_5 = benefit_items[4] -%}
+{% if section.settings.features_heading_font != blank %}
+  <style>{{ section.settings.features_heading_font | font_face: font_display: 'swap' }}</style>
+{% endif %}
 
     <div id=b_3647728_1_179063885209621186 class="block gpc-b gpr87">
       <div class=overlay style=background:var(--g-color-card);opacity:0></div>
@@ -20,7 +23,7 @@
           id=e_3647728_1_179063893351471348
           class="element gpc-blocos_bloco_elemento elemento_titulo gpc-e e_titulo e_3647728_1_179063893351471348 gpr60"
         >
-          <div class="conteudo elemento_titulo typography-custom-0 c e_titulo" style=z-index:7;text-align:center;text-shadow:none;opacity:1><h2 style=color:var(--g-color-neutral-dark)>{{ section.settings.features_heading | escape }}</h2></div>
+          <div class="conteudo elemento_titulo typography-custom-0 c e_titulo" style=z-index:7;text-align:center;text-shadow:none;opacity:1><h2 style="color:var(--g-color-neutral-dark);{% if section.settings.features_heading_font != blank %}font-family:{{ section.settings.features_heading_font.family }}, {{ section.settings.features_heading_font.fallback_families }};font-style:{{ section.settings.features_heading_font.style }};font-weight:{{ section.settings.features_heading_font.weight }}{% endif %}">{{ section.settings.features_heading | escape }}</h2></div>
         </div>
         <div
           id=e_3647728_1_179063897584914680
