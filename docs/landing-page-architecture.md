@@ -12,7 +12,7 @@ Cada área principal da página inicial é uma seção Shopify independente, lis
 
 O HTML de cada área fica no snippet de mesmo nome em `snippets/`. Os blocos dentro dessas seções são para editar conteúdo repetível, como públicos, diferenciais e fotos; não substituem as seções independentes.
 
-No **Banner inicial**, configure separadamente para computador e celular as cores e o alinhamento do título e do texto de apoio. As cores móveis vazias usam as cores do computador. Também é possível ajustar a sombra e o degradê sobre a imagem, além de ativar ou desativar e ajustar a cor, a opacidade e a altura do degradê na base do celular. Valores de altura mais negativos estendem o degradê para cima; -14 px mantém a aparência original. A logo é exibida no cabeçalho, não no banner.
+No **Banner inicial**, configure separadamente para computador e celular as cores, o alinhamento e a sombra do título e do texto de apoio. Também é possível ajustar o degradê sobre a imagem e ativar ou desativar e ajustar a cor, a opacidade e a altura do degradê na base do celular. Valores de altura mais negativos estendem o degradê para cima; -14 px mantém a aparência original. A logo é exibida no cabeçalho, não no banner.
 
 No celular, o enquadramento do banner prioriza a área à esquerda da modelo. Aumentar a altura pode ampliar a imagem e cortar suas laterais, conforme a largura da tela.
 

@@ -1,4 +1,5 @@
-{% assign hero_shadow_opacity = section.settings.hero_shadow_intensity | default: 35 | divided_by: 100.0 %}
+{% assign hero_shadow_opacity_desktop = section.settings.hero_shadow_intensity | default: 35 | divided_by: 100.0 %}
+{% assign hero_shadow_opacity_mobile = section.settings.hero_shadow_intensity_mobile | default: 100 | divided_by: 100.0 %}
 {% assign hero_mobile_fade_opacity = section.settings.hero_mobile_fade_opacity | default: 50 | divided_by: 100.0 %}
 <style>
   @font-face {
@@ -20,7 +21,8 @@
   <div
     class="gp-page gp-design-root"
     style="
-      --lyss-hero-shadow-color: {{ section.settings.hero_shadow_color | default: '#000000' | color_modify: 'alpha', hero_shadow_opacity }};
+      --lyss-hero-shadow-color-desktop: {{ section.settings.hero_shadow_color | default: '#000000' | color_modify: 'alpha', hero_shadow_opacity_desktop }};
+      --lyss-hero-shadow-color-mobile: {{ section.settings.hero_shadow_color_mobile | default: section.settings.hero_shadow_color | default: '#684D2C' | color_modify: 'alpha', hero_shadow_opacity_mobile }};
       --lyss-hero-mobile-fade-color: {{ section.settings.hero_mobile_fade_color | default: '#4f2815' | color_modify: 'alpha', hero_mobile_fade_opacity }};
       --lyss-hero-mobile-fade-height: {{ section.settings.hero_mobile_fade_height | default: -14 }}px;
       --lyss-hero-align-desktop: {{ section.settings.hero_text_alignment_desktop | default: 'left' }};
@@ -116,7 +118,8 @@
       ],
       "default": "center"
     },
-    { "type": "checkbox", "id": "hero_text_shadow", "label": "Sombra no texto", "default": true },
+    { "type": "header", "content": "Sombra no computador" },
+    { "type": "checkbox", "id": "hero_text_shadow", "label": "Mostrar sombra no texto", "default": true },
     { "type": "color", "id": "hero_shadow_color", "label": "Cor da sombra", "default": "#000000" },
     {
       "type": "range",
@@ -127,6 +130,26 @@
       "step": 5,
       "unit": "%",
       "default": 35
+    },
+    { "type": "header", "content": "Sombra no celular" },
+    { "type": "checkbox", "id": "hero_text_shadow_mobile", "label": "Mostrar sombra no texto", "default": true },
+    {
+      "type": "color",
+      "id": "hero_shadow_color_mobile",
+      "label": "Cor da sombra",
+      "default": "#000000",
+      "visible_if": "{{ section.settings.hero_text_shadow_mobile }}"
+    },
+    {
+      "type": "range",
+      "id": "hero_shadow_intensity_mobile",
+      "label": "Intensidade da sombra",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 35,
+      "visible_if": "{{ section.settings.hero_text_shadow_mobile }}"
     },
     { "type": "header", "content": "Degradê sobre a imagem" },
     { "type": "checkbox", "id": "hero_gradient_enabled", "label": "Mostrar degradê", "default": false },

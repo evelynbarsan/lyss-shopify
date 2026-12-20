@@ -1238,6 +1238,13 @@ body.lyss-home ::-webkit-scrollbar-thumb:hover {
 .lyss-landing-section .gp-design-root .gsi .gsi_anterior {
   left: 0
 }
+.lyss-landing-section .gsi .gsi_proximo,
+.lyss-landing-section .gsi .gsi_anterior {
+  z-index: 6;
+  pointer-events: auto;
+  touch-action: manipulation;
+  opacity: 1;
+}
 .lyss-landing-section .gp-design-root .gsi:hover .gsi_proximo,
 .lyss-landing-section .gp-design-root .gsi:hover .gsi_anterior {
   opacity: 1
@@ -2576,9 +2583,12 @@ body.lyss-home .gpc-lgpd-cor_ffffff {
   }
 }
 
-#b_3647728_1_mubnss3ffdqmds6a9e.lyss-hero--text-shadow .lyss-hero-copy h2,
+#b_3647728_1_mubnss3ffdqmds6a9e.lyss-hero--text-shadow .lyss-hero-copy h2 {
+  text-shadow: 0 2px 8px var(--lyss-hero-shadow-color-desktop, rgba(0, 0, 0, 0.35));
+}
+
 #b_3647728_1_179064158586504648.lyss-hero--text-shadow h2 {
-  text-shadow: 0 2px 8px var(--lyss-hero-shadow-color, rgba(0, 0, 0, 0.35));
+  text-shadow: 0 2px 8px var(--lyss-hero-shadow-color-mobile, rgba(0, 0, 0, 0.35));
 }
 
 :is(
@@ -2604,5 +2614,49 @@ body.lyss-home .gpc-lgpd-cor_ffffff {
   .lyss-landing-section[data-lyss-button-hover-text] &:is(:hover, :focus-visible),
   .lyss-landing-section[data-lyss-button-hover-text] &:is(:hover, :focus-visible) > span {
     color: var(--lyss-button-hover-text);
+  }
+}
+
+[data-testid="product-list"] {
+  min-width: 0;
+}
+
+[data-testid="product-list"] .resource-list,
+[data-testid="product-list"] .resource-list__carousel,
+[data-testid="product-list"] slideshow-container,
+[data-testid="product-list"] slideshow-slides {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+[data-testid="product-list"] product-card {
+  width: 100%;
+  min-width: 0;
+}
+
+[data-testid="product-list"] .product-card__link {
+  z-index: 1;
+  pointer-events: auto;
+}
+
+[data-testid="product-list"] .product-card__content {
+  z-index: 2;
+  pointer-events: auto;
+}
+
+[data-testid="product-list"] .slideshow-control {
+  z-index: 6;
+  pointer-events: auto;
+}
+
+@media (max-width: 500px) {
+  [data-testid="product-list"] .resource-list__carousel .resource-list__slide {
+    --slide-width: clamp(150px, var(--mobile-card-size, 60cqw), 300px);
+  }
+
+  [data-testid="product-list"] .product-card,
+  [data-testid="product-list"] .resource-list__slide {
+    max-width: 100%;
   }
 }

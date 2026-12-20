@@ -38,6 +38,34 @@ function initializeLyssCarousel(carousel) {
   status.setAttribute('aria-live', 'polite');
   carousel.append(status);
 
+  const previousControl = carousel.querySelector('.gsi_anterior');
+  const nextControl = carousel.querySelector('.gsi_proximo');
+
+  [previousControl, nextControl].forEach((control) => {
+    if (!control) return;
+    control.classList.remove('sf-hidden', 'esconder');
+    control.setAttribute('role', 'button');
+    control.setAttribute('tabindex', '0');
+  });
+
+  previousControl?.setAttribute('aria-label', 'Foto anterior');
+  nextControl?.setAttribute('aria-label', 'Próxima foto');
+
+  previousControl?.addEventListener('click', () => move(-1), { signal });
+  nextControl?.addEventListener('click', () => move(1), { signal });
+  previousControl?.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      move(-1);
+    }
+  }, { signal });
+  nextControl?.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      move(1);
+    }
+  }, { signal });
+
   function resetSlides() {
     slides.forEach((slide, index) => {
       const active = index === current;
