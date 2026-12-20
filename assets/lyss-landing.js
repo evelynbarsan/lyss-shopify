@@ -1,6 +1,11 @@
 function updateLyssDesktopScale() {
-  document.documentElement.style.setProperty('--lyss-desktop-scale', String(Math.min(document.documentElement.clientWidth / 980, 1)));
-  document.documentElement.style.setProperty('--lyss-mobile-scale', String(Math.min(document.documentElement.clientWidth / 360, 1)));
+  const desktopScale = String(Math.min(document.documentElement.clientWidth / 980, 1));
+  const mobileScale = String(Math.min(document.documentElement.clientWidth / 360, 1));
+
+  document.querySelectorAll('.lyss-landing-section').forEach((section) => {
+    section.style.setProperty('--lyss-desktop-scale', desktopScale);
+    section.style.setProperty('--lyss-mobile-scale', mobileScale);
+  });
 }
 
 updateLyssDesktopScale();

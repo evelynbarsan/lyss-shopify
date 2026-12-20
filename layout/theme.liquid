@@ -25,11 +25,11 @@
     {%- render 'color-palette' -%}
 
     {{ 'lyss-header.css' | asset_url | stylesheet_tag }}
+    {{ 'lyss-landing.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'lyss-mobile-menu.js' | asset_url }}" defer></script>
+    <script src="{{ 'lyss-landing.js' | asset_url }}" defer></script>
 
     {% if template.name == 'index' %}
-      {{ 'lyss-landing.css' | asset_url | stylesheet_tag }}
-      <script src="{{ 'lyss-landing.js' | asset_url }}" defer></script>
       <style>
         :root {
           --sf-img-14: url("{{ 'lyss-image-04.webp' | asset_url }}");

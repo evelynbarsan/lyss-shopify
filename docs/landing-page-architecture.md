@@ -12,7 +12,7 @@ Cada área principal da página inicial é uma seção Shopify independente, lis
 
 O HTML de cada área fica no snippet de mesmo nome em `snippets/`. Os blocos dentro dessas seções são para editar conteúdo repetível, como públicos, diferenciais e fotos; não substituem as seções independentes.
 
-No **Banner inicial**, configure separadamente para computador e celular as cores e o alinhamento do título e do texto de apoio. As cores móveis vazias usam as cores do computador. Também é possível ajustar a sombra e o degradê sobre a imagem, além de ativar ou desativar e ajustar a cor e a opacidade do degradê na base do celular. A logo é exibida no cabeçalho, não no banner.
+No **Banner inicial**, configure separadamente para computador e celular as cores e o alinhamento do título e do texto de apoio. As cores móveis vazias usam as cores do computador. Também é possível ajustar a sombra e o degradê sobre a imagem, além de ativar ou desativar e ajustar a cor, a opacidade e a altura do degradê na base do celular. Valores de altura mais negativos estendem o degradê para cima; -14 px mantém a aparência original. A logo é exibida no cabeçalho, não no banner.
 
 No celular, o enquadramento do banner prioriza a área à esquerda da modelo. Aumentar a altura pode ampliar a imagem e cortar suas laterais, conforme a largura da tela.
 
@@ -24,5 +24,6 @@ Ao alterar a página:
 
 - Mantenha cada área de página como uma seção de nível superior em `templates/index.json`; não agrupe as cinco em uma seção pai.
 - Preserve os identificadores usados por `assets/lyss-landing.css`, pois o posicionamento original de desktop e celular depende deles.
-- Mantenha as regras responsivas compartilhadas em `assets/lyss-landing.css`; o desktop e o celular usam o mesmo conjunto de seções.
+- Mantenha as regras responsivas compartilhadas em `assets/lyss-landing.css`; o desktop e o celular usam o mesmo conjunto de seções. A folha de estilos e as interações são carregadas no tema todo para permitir o reuso dessas seções em outras páginas.
+- Mantenha os estilos genéricos isolados em `.lyss-landing-section`, para que seu uso em outras páginas não altere o restante do tema.
 - `preview.html` abre a loja Shopify atual para mostrar o cabeçalho, as imagens e o rodapé reais. Ele não renderiza alterações Liquid locais; valide mudanças de tema em uma prévia Shopify antes de publicar.

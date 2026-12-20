@@ -22,6 +22,7 @@
     style="
       --lyss-hero-shadow-color: {{ section.settings.hero_shadow_color | default: '#000000' | color_modify: 'alpha', hero_shadow_opacity }};
       --lyss-hero-mobile-fade-color: {{ section.settings.hero_mobile_fade_color | default: '#4f2815' | color_modify: 'alpha', hero_mobile_fade_opacity }};
+      --lyss-hero-mobile-fade-height: {{ section.settings.hero_mobile_fade_height | default: -14 }}px;
       --lyss-hero-align-desktop: {{ section.settings.hero_text_alignment_desktop | default: 'left' }};
       --lyss-hero-align-mobile: {{ section.settings.hero_text_alignment_mobile | default: 'center' }};
       {% if section.settings.hero_heading_color != blank %}--lyss-hero-heading-color: {{ section.settings.hero_heading_color }};{% endif %}
@@ -158,6 +159,18 @@
       "step": 5,
       "unit": "%",
       "default": 50,
+      "visible_if": "{{ section.settings.hero_mobile_fade_enabled }}"
+    },
+    {
+      "type": "range",
+      "id": "hero_mobile_fade_height",
+      "label": "Altura do degradê",
+      "info": "Valores mais negativos estendem o degradê para cima.",
+      "min": -300,
+      "max": -14,
+      "step": 11,
+      "unit": "px",
+      "default": -14,
       "visible_if": "{{ section.settings.hero_mobile_fade_enabled }}"
     },
     { "type": "header", "content": "Botão" },
