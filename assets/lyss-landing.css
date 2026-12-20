@@ -2757,6 +2757,15 @@ body.lyss-home .gpc-lgpd-cor_ffffff {
     left: 166px;
   }
 
+  @media (orientation: landscape) {
+    #b_3647728_1_179063885209621186 {
+      --lyss-s: min(
+        calc(var(--lyss-axis-w) / 829),
+        var(--lyss-benefits-height-scale, 1)
+      );
+    }
+  }
+
   /* Públicos atendidos: o texto começa no eixo da logo; a foto continua de ponta a ponta. */
   #b_3647728_1_179002860046306606 {
     --lyss-s: calc(var(--lyss-axis-w) / 940);

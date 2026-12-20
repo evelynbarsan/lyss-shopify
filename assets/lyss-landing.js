@@ -1,11 +1,27 @@
 function updateLyssDesktopScale() {
   const desktopScale = String(Math.min(document.documentElement.clientWidth / 980, 1));
   const mobileScale = String(Math.min(document.documentElement.clientWidth / 360, 1));
+  const isLandscapeDesktop = window.matchMedia(
+    '(min-width: 770px) and (orientation: landscape)'
+  ).matches;
+  const headerHeight = Number.parseFloat(
+    getComputedStyle(document.body).getPropertyValue('--header-group-height')
+  ) || document.querySelector('#header-group')?.getBoundingClientRect().height || 0;
+  const benefitsSection = document.querySelector('#b_3647728_1_179063885209621186');
 
   document.querySelectorAll('.lyss-landing-section').forEach((section) => {
     section.style.setProperty('--lyss-desktop-scale', desktopScale);
     section.style.setProperty('--lyss-mobile-scale', mobileScale);
   });
+
+  if (benefitsSection && isLandscapeDesktop) {
+    benefitsSection.style.setProperty(
+      '--lyss-benefits-height-scale',
+      String(Math.max(0, (window.innerHeight - headerHeight) / 682))
+    );
+  } else {
+    benefitsSection?.style.removeProperty('--lyss-benefits-height-scale');
+  }
 }
 
 updateLyssDesktopScale();

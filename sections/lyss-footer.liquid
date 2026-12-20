@@ -328,22 +328,19 @@
     margin-top: 4px;
   }
 
-  @media screen and (max-width: 769px) {
+  @media screen and (max-width: 893px) {
     .lyss-footer__content {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      justify-items: stretch;
-      text-align: left;
-      gap: 28px;
-    }
-
-    .lyss-footer__brand,
-    .lyss-footer__copyright,
-    .lyss-footer__column--contact {
-      grid-column: 1 / -1;
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      text-align: center;
+      gap: 8px;
+      padding: 24px 24px 20px;
     }
 
     .lyss-footer__brand {
-      text-align: center;
+      grid-column: 1;
+      grid-row: 1;
+      width: auto;
     }
 
     .lyss-footer__brand a {
@@ -352,16 +349,52 @@
     }
 
     .lyss-footer__column--contact {
-      align-items: flex-end;
-      text-align: right;
+      grid-column: 1;
+      grid-row: 2;
+      width: 100%;
+      align-items: center;
+      text-align: center;
     }
 
     .lyss-footer__contact {
-      justify-content: flex-end;
+      justify-content: center;
+    }
+
+    .lyss-footer__column--pages {
+      grid-column: 1;
+      grid-row: 3;
+      flex-direction: row;
+      justify-content: center;
+      gap: clamp(12px, 4vw, 24px);
+      white-space: nowrap;
+    }
+
+    .lyss-footer__column--legal {
+      grid-column: 1;
+      grid-row: 5;
+      flex-direction: row;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .lyss-footer__column--pages h2,
+    .lyss-footer__column--legal h2,
+    .lyss-footer__column--contact h2 {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
     }
 
     .lyss-footer__copyright {
+      grid-column: 1;
+      grid-row: 4;
       width: 100%;
+      margin-top: 8px;
+      padding-top: 12px;
       text-align: center;
     }
   }
@@ -385,10 +418,10 @@
   }
 
   /*
-   * Web (a partir de 770px): mesmo eixo do header (medido em assets/lyss-landing.js).
+   * Web (a partir de 894px): mesmo eixo do header (medido em assets/lyss-landing.js).
    * Linha 1: logo | links de ajuda | contato. Linha 2: copyright centralizado e links legais à direita.
    */
-  @media screen and (min-width: 770px) {
+  @media screen and (min-width: 894px) {
     .lyss-footer__content {
       max-width: none;
       margin: 0;
@@ -469,7 +502,7 @@
   }
 
   /* Sem espaço para tudo em uma linha: logo e contato ficam juntos, e o resto empilha centralizado. */
-  @media screen and (min-width: 770px) and (max-width: 1099px) {
+  @media screen and (min-width: 894px) and (max-width: 1266px) {
     .lyss-footer__content {
       grid-template-columns: auto minmax(0, 1fr);
     }
