@@ -2381,7 +2381,6 @@ a:hover {
   #b_3647728_1_mubnss3ffdqmds6a9e {
     height: var(--lyss-hero-height-mobile, 561px);
     background-size: cover;
-    background-position: center var(--lyss-hero-image-vertical-mobile, 30%);
   }
 
   #b_3647728_1_179064158586504648 > .center {
@@ -2496,7 +2495,7 @@ a:hover {
     align-items: center;
     gap: 12px;
     padding: 0 16px 28px;
-    transform: translateY(-155px);
+    transform: translateY(calc(-155px + var(--lyss-hero-offset-mobile, 0px)));
     margin-bottom: -155px;
   }
 
@@ -2535,6 +2534,12 @@ a:hover {
     position: relative;
     inset: auto;
     max-width: 100%;
+  }
+
+  #e_3647728_1_179002020522660889,
+  #e_3647728_1_179002315894121373,
+  #e_3647728_1_179002317926242806_d {
+    transform: translateY(var(--lyss-hero-offset-desktop, 0px));
   }
 }
 
