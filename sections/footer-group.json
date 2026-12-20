@@ -31,9 +31,29 @@
             "show_policy": true,
             "policy_label": "Trocas e devoluções",
             "policy_link": "/pages/trocas-e-devolucoes",
+            "show_measurements": true,
+            "measurements_label": "Medidas",
+            "measurements_link": "/pages/medidas",
+            "show_help": true,
+            "help_label": "Central de ajuda",
+            "help_link": "/pages/central-de-ajuda",
+            "text_color": "",
+            "font": "default"
+          }
+        },
+        "legal": {
+          "type": "legal",
+          "settings": {
+            "heading": "Informações legais",
+            "heading_font_choice": "default",
             "show_privacy": true,
             "privacy_label": "Privacidade e cookies",
+            "privacy_label_font_choice": "default",
             "privacy_link": "/pages/privacidade-e-cookies",
+            "show_terms": true,
+            "terms_label": "Termos de uso",
+            "terms_label_font_choice": "default",
+            "terms_link": "/pages/termos-de-uso",
             "text_color": "",
             "font": "default"
           }
@@ -51,6 +71,9 @@
             "show_instagram": true,
             "instagram_label": "Instagram",
             "instagram_url": "https://www.instagram.com/suhellen_rabello",
+            "show_facebook": true,
+            "facebook_label": "Facebook",
+            "facebook_url": "",
             "show_google": true,
             "google_url": "https://share.google/XncEdE1RdlbeFcK5R",
             "google_label": "Avalie no Google",
@@ -62,6 +85,7 @@
           "type": "copyright",
           "settings": {
             "text": "Lyss Jalecos. Todos os direitos reservados.",
+            "cnpj": "70.580.834/0001-07",
             "text_color": "",
             "font": "default"
           }
@@ -70,6 +94,7 @@
       "block_order": [
         "logo",
         "pages",
+        "legal",
         "social",
         "copyright"
       ],
