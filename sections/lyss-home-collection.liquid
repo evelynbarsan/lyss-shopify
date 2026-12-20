@@ -44,7 +44,22 @@
     { "type": "color", "id": "button_background", "label": "Fundo do botão" },
     { "type": "color", "id": "button_text", "label": "Texto do botão" },
     { "type": "color", "id": "button_hover_background", "label": "Fundo ao passar o mouse" },
-    { "type": "color", "id": "button_hover_text", "label": "Texto ao passar o mouse" }
+    { "type": "color", "id": "button_hover_text", "label": "Texto ao passar o mouse" },
+    {"type":"header","content":"Computador"},
+    { "type": "paragraph", "content": "O mosaico usa as 10 fotos dos blocos \"Foto do mosaico\", da esquerda para a direita e de cima para baixo. Sem fotos escolhidas, aparece a imagem atual." },
+    { "type": "checkbox", "id": "mosaic_expand", "label": "Abrir a foto completa ao passar o mouse", "default": true },
+    {
+      "type": "range",
+      "id": "mosaic_expand_size",
+      "label": "Tamanho da foto aberta",
+      "info": "Em relação ao quadrado do mosaico.",
+      "min": 100,
+      "max": 160,
+      "step": 2,
+      "unit": "%",
+      "default": 112,
+      "visible_if": "{{ section.settings.mosaic_expand }}"
+    }
   ],
   "blocks": [
     {
@@ -67,6 +82,48 @@
         { "type": "image_picker", "id": "mobile_image_1", "label": "Primeira imagem no celular" },
         { "type": "image_picker", "id": "mobile_image_2", "label": "Segunda imagem no celular" }
       ]
+    },
+    {
+      "type": "mosaic_tile",
+      "name": "Foto do mosaico",
+      "limit": 10,
+      "settings": [
+        {"type":"header","content":"Computador"},
+        { "type": "image_picker", "id": "image", "label": "Foto completa", "info": "A foto inteira aparece ao passar o mouse; no mosaico ela é cortada em quadrado." },
+        {
+          "type": "range",
+          "id": "crop_x",
+          "label": "Corte: posição horizontal",
+          "info": "0% mostra a esquerda da foto; 100%, a direita.",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "crop_y",
+          "label": "Corte: posição vertical",
+          "info": "0% mostra o topo da foto; 100%, a base.",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "crop_zoom",
+          "label": "Corte: zoom",
+          "info": "Aproxima o quadrado do ponto escolhido acima.",
+          "min": 100,
+          "max": 300,
+          "step": 5,
+          "unit": "%",
+          "default": 100
+        }
+      ]
     }
   ],
   "presets": [
@@ -74,7 +131,17 @@
       "name": "Galeria de modelos",
       "blocks": [
         { "type": "collection_background" },
-        { "type": "collection_art" }
+        { "type": "collection_art" },
+        { "type": "mosaic_tile" },
+        { "type": "mosaic_tile" },
+        { "type": "mosaic_tile" },
+        { "type": "mosaic_tile" },
+        { "type": "mosaic_tile" },
+        { "type": "mosaic_tile" },
+        { "type": "mosaic_tile" },
+        { "type": "mosaic_tile" },
+        { "type": "mosaic_tile" },
+        { "type": "mosaic_tile" }
       ]
     }
   ]

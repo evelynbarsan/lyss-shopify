@@ -68,7 +68,63 @@
     },
     "collection": {
       "type": "lyss-home-collection",
+      "blocks": {
+        "mosaic_1": {
+          "type": "mosaic_tile",
+          "settings": {}
+        },
+        "mosaic_2": {
+          "type": "mosaic_tile",
+          "settings": {}
+        },
+        "mosaic_3": {
+          "type": "mosaic_tile",
+          "settings": {}
+        },
+        "mosaic_4": {
+          "type": "mosaic_tile",
+          "settings": {}
+        },
+        "mosaic_5": {
+          "type": "mosaic_tile",
+          "settings": {}
+        },
+        "mosaic_6": {
+          "type": "mosaic_tile",
+          "settings": {}
+        },
+        "mosaic_7": {
+          "type": "mosaic_tile",
+          "settings": {}
+        },
+        "mosaic_8": {
+          "type": "mosaic_tile",
+          "settings": {}
+        },
+        "mosaic_9": {
+          "type": "mosaic_tile",
+          "settings": {}
+        },
+        "mosaic_10": {
+          "type": "mosaic_tile",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "mosaic_1",
+        "mosaic_2",
+        "mosaic_3",
+        "mosaic_4",
+        "mosaic_5",
+        "mosaic_6",
+        "mosaic_7",
+        "mosaic_8",
+        "mosaic_9",
+        "mosaic_10"
+      ],
       "settings": {
+        "mosaic_expand": true,
+        "mosaic_expand_size": 112,
         "collection_heading": "Conheça a coleção.",
         "collection_heading_font_choice": "default",
         "collection_heading_font": "open_sans_n4",

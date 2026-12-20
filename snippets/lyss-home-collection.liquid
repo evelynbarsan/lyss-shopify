@@ -1,6 +1,17 @@
 {%- assign collection_background = section.blocks | where: 'type', 'collection_background' | first -%}
 {%- assign collection_art = section.blocks | where: 'type', 'collection_art' | first -%}
 {%- assign collection_button_url = section.settings.collection_button_url | default: routes.all_products_collection_url -%}
+{%- assign mosaic_tiles = section.blocks | where: 'type', 'mosaic_tile' -%}
+{%- assign mosaic_has_photo = false -%}
+{%- for tile in mosaic_tiles -%}
+  {%- if tile.settings.image != blank -%}{%- assign mosaic_has_photo = true -%}{%- endif -%}
+{%- endfor -%}
+{%- assign use_mosaic = false -%}
+{%- if mosaic_tiles.size > 0 and mosaic_has_photo -%}
+  {%- assign use_mosaic = true -%}
+{%- elsif mosaic_tiles.size > 0 and collection_art.settings.image == blank -%}
+  {%- assign use_mosaic = true -%}
+{%- endif -%}
 {% if section.settings.collection_heading_font != blank %}
   <style>{{ section.settings.collection_heading_font | font_face: font_display: 'swap' }}</style>
 {% endif %}
@@ -53,13 +64,38 @@
           <div
             class="conteudo imagem elemento_imagem c e_imagem"
             style="z-index:15;border-color:var(--g-border-none-color);border-style:var(--g-border-none-style);border-width:var(--g-border-none-width);filter:saturate(0.83) brightness(0.99) contrast(1.1);opacity:1;border-radius:var(--g-border-none-radius)"
-          ><picture class="lyss-collection-art--desktop">
+          >{% if use_mosaic %}<div class="lyss-mosaic lyss-collection-art--desktop{% if section.settings.mosaic_expand %} lyss-mosaic--expand{% endif %}">
+            {%- for index in (0..9) -%}
+              {%- assign tile = mosaic_tiles[index] -%}
+              {%- assign tile_image = tile.settings.image -%}
+              {%- assign col = index | modulo: 5 -%}
+              {%- assign row = index | divided_by: 5 -%}
+              <div
+                class="lyss-mosaic__tile lyss-mosaic__tile--col-{{ col }} lyss-mosaic__tile--row-{{ row }}"
+                {% if tile_image != blank %}style="--crop-x: {{ tile.settings.crop_x | default: 50 }}%; --crop-y: {{ tile.settings.crop_y | default: 50 }}%; --crop-zoom: {{ tile.settings.crop_zoom | default: 100 | divided_by: 100.0 }};"{% endif %}
+                {{ tile.shopify_attributes }}
+              >
+                {%- if tile_image != blank -%}
+                  <span class="lyss-mosaic__crop">{{ tile_image | image_url: width: 720 | image_tag: loading: 'lazy', class: 'lyss-mosaic__img', widths: '360, 540, 720', sizes: '(min-width: 770px) 22vw, 40vw' }}</span>
+                  {%- if section.settings.mosaic_expand -%}
+                    {%- assign pop_width = section.settings.mosaic_expand_size | default: 112 -%}
+                    {%- if tile_image.aspect_ratio > 1 -%}{%- assign pop_width = pop_width | times: tile_image.aspect_ratio -%}{%- endif -%}
+                    <span class="lyss-mosaic__full" style="--pop-w: {{ pop_width | round: 2 }}%; --pop-ratio: {{ tile_image.aspect_ratio | round: 4 }};">{{ tile_image | image_url: width: 1200 | image_tag: loading: 'lazy', class: 'lyss-mosaic__full-img', alt: '', widths: '600, 900, 1200', sizes: '(min-width: 770px) 40vw, 80vw' }}</span>
+                  {%- endif -%}
+                {%- else -%}
+                  {%- assign sprite_x = col | times: 108.91 | plus: 8.47 -%}
+                  {%- assign sprite_y = row | times: 111.16 | plus: 5.8 -%}
+                  <span class="lyss-mosaic__crop"><img class="lyss-mosaic__sprite" src="{{ 'lyss-image-15.webp' | asset_url }}" alt="" width="1236" height="498" loading="lazy" style="--sprite-x: {{ sprite_x }}; --sprite-y: {{ sprite_y }};"></span>
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
+          </div>{% else %}<picture class="lyss-collection-art--desktop">
             {% if collection_art.settings.image != blank %}
               {{ collection_art.settings.image | image_url: width: 2049 | image_tag: class: 'imagem_fundo', alt: collection_art.settings.image.alt }}
             {% else %}
               <img src="{{ 'lyss-image-15.webp' | asset_url }}" alt class=imagem_fundo width=2049 height=1152>
             {% endif %}
-          </picture>
+          </picture>{% endif %}
           <picture class="lyss-collection-art--mobile">
             {% assign mobile_collection_image = collection_art.settings.mobile_image_1 | default: collection_art.settings.image %}
             {% if mobile_collection_image != blank %}

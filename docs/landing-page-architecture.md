@@ -14,6 +14,8 @@ O HTML de cada área fica no snippet de mesmo nome em `snippets/`. Os blocos den
 
 No **Banner inicial**, configure separadamente para computador e celular as cores, o alinhamento e a sombra do título e do texto de apoio. Também é possível ajustar o degradê sobre a imagem e ativar ou desativar e ajustar a cor, a opacidade e a altura do degradê na base do celular. Valores de altura mais negativos estendem o degradê para cima; -14 px mantém a aparência original. A logo é exibida no cabeçalho, não no banner.
 
+Na **Galeria de modelos**, no computador, as 10 fotos são blocos **Foto do mosaico** (esquerda para a direita, de cima para baixo). Em cada bloco, escolha a foto completa e a posição e o zoom do corte quadrado; ao passar o mouse, a foto inteira abre dentro do bloco, e o tamanho dela é ajustado na seção. Enquanto uma foto não for escolhida, o quadrado mostra o recorte da imagem antiga (`lyss-image-15.webp`). No celular continuam as duas imagens da galeria.
+
 No celular, o enquadramento do banner prioriza a área à esquerda da modelo. Aumentar a altura pode ampliar a imagem e cortar suas laterais, conforme a largura da tela.
 
 No celular, o link da coleção aparece quando o botão principal está desativado e pode ser alterado ou ocultado no editor. Ao centralizar a logo no cabeçalho, o menu fica à esquerda e a sacola à direita; o alinhamento à esquerda mantém o layout anterior.
