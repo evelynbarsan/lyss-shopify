@@ -2363,16 +2363,14 @@ a:hover {
 }
 
 @media (max-width: 769px) {
-  #b_3647728_1_mubnss3ffdqmds6a9e::before {
+  #b_3647728_1_mubnss3ffdqmds6a9e.lyss-hero--mobile-fade::before {
     position: absolute;
     z-index: 4;
     right: 0;
     left: 0;
     bottom: 0;
-    height: 260px;
-    background:
-      linear-gradient(to bottom, transparent, var(--lyss-hero-mobile-fade-color, rgba(79, 40, 21, 0.5)) 55%, transparent),
-      linear-gradient(to bottom, transparent, var(--g-color-base));
+    height: clamp(80px, 28vw, 140px);
+    background: linear-gradient(to top, var(--lyss-hero-mobile-fade-color, rgba(79, 40, 21, 0.5)), transparent);
     pointer-events: none;
     content: '';
   }
@@ -2406,6 +2404,7 @@ a:hover {
     top: -35px;
     z-index: 20;
     width: 276px;
+    transform: translateY(-100px);
     --gp-typo-scale: 1.8;
   }
   #e_3647728_1_179064176703267442_m .c {

@@ -28,7 +28,7 @@
 
     <div
       id=b_3647728_1_mubnss3ffdqmds6a9e
-      class="block gpc-b gpr14{% unless section.settings.show_hero_button %} lyss-hero--without-button{% endunless %}{% if section.settings.hero_text_shadow %} lyss-hero--text-shadow{% endif %}"
+      class="block gpc-b gpr14{% unless section.settings.show_hero_button %} lyss-hero--without-button{% endunless %}{% if section.settings.hero_text_shadow %} lyss-hero--text-shadow{% endif %}{% if section.settings.hero_mobile_fade_enabled %} lyss-hero--mobile-fade{% endif %}"
       style="
         --lyss-hero-height-desktop: calc({{ hero_background.settings.desktop_height | default: 500 }}px + var(--lyss-hero-header-height-extra, 0px));
         --lyss-hero-height-mobile: calc({{ hero_background.settings.mobile_height | default: 500 }}px + var(--lyss-hero-header-height-extra, 0px));

@@ -101,7 +101,14 @@
       "default": 50
     },
     { "type": "header", "content": "Degradê da base no celular" },
-    { "type": "color", "id": "hero_mobile_fade_color", "label": "Cor do degradê", "default": "#4f2815" },
+    { "type": "checkbox", "id": "hero_mobile_fade_enabled", "label": "Mostrar degradê da base", "default": true },
+    {
+      "type": "color",
+      "id": "hero_mobile_fade_color",
+      "label": "Cor do degradê",
+      "default": "#4f2815",
+      "visible_if": "{{ section.settings.hero_mobile_fade_enabled }}"
+    },
     {
       "type": "range",
       "id": "hero_mobile_fade_opacity",
@@ -110,7 +117,8 @@
       "max": 100,
       "step": 5,
       "unit": "%",
-      "default": 50
+      "default": 50,
+      "visible_if": "{{ section.settings.hero_mobile_fade_enabled }}"
     },
     { "type": "header", "content": "Botão" },
     { "type": "checkbox", "id": "show_hero_button", "label": "Mostrar botão", "default": true },

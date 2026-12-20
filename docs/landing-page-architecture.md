@@ -12,7 +12,7 @@ Cada área principal da página inicial é uma seção Shopify independente, lis
 
 O HTML de cada área fica no snippet de mesmo nome em `snippets/`. Os blocos dentro dessas seções são para editar conteúdo repetível, como públicos, diferenciais e fotos; não substituem as seções independentes.
 
-No **Banner inicial**, configure separadamente para computador e celular as cores e o alinhamento do título e do texto de apoio. As cores móveis vazias usam as cores do computador. Também é possível ajustar a sombra, o degradê sobre a imagem e a cor e opacidade da transição na base do celular. A logo é exibida no cabeçalho, não no banner.
+No **Banner inicial**, configure separadamente para computador e celular as cores e o alinhamento do título e do texto de apoio. As cores móveis vazias usam as cores do computador. Também é possível ajustar a sombra e o degradê sobre a imagem, além de ativar ou desativar e ajustar a cor e a opacidade do degradê na base do celular. A logo é exibida no cabeçalho, não no banner.
 
 No celular, o link da coleção aparece quando o botão principal está desativado e pode ser alterado ou ocultado no editor. Ao centralizar a logo no cabeçalho, o menu fica à esquerda e a sacola à direita; o alinhamento à esquerda mantém o layout anterior.
 
