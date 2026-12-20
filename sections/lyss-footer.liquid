@@ -128,8 +128,10 @@
                   </svg>
                   <span style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'email_address_font_choice' %}">{{ block.settings.email_address | escape }}</span>
                 </a>
+                <span class="lyss-footer__contact-divider" aria-hidden="true"></span>
               {% elsif block.settings.show_email and request.design_mode %}
                 <span class="lyss-footer__email lyss-footer__email--unset">Adicione o endereço de e-mail</span>
+                <span class="lyss-footer__contact-divider" aria-hidden="true"></span>
               {% endif %}
               {% if block.settings.show_whatsapp and whatsapp_number != blank %}
                 <a class="lyss-footer__whatsapp lyss-footer__social-link" href="https://wa.me/{{ whatsapp_number | escape }}" target="_blank" rel="noopener noreferrer" aria-label="{{ block.settings.whatsapp_label | escape }}: {{ section.settings.whatsapp_number | escape }}">
@@ -194,7 +196,7 @@
     margin: 0 auto;
     padding: 48px clamp(24px, 5vw, 72px) 24px;
     display: grid;
-    grid-template-columns: minmax(100px, 0.7fr) minmax(150px, 1fr) minmax(150px, 1fr) minmax(270px, 1.6fr);
+    grid-template-columns: minmax(100px, 0.7fr) minmax(150px, 1fr) minmax(150px, 1fr) minmax(390px, 2.2fr);
     gap: 32px;
   }
 
@@ -257,6 +259,13 @@
 
   .lyss-footer__contact {
     flex-wrap: nowrap;
+    width: 100%;
+    justify-content: flex-end;
+    white-space: nowrap;
+  }
+
+  .lyss-footer__column--contact {
+    align-items: flex-end;
   }
 
   .lyss-footer__whatsapp {
@@ -343,12 +352,12 @@
     }
 
     .lyss-footer__column--contact {
-      align-items: center;
-      text-align: center;
+      align-items: flex-end;
+      text-align: right;
     }
 
     .lyss-footer__contact {
-      justify-content: center;
+      justify-content: flex-end;
     }
 
     .lyss-footer__copyright {
