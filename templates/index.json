@@ -42,7 +42,7 @@
         "hero_gradient_color": "{{ settings.color_palette.color1 }}",
         "hero_gradient_opacity": 30,
         "hero_mobile_fade_color": "#4f2815",
-        "hero_mobile_fade_opacity": 100,
+        "hero_mobile_fade_opacity": 0,
         "show_hero_button": false,
         "hero_button_label": "Quero fazer meu orçamento",
         "hero_button_url": "",
