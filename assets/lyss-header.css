@@ -944,6 +944,11 @@ body {
     --lyss-header-icon-size: 20px;
   }
 
+  #header-component[data-lyss-header-style='classic'] .header__row--top .header__columns,
+  #header-component[data-lyss-header-style='modern'] .header__row--top .header__columns {
+    padding-inline: clamp(24px, 3vw, 48px);
+  }
+
   #header-component[data-lyss-header-style='classic'] .header__row--top {
     width: 100%;
     margin-inline: 0;
@@ -980,7 +985,7 @@ body {
 
   #header-component[data-lyss-header-style='classic'] .header__column--right {
     grid-area: right;
-    transform: translateX(12px);
+    transform: translateX(-12px);
   }
 
   #header-component[data-lyss-header-style='classic'][data-lyss-desktop-logo-alignment='left'] .header__column--left {
