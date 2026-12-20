@@ -41,7 +41,7 @@
         "hero_shadow_color_mobile": "#000000",
         "hero_shadow_intensity_mobile": 35,
         "hero_mobile_fade_enabled": true,
-        "hero_mobile_fade_color": "#F1ECE7",
+        "hero_mobile_fade_color": "#f1ece7",
         "hero_mobile_fade_opacity": 65,
         "hero_mobile_fade_height": -179,
         "show_hero_mobile_link": false,
@@ -290,7 +290,7 @@
       },
       "name": "t:names.products_carousel",
       "settings": {
-        "columns": 3,
+        "columns": 5,
         "carousel_on_mobile": false,
         "mobile_columns": "2",
         "mobile_card_size": "60cqw",
