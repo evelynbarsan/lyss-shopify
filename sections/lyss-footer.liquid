@@ -248,6 +248,11 @@
     text-decoration: underline;
   }
 
+  .lyss-footer__column--legal a {
+    color: #a5967b;
+    font-size: 11px;
+  }
+
   .lyss-footer__contact,
   .lyss-footer__whatsapp,
   .lyss-footer__email,
@@ -333,8 +338,9 @@
       grid-template-columns: minmax(0, 1fr);
       justify-items: center;
       text-align: center;
-      gap: 8px;
-      padding: 24px 24px 20px;
+      row-gap: 40px;
+      column-gap: 24px;
+      padding: 40px 24px 24px;
     }
 
     .lyss-footer__brand {
@@ -350,7 +356,7 @@
 
     .lyss-footer__column--contact {
       grid-column: 1;
-      grid-row: 2;
+      grid-row: 3;
       width: 100%;
       align-items: center;
       text-align: center;
@@ -362,7 +368,7 @@
 
     .lyss-footer__column--pages {
       grid-column: 1;
-      grid-row: 3;
+      grid-row: 2;
       flex-direction: row;
       justify-content: center;
       gap: clamp(12px, 4vw, 24px);
@@ -375,6 +381,10 @@
       flex-direction: row;
       justify-content: center;
       gap: 20px;
+    }
+
+    .lyss-footer__column--legal a {
+      font-size: 10px;
     }
 
     .lyss-footer__column--pages h2,
@@ -393,7 +403,7 @@
       grid-column: 1;
       grid-row: 4;
       width: 100%;
-      margin-top: 8px;
+      margin-top: 0;
       padding-top: 12px;
       text-align: center;
     }
