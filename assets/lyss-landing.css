@@ -2404,7 +2404,6 @@ a:hover {
     top: -35px;
     z-index: 20;
     width: 276px;
-    transform: translateY(-100px);
     --gp-typo-scale: 1.8;
   }
   #e_3647728_1_179064176703267442_m .c {
@@ -2465,8 +2464,8 @@ a:hover {
     align-items: center;
     gap: 12px;
     padding: 0 16px 28px;
-    transform: translateY(-55px);
-    margin-bottom: -55px;
+    transform: translateY(-155px);
+    margin-bottom: -155px;
   }
 
   #b_3647728_1_179064158586504648 > .center > .element {
