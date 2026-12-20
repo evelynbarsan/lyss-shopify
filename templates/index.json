@@ -15,10 +15,10 @@
         "hero_background": {
           "type": "hero_background",
           "settings": {
-            "image": "shopify://shop_images/LP_Lyss_Jalecos_18.jpg",
-            "image_crop_position": "top",
             "desktop_height": 500,
-            "mobile_height": 737
+            "mobile_height": 737,
+            "image": "shopify://shop_images/LP_Lyss_Jalecos_18.jpg",
+            "image_crop_position": "top"
           }
         }
       },
@@ -26,33 +26,40 @@
         "hero_background"
       ],
       "settings": {
-        "hero_heading": "Estilo e atitude para quem veste a própria profissão.",
         "hero_heading_offset_desktop": -2,
-        "hero_heading_offset_mobile": -114,
-        "hero_heading_font": "glacial_regular",
-        "hero_subheading": "Peças com modelagem moderna, feitas para quem trabalha com presença.",
         "hero_heading_color": "#714e1f",
         "hero_subheading_color": "#ffffff",
+        "hero_text_alignment_desktop": "left",
+        "hero_text_shadow": false,
+        "hero_shadow_color": "#684d2c",
+        "hero_shadow_intensity": 30,
+        "hero_heading_offset_mobile": -170,
         "hero_heading_color_mobile": "#714e1f",
         "hero_subheading_color_mobile": "#714e1f",
-        "hero_text_alignment_desktop": "left",
         "hero_text_alignment_mobile": "center",
-        "hero_text_shadow": true,
-        "hero_shadow_color": "#684d2c",
-        "hero_shadow_intensity": 25,
+        "hero_text_shadow_mobile": true,
+        "hero_shadow_color_mobile": "#000000",
+        "hero_shadow_intensity_mobile": 35,
+        "hero_mobile_fade_enabled": true,
+        "hero_mobile_fade_color": "#F1ECE7",
+        "hero_mobile_fade_opacity": 65,
+        "hero_mobile_fade_height": -179,
+        "show_hero_mobile_link": false,
+        "hero_mobile_link_label": "Explorar a coleção",
+        "hero_mobile_link_label_font_choice": "default",
+        "hero_mobile_link_url": "",
+        "hero_heading": "Estilo e atitude para quem veste a própria profissão.",
+        "hero_heading_font_choice": "default",
+        "hero_heading_font": "glacial_regular",
+        "hero_subheading": "Peças com modelagem moderna, feitas para quem trabalha com presença.",
+        "hero_subheading_font_choice": "default",
         "hero_gradient_enabled": true,
         "hero_gradient_color": "{{ settings.color_palette.color1 }}",
         "hero_gradient_opacity": 30,
-        "hero_mobile_fade_enabled": true,
-        "hero_mobile_fade_color": "{{ settings.color_palette.background }}",
-        "hero_mobile_fade_opacity": 100,
-        "hero_mobile_fade_height": -14,
         "show_hero_button": false,
         "hero_button_label": "Quero fazer meu orçamento",
+        "hero_button_label_font_choice": "default",
         "hero_button_url": "",
-        "show_hero_mobile_link": false,
-        "hero_mobile_link_label": "Explorar a coleção",
-        "hero_mobile_link_url": "",
         "button_background": "",
         "button_text": "",
         "button_hover_background": "",
@@ -63,10 +70,13 @@
       "type": "lyss-home-collection",
       "settings": {
         "collection_heading": "Conheça a coleção.",
+        "collection_heading_font_choice": "default",
         "collection_heading_font": "open_sans_n4",
         "collection_subheading": "Modelos, cores e detalhes para todos os estilos.",
+        "collection_subheading_font_choice": "default",
         "show_collection_button": true,
         "collection_button_label": "Ver todos modelos",
+        "collection_button_label_font_choice": "default",
         "collection_button_url": "",
         "button_background": "#714e1f",
         "button_text": "{{ settings.color_palette.background }}",
@@ -83,17 +93,17 @@
           "static": true,
           "settings": {
             "content_direction": "row",
+            "width": "fill",
+            "custom_width": 100,
             "vertical_on_mobile": false,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
             "horizontal_alignment": "space-between",
             "vertical_alignment": "flex-end",
             "align_baseline": true,
             "horizontal_alignment_flex_direction_column": "flex-start",
             "vertical_alignment_flex_direction_column": "center",
             "gap": 12,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
             "height": "fit",
             "custom_height": 100,
             "background_media": "none",
@@ -116,6 +126,7 @@
               "name": "t:names.collection_title",
               "settings": {
                 "text": "",
+                "text_font": "default",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
@@ -182,17 +193,17 @@
               "name": "t:names.group",
               "settings": {
                 "content_direction": "column",
+                "width": "fill",
+                "custom_width": 100,
                 "vertical_on_mobile": true,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
                 "horizontal_alignment": "space-between",
                 "vertical_alignment": "flex-end",
                 "align_baseline": false,
                 "horizontal_alignment_flex_direction_column": "flex-start",
                 "vertical_alignment_flex_direction_column": "center",
                 "gap": 4,
-                "width": "fill",
-                "custom_width": 100,
-                "width_mobile": "fill",
-                "custom_width_mobile": 100,
                 "height": "fit",
                 "custom_height": 100,
                 "background_media": "none",
@@ -279,16 +290,16 @@
       },
       "name": "t:names.products_carousel",
       "settings": {
+        "columns": 3,
+        "carousel_on_mobile": false,
+        "mobile_columns": "2",
+        "mobile_card_size": "60cqw",
         "collection": "",
         "show_all_products": true,
         "center_carousel": true,
         "swatches_on_image": false,
         "layout_type": "carousel",
-        "carousel_on_mobile": false,
         "max_products": 8,
-        "columns": 3,
-        "mobile_columns": "2",
-        "mobile_card_size": "60cqw",
         "columns_gap": 12,
         "rows_gap": 24,
         "icons_style": "arrow",
@@ -312,35 +323,45 @@
           "type": "benefit_item",
           "settings": {
             "title": "Modelagem moderna",
-            "description": "Peças que valorizam o corpo, sem o modelo tradicional."
+            "title_font_choice": "default",
+            "description": "Peças que valorizam o corpo, sem o modelo tradicional.",
+            "description_font_choice": "default"
           }
         },
         "benefit_2": {
           "type": "benefit_item",
           "settings": {
             "title": "Personalização",
-            "description": "Peças com nome, profissão ou logomarca da clínica"
+            "title_font_choice": "default",
+            "description": "Peças com nome, profissão ou logomarca da clínica",
+            "description_font_choice": "default"
           }
         },
         "benefit_3": {
           "type": "benefit_item",
           "settings": {
             "title": "Variedade",
-            "description": "Modelos e cores para todos os estilos."
+            "title_font_choice": "default",
+            "description": "Modelos e cores para todos os estilos.",
+            "description_font_choice": "default"
           }
         },
         "benefit_4": {
           "type": "benefit_item",
           "settings": {
             "title": "Atendimento direto",
-            "description": "Contato próximo, do orçamento à entrega, pelo WhatsApp."
+            "title_font_choice": "default",
+            "description": "Contato próximo, do orçamento à entrega, pelo WhatsApp.",
+            "description_font_choice": "default"
           }
         },
         "benefit_5": {
           "type": "benefit_item",
           "settings": {
             "title": "Atacado",
-            "description": "Condições especiais para pedidos em maior quantidade."
+            "title_font_choice": "default",
+            "description": "Condições especiais para pedidos em maior quantidade.",
+            "description_font_choice": "default"
           }
         },
         "gallery_1": {
@@ -403,6 +424,7 @@
       ],
       "settings": {
         "features_heading": "Por que escolher a Lyss Jalecos",
+        "features_heading_font_choice": "default",
         "features_heading_font": "open_sans_n4"
       }
     },
@@ -412,25 +434,29 @@
         "audience_1": {
           "type": "audience_item",
           "settings": {
-            "title": "Turmas de faculdade da área da saúde"
+            "title": "Turmas de faculdade da área da saúde",
+            "title_font_choice": "default"
           }
         },
         "audience_2": {
           "type": "audience_item",
           "settings": {
-            "title": "Clínicas médicas"
+            "title": "Clínicas médicas",
+            "title_font_choice": "default"
           }
         },
         "audience_3": {
           "type": "audience_item",
           "settings": {
-            "title": "Clínicas veterinárias"
+            "title": "Clínicas veterinárias",
+            "title_font_choice": "default"
           }
         },
         "audience_4": {
           "type": "audience_item",
           "settings": {
-            "title": "Clínicas de estética e beleza"
+            "title": "Clínicas de estética e beleza",
+            "title_font_choice": "default"
           }
         }
       },
@@ -442,9 +468,11 @@
       ],
       "settings": {
         "audience_heading": "Feito para quem representa a profissão com estilo.",
+        "audience_heading_font_choice": "default",
         "audience_heading_font": "open_sans_n4",
         "show_audience_button": false,
         "audience_button_label": "Quero ver os modelos",
+        "audience_button_label_font_choice": "default",
         "audience_button_url": "shopify://collections/all",
         "button_background": "",
         "button_text": "",
@@ -467,10 +495,13 @@
       ],
       "settings": {
         "cta_heading": "Vista-se com estilo.",
+        "cta_heading_font_choice": "default",
         "cta_heading_font": "open_sans_n4",
         "cta_body": "Fale agora com a Lyss Jalecos e garanta o jaleco ou scrub da sua turma ou clínica. Condições especiais também para pedidos em atacado.",
+        "cta_body_font_choice": "default",
         "show_cta_button": true,
         "cta_button_label": "Quero fazer meu pedido",
+        "cta_button_label_font_choice": "default",
         "cta_button_url": "https://wa.me/5547988185859?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20e%20saber%20mais%20sobre%20os%20modelos%20e%20condi%C3%A7%C3%B5es%20de%20compra.",
         "button_background": "",
         "button_text": "",
