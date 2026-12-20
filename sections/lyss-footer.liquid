@@ -56,7 +56,7 @@
             endif
           %}
           {% if show_pages %}
-            <nav class="lyss-footer__column{% if block.settings.font != 'default' and block.settings.font != blank %} lyss-footer__column--custom-font{% endif %}" style="{{ block_style | strip }}" aria-label="{{ block.settings.heading | escape }}" {{ block.shopify_attributes }}>
+            <nav class="lyss-footer__column lyss-footer__column--pages{% if block.settings.font != 'default' and block.settings.font != blank %} lyss-footer__column--custom-font{% endif %}" style="{{ block_style | strip }}" aria-label="{{ block.settings.heading | escape }}" {{ block.shopify_attributes }}>
               <h2 style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'heading_font_choice' %}">{{ block.settings.heading | escape }}</h2>
               {% if block.settings.show_about %}
                 {% if about_url != blank %}
@@ -107,7 +107,7 @@
           {% elsif terms_url == blank %}
             {% assign terms_url = '/pages/termos-de-uso' %}
           {% endif %}
-          <nav class="lyss-footer__column{% if block.settings.font != 'default' and block.settings.font != blank %} lyss-footer__column--custom-font{% endif %}" style="{{ block_style | strip }}" aria-label="{{ block.settings.heading | escape }}" {{ block.shopify_attributes }}>
+          <nav class="lyss-footer__column lyss-footer__column--legal{% if block.settings.font != 'default' and block.settings.font != blank %} lyss-footer__column--custom-font{% endif %}" style="{{ block_style | strip }}" aria-label="{{ block.settings.heading | escape }}" {{ block.shopify_attributes }}>
             <h2 style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'heading_font_choice' %}">{{ block.settings.heading | escape }}</h2>
             {% if block.settings.show_privacy %}
               <a href="{{ privacy_url | escape }}" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'privacy_label_font_choice' %}">{{ block.settings.privacy_label | escape }}</a>
@@ -381,6 +381,90 @@
     .lyss-footer__column {
       align-items: center;
       width: 100%;
+    }
+  }
+
+  /*
+   * Web (a partir de 770px): mesmo eixo do header (medido em assets/lyss-landing.js).
+   * Linha 1: logo | links de ajuda | contato. Linha 2: copyright centralizado e links legais à direita.
+   */
+  @media screen and (min-width: 770px) {
+    .lyss-footer__content {
+      max-width: none;
+      margin: 0;
+      padding: 40px var(--lyss-axis-right-gap, 120px) 28px var(--lyss-axis-left, 120px);
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      grid-auto-flow: row;
+      align-items: center;
+      gap: 24px 32px;
+    }
+
+    .lyss-footer__brand {
+      grid-area: 1 / 1;
+      justify-self: start;
+    }
+
+    .lyss-footer__brand a {
+      margin-left: calc(-1 * var(--lyss-footer-logo-inset, 0px));
+    }
+
+    .lyss-footer__column--pages {
+      grid-area: 1 / 2;
+      flex-direction: row;
+      align-items: center;
+      gap: 32px;
+      white-space: nowrap;
+    }
+
+    .lyss-footer__column--contact {
+      grid-area: 1 / 3;
+      justify-self: end;
+      align-items: flex-end;
+    }
+
+    .lyss-footer__column--pages h2,
+    .lyss-footer__column--legal h2,
+    .lyss-footer__column--contact h2 {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .lyss-footer__column--legal {
+      grid-area: 2 / 3;
+      z-index: 1;
+      justify-self: end;
+      flex-direction: row;
+      align-items: center;
+      gap: 20px;
+      padding-top: 20px;
+      white-space: nowrap;
+    }
+
+    .lyss-footer__column--legal a {
+      font-size: 11px;
+    }
+
+    .lyss-footer__copyright {
+      grid-area: 2 / 1 / 3 / -1;
+    }
+
+    /* Alinha a borda do último ícone com o eixo (o ícone tem 4px de respiro dentro da caixa). */
+    .lyss-footer__contact > .lyss-footer__social-link:last-child {
+      margin-right: -4px;
+    }
+  }
+
+  /* Sem espaço para copyright e links legais na mesma linha: os links descem para uma linha própria. */
+  @media screen and (min-width: 770px) and (max-width: 1019px) {
+    .lyss-footer__column--legal {
+      grid-area: 3 / 1 / 4 / -1;
+      justify-self: center;
+      padding-top: 0;
     }
   }
 {% endstylesheet %}

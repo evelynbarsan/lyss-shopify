@@ -1,20 +1,6 @@
 function updateLyssDesktopScale() {
   const desktopScale = String(Math.min(document.documentElement.clientWidth / 980, 1));
   const mobileScale = String(Math.min(document.documentElement.clientWidth / 360, 1));
-  const scale = Number(desktopScale);
-  const headerLogo = document.querySelector('#header-component .lyss-header-logo');
-  const headerRow = document.querySelector('#header-component .header__row--top');
-
-  if (headerLogo && headerRow) {
-    const logoRect = headerLogo.getBoundingClientRect();
-    const rowRect = headerRow.getBoundingClientRect();
-    const contentLeft = logoRect.left;
-    const contentRight = rowRect.right;
-    document.documentElement.style.setProperty('--lyss-desktop-content-left', `${contentLeft / scale}px`);
-    document.documentElement.style.setProperty('--lyss-desktop-content-width', `${Math.max(320, contentRight - contentLeft) / scale}px`);
-  } else {
-    document.documentElement.style.removeProperty('--lyss-desktop-content-width');
-  }
 
   document.querySelectorAll('.lyss-landing-section').forEach((section) => {
     section.style.setProperty('--lyss-desktop-scale', desktopScale);
@@ -24,6 +10,108 @@ function updateLyssDesktopScale() {
 
 updateLyssDesktopScale();
 window.addEventListener('resize', updateLyssDesktopScale);
+
+/*
+ * Eixo do header (web, a partir de 770px): vai da borda visível da logo até a borda do último
+ * ícone do header. As seções da home usam essas variáveis em assets/lyss-landing.css para
+ * alinhar conteúdo e escalar textos junto com o eixo.
+ */
+const lyssLogoInsets = new Map();
+
+// Fração da largura da imagem que é transparente à esquerda (margem interna da arte da logo).
+function readLyssLogoInset(image) {
+  const key = image.currentSrc || image.src;
+  if (!key || lyssLogoInsets.has(key)) return;
+  lyssLogoInsets.set(key, 0);
+
+  const probe = new Image();
+  probe.crossOrigin = 'anonymous';
+  probe.onload = () => {
+    try {
+      const canvas = document.createElement('canvas');
+      canvas.width = probe.naturalWidth;
+      canvas.height = probe.naturalHeight;
+      const context = canvas.getContext('2d');
+      context.drawImage(probe, 0, 0);
+      const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
+      let firstColumn = canvas.width;
+      for (let y = 0; y < canvas.height; y++) {
+        for (let x = 0; x < firstColumn; x++) {
+          if (data[(y * canvas.width + x) * 4 + 3] > 40) {
+            firstColumn = x;
+            break;
+          }
+        }
+      }
+      lyssLogoInsets.set(key, firstColumn >= canvas.width ? 0 : firstColumn / canvas.width);
+      updateLyssAxis();
+    } catch (error) {
+      lyssLogoInsets.set(key, 0);
+    }
+  };
+  probe.src = key;
+}
+
+// Quanto da caixa da imagem fica vazio à esquerda do desenho, em px já renderizados.
+function lyssLogoInsetPx(image) {
+  readLyssLogoInset(image);
+  const box = image.getBoundingClientRect();
+  const insetRatio = lyssLogoInsets.get(image.currentSrc || image.src) || 0;
+  if (!box.width || !image.naturalWidth) return 0;
+
+  let drawnWidth = box.width;
+  let offset = 0;
+  if (getComputedStyle(image).objectFit === 'contain') {
+    drawnWidth = image.naturalWidth * Math.min(box.width / image.naturalWidth, box.height / image.naturalHeight);
+    offset = (box.width - drawnWidth) / 2;
+  }
+  return offset + insetRatio * drawnWidth;
+}
+
+function updateLyssAxis() {
+  const root = document.documentElement;
+  const logo = document.querySelector('#header-component .lyss-header-logo img');
+  const icons = Array.from(document.querySelectorAll('#header-component .header__column--right svg'))
+    .map((icon) => icon.getBoundingClientRect())
+    .filter((box) => box.width > 0 && box.height > 0);
+  const properties = ['--lyss-axis-left', '--lyss-axis-width', '--lyss-axis-w', '--lyss-axis-right-gap', '--lyss-footer-logo-inset'];
+
+  if (!logo || !icons.length || !window.matchMedia('(min-width: 770px)').matches) {
+    properties.forEach((property) => root.style.removeProperty(property));
+    return;
+  }
+
+  const left = logo.getBoundingClientRect().left + lyssLogoInsetPx(logo);
+  const right = Math.max(...icons.map((box) => box.right));
+  root.style.setProperty('--lyss-axis-left', `${left.toFixed(2)}px`);
+  root.style.setProperty('--lyss-axis-width', `${(right - left).toFixed(2)}px`);
+  root.style.setProperty('--lyss-axis-w', (right - left).toFixed(2));
+  root.style.setProperty('--lyss-axis-right-gap', `${Math.max(0, root.clientWidth - right).toFixed(2)}px`);
+
+  const footerLogo = document.querySelector('.lyss-footer__logo');
+  if (footerLogo) root.style.setProperty('--lyss-footer-logo-inset', `${lyssLogoInsetPx(footerLogo).toFixed(2)}px`);
+}
+
+let lyssAxisFrame = 0;
+function scheduleLyssAxis() {
+  cancelAnimationFrame(lyssAxisFrame);
+  lyssAxisFrame = requestAnimationFrame(updateLyssAxis);
+}
+
+updateLyssAxis();
+window.addEventListener('resize', scheduleLyssAxis);
+window.addEventListener('load', scheduleLyssAxis);
+document.fonts?.ready.then(scheduleLyssAxis);
+document.querySelectorAll('#header-component .lyss-header-logo img, .lyss-footer__logo').forEach((image) => {
+  image.addEventListener('load', scheduleLyssAxis);
+});
+if ('ResizeObserver' in window) {
+  const axisObserver = new ResizeObserver(scheduleLyssAxis);
+  const headerRow = document.querySelector('#header-component .header__row--top');
+  if (headerRow) axisObserver.observe(headerRow);
+}
+document.addEventListener('shopify:section:load', scheduleLyssAxis);
+document.addEventListener('shopify:section:reorder', scheduleLyssAxis);
 
 function initializeLyssCarousel(carousel) {
   if (carousel.classList.contains('lyss-carousel-ready')) return;

@@ -24,18 +24,6 @@
 }
 
 @media screen and (min-width: 770px) {
-  #header-component {
-    --lyss-header-content-edge: 48px;
-  }
-
-  #header-component[data-lyss-header-style='classic'] {
-    --lyss-header-content-edge: calc((100vw - min(91vw, 980px)) / 2 + 48px);
-  }
-
-  #header-component[data-lyss-header-style='modern'] {
-    --lyss-header-content-edge: calc((100vw - min(82vw, 1320px)) / 2 + 48px);
-  }
-
   #header-component[data-menu-style='menu'] .header__column--right .search-action:not(.search-action--text):has(~ header-actions:not(.header-actions--text)) {
     margin-inline-end: calc(14.4px - clamp(8px, 1.5vw, 24px));
   }

@@ -2533,70 +2533,6 @@ body.lyss-home .gpc-lgpd-cor_ffffff {
   }
 }
 
-@media (min-width: 501px) {
-  :root {
-    --lyss-desktop-content-width: var(--lyss-desktop-content-width, min(980px, calc(100vw - 96px)));
-  }
-
-  #b_3647728_1_179002589237243521 {
-    width: var(--lyss-desktop-content-width);
-    max-width: 980px;
-    margin-left: var(--lyss-desktop-content-left, 48px);
-    margin-right: 0;
-  }
-
-  #b_3647728_1_179002589237243521 > .center {
-    width: 100%;
-  }
-
-  #e_3647728_1_179063572783141908 {
-    left: 0;
-    width: 100%;
-  }
-
-  #e_3647728_1_179063572783141908 h2 {
-    font-size: clamp(24px, 2.55vw, 34px);
-    text-align: left;
-  }
-
-  #e_3647728_1_179063588008845704 {
-    left: 0;
-    width: 100%;
-  }
-
-  #e_3647728_1_179063588008845704 h2 {
-    font-size: clamp(14px, 1.5vw, 20px);
-    text-align: left;
-  }
-
-  #e_3647728_1_179063627483948551 {
-    left: 0;
-    width: 100%;
-  }
-
-  #e_3647728_1_179063627483948551 .c {
-    width: 100%;
-  }
-
-  [data-testid="product-list"] {
-    width: var(--lyss-desktop-content-width);
-    max-width: 980px;
-    margin-left: var(--lyss-desktop-content-left, 48px);
-    margin-right: 0;
-  }
-
-  [data-testid="product-list"] .section-resource-list__header,
-  [data-testid="product-list"] .section-resource-list__content,
-  [data-testid="product-list"] .resource-list {
-    width: 100%;
-  }
-
-  [data-testid="product-list"] .section-resource-list__header h2,
-  [data-testid="product-list"] h2 {
-    font-size: clamp(18px, 1.55vw, 24px);
-  }
-}
-
 @media (max-width: 500px) {
   #b_3647728_1_179064158586504648 {
     height: auto;
@@ -2738,5 +2674,130 @@ body.lyss-home .gpc-lgpd-cor_ffffff {
   [data-testid="product-list"] .product-card,
   [data-testid="product-list"] .resource-list__slide {
     max-width: 100%;
+  }
+}
+
+/*
+ * Alinhamento ao eixo do header (web, a partir de 770px).
+ * --lyss-axis-left e --lyss-axis-w (px, sem unidade) são medidos em assets/lyss-landing.js:
+ * vão da borda visível da logo até a borda do último ícone do header.
+ * Cada bloco é um canvas de 980px; o zoom do canvas encaixa o conteúdo no eixo e faz os
+ * textos acompanharem a largura proporcionalmente. O mobile não é afetado.
+ */
+@media (min-width: 770px) {
+  :root {
+    --lyss-axis-left: 120px;
+    --lyss-axis-w: 940;
+    --lyss-axis-width: calc(100vw - 240px);
+    --lyss-axis-right-gap: 120px;
+  }
+
+  /* Substitui o zoom antigo de 501-989px: a escala agora é calculada por bloco. */
+  .lyss-landing-section {
+    zoom: 1;
+    min-width: 0;
+  }
+
+  /* Banner principal: só o texto é reposicionado e escalado; a imagem continua de ponta a ponta. */
+  #b_3647728_1_mubnss3ffdqmds6a9e {
+    --lyss-s: calc(var(--lyss-axis-w) / 940);
+  }
+
+  #b_3647728_1_mubnss3ffdqmds6a9e > .center {
+    zoom: var(--lyss-s);
+    margin-left: calc(var(--lyss-axis-left) / var(--lyss-s) - 78px);
+    margin-right: 0;
+  }
+
+  /* Galeria de modelos: as 10 fotos (1202px úteis dentro da arte de 1236px) ocupam o eixo. */
+  #b_3647728_1_179002589237243521 {
+    --lyss-s: calc(var(--lyss-axis-w) / 1202);
+    height: calc(663px * var(--lyss-s));
+  }
+
+  #b_3647728_1_179002589237243521.lyss-collection--without-button {
+    height: calc(580px * var(--lyss-s));
+  }
+
+  #b_3647728_1_179002589237243521 > .center {
+    zoom: var(--lyss-s);
+    height: 663px;
+    margin-left: calc(var(--lyss-axis-left) / var(--lyss-s) + 109px);
+    margin-right: 0;
+  }
+
+  #b_3647728_1_179002589237243521.lyss-collection--without-button > .center {
+    height: 580px;
+  }
+
+  #e_3647728_1_179063627483948551 {
+    left: -128px;
+    top: 55px;
+    width: 1236px;
+    height: 498px;
+  }
+
+  /* Diferenciais: foto à esquerda e lista à direita ocupam o eixo; o título fica no meio. */
+  #b_3647728_1_179063885209621186 {
+    --lyss-s: calc(var(--lyss-axis-w) / 829);
+    height: calc(682px * var(--lyss-s));
+  }
+
+  #b_3647728_1_179063885209621186 > .center {
+    zoom: var(--lyss-s);
+    height: 682px;
+    margin-left: calc(var(--lyss-axis-left) / var(--lyss-s) - 43px);
+    margin-right: 0;
+  }
+
+  #e_3647728_1_179063893351412587 {
+    left: 431px;
+  }
+
+  #e_3647728_1_179063893351471348 {
+    left: 166px;
+  }
+
+  /* Públicos atendidos: o texto começa no eixo da logo; a foto continua de ponta a ponta. */
+  #b_3647728_1_179002860046306606 {
+    --lyss-s: calc(var(--lyss-axis-w) / 940);
+    zoom: 1;
+    height: calc(536px * var(--lyss-s));
+  }
+
+  #b_3647728_1_179002860046306606 > .center {
+    zoom: var(--lyss-s);
+    left: 0;
+    width: 980px;
+    height: 536px;
+    margin-left: calc(var(--lyss-axis-left) / var(--lyss-s) - 10px);
+    margin-right: 0;
+  }
+
+  /* Produtos em destaque: título e carrossel vão de uma borda do eixo à outra. */
+  body.lyss-home [data-testid="product-list"] {
+    grid-template-columns: var(--lyss-axis-left) minmax(0, var(--lyss-axis-width)) minmax(0, 1fr);
+  }
+
+  body.lyss-home [data-testid="product-list"] > .section-resource-list__header,
+  body.lyss-home [data-testid="product-list"] > .section-resource-list__content,
+  body.lyss-home [data-testid="product-list"] > .resource-list.force-full-width {
+    grid-column: 2;
+  }
+
+  body.lyss-home [data-testid="product-list"] > .resource-list.force-full-width {
+    --peek-next-slide-size: 0px;
+  }
+
+  body.lyss-home [data-testid="product-list"] > .resource-list > div {
+    --gutter-slide-width: 0px !important;
+  }
+
+  body.lyss-home [data-testid="product-list"] .resource-list slideshow-arrows {
+    padding-inline: 0;
+  }
+
+  body.lyss-home [data-testid="product-list"] .section-resource-list__header {
+    zoom: calc(var(--lyss-axis-w) / 940);
   }
 }
