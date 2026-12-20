@@ -1,5 +1,21 @@
 {% assign hero_shadow_opacity = section.settings.hero_shadow_intensity | default: 35 | divided_by: 100.0 %}
 {% assign hero_mobile_fade_opacity = section.settings.hero_mobile_fade_opacity | default: 50 | divided_by: 100.0 %}
+<style>
+  @font-face {
+    font-family: "Glacial Indifference";
+    src: url('{{ "GlacialIndifference-Regular.otf" | asset_url }}') format("opentype");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Glacial Indifference";
+    src: url('{{ "GlacialIndifference-Bold.otf" | asset_url }}') format("opentype");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+  }
+</style>
 <div class="lyss-landing-section" {% render 'lyss-button-color-vars', section: section %}>
   <div
     class="gp-page gp-design-root"
@@ -35,6 +51,8 @@
       "label": "Fonte do título",
       "options": [
         { "value": "original", "label": "Original (Open Sans)" },
+        { "value": "glacial_regular", "label": "Glacial Indifference - Regular" },
+        { "value": "glacial_bold", "label": "Glacial Indifference - Bold" },
         { "value": "body", "label": "Corpo" },
         { "value": "heading", "label": "Título" },
         { "value": "subheading", "label": "Subtítulo" },

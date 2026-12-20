@@ -5,6 +5,10 @@
 {%- assign hero_button_url = section.settings.hero_button_url | default: whatsapp_url -%}
 {%- capture hero_heading_style -%}
   {%- case section.settings.hero_heading_font -%}
+    {%- when 'glacial_regular' -%}
+      style="font-family: 'Glacial Indifference', sans-serif; font-weight: 400"
+    {%- when 'glacial_bold' -%}
+      style="font-family: 'Glacial Indifference', sans-serif; font-weight: 700"
     {%- when 'body', 'heading', 'subheading', 'accent' -%}
       style="font-family: var(--font-{{ section.settings.hero_heading_font }}--family)"
   {%- endcase -%}
