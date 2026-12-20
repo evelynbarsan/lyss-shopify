@@ -73,7 +73,7 @@
 
 #header-component .header-actions__cart-icon .cart-bubble__background {
   border-radius: 999px;
-  background: #614d1f;
+  background: #714e1f;
 }
 
 #header-component[data-bubble-style='custom'] .header-actions__cart-icon .cart-bubble {
@@ -81,7 +81,7 @@
 }
 
 #header-component[data-bubble-style='custom'] .header-actions__cart-icon .cart-bubble__background {
-  background: var(--cart-bubble-background, #614d1f);
+  background: var(--cart-bubble-background, #714e1f);
 }
 
 @media screen and (min-width: 750px) {
@@ -688,9 +688,9 @@
     justify-content: center;
     margin-top: 8px;
     padding: 8px 16px;
-    border: 1px solid #614d1f;
+    border: 1px solid #714e1f;
     border-radius: 999px;
-    background: #614d1f;
+    background: #714e1f;
     color: #fff;
     font-size: 14px;
     font-weight: 600;
