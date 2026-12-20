@@ -27,8 +27,8 @@
       ],
       "settings": {
         "hero_heading": "Estilo e atitude para quem veste a própria profissão.",
-        "hero_heading_offset_desktop": 0,
-        "hero_heading_offset_mobile": 0,
+        "hero_heading_offset_desktop": -2,
+        "hero_heading_offset_mobile": -100,
         "hero_heading_font": "glacial_regular",
         "hero_subheading": "Peças com modelagem moderna, feitas para quem trabalha com presença.",
         "hero_heading_color": "#714e1f",
