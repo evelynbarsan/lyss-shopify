@@ -1370,6 +1370,77 @@
   "tag": "header",
   "class": "header-section",
   "settings": [
+    {"type":"header","content":"Computador"},
+    {
+      "type": "range",
+      "id": "lyss_solid_header_height",
+      "label": "Altura do cabeçalho nas páginas Lyss",
+      "info": "No computador, para as páginas fora da página inicial.",
+      "min": 76,
+      "max": 134,
+      "step": 2,
+      "unit": "px",
+      "default": 84
+    },
+    {
+      "type": "header",
+      "content": "Logo no computador (modo moderno)",
+      "visible_if": "{{ section.settings.lyss_header_style == 'modern' }}"
+    },
+    {
+      "type": "select",
+      "id": "lyss_desktop_logo_alignment",
+      "label": "Alinhamento da logo",
+      "info": "Se escolher Centro e o menu também estiver centralizado, altere a posição do menu para evitar sobreposição.",
+      "options": [
+        { "value": "left", "label": "Esquerda" },
+        { "value": "center", "label": "Centro" },
+        { "value": "right", "label": "Direita" }
+      ],
+      "default": "left",
+      "visible_if": "{{ section.settings.lyss_header_style == 'modern' }}"
+    },
+    {
+      "type": "range",
+      "id": "lyss_desktop_logo_padding",
+      "label": "Distância da logo à margem no computador",
+      "info": "Em Esquerda/Direita, ajusta a distância da borda da cápsula; em Centro, desloca a logo a partir do eixo central.",
+      "min": 20,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 48,
+      "visible_if": "{{ section.settings.lyss_header_style == 'modern' }}"
+    },
+    {"type":"header","content":"Celular"},
+    {
+      "type": "header",
+      "content": "Logo no celular"
+    },
+    {
+      "type": "select",
+      "id": "lyss_mobile_logo_alignment",
+      "label": "Alinhamento da logo",
+      "info": "Ao centralizar a logo, o menu fica à esquerda e a sacola à direita.",
+      "options": [
+        { "value": "left", "label": "Esquerda" },
+        { "value": "center", "label": "Centro" },
+        { "value": "right", "label": "Direita" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "lyss_mobile_logo_padding",
+      "label": "Distância da logo à margem",
+      "info": "No modo moderno, ajusta a distância da logo à margem nos alinhamentos à esquerda ou à direita.",
+      "min": 20,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 20
+    },
+    {"type":"header","content":"Ambos"},
     {
       "type": "header",
       "content": "Estilo do cabeçalho"
@@ -1661,17 +1732,6 @@
         }
       ],
       "default": "standard"
-    },
-    {
-      "type": "range",
-      "id": "lyss_solid_header_height",
-      "label": "Altura do cabeçalho nas páginas Lyss",
-      "info": "No computador, para as páginas fora da página inicial.",
-      "min": 76,
-      "max": 134,
-      "step": 2,
-      "unit": "px",
-      "default": 84
     },
     {
       "type": "select",
@@ -1968,63 +2028,6 @@
       "unit": "px",
       "default": 32,
       "visible_if": "{{ section.settings.lyss_header_style == 'modern' }}"
-    },
-    {
-      "type": "header",
-      "content": "Logo no computador (modo moderno)",
-      "visible_if": "{{ section.settings.lyss_header_style == 'modern' }}"
-    },
-    {
-      "type": "select",
-      "id": "lyss_desktop_logo_alignment",
-      "label": "Alinhamento da logo",
-      "info": "Se escolher Centro e o menu também estiver centralizado, altere a posição do menu para evitar sobreposição.",
-      "options": [
-        { "value": "left", "label": "Esquerda" },
-        { "value": "center", "label": "Centro" },
-        { "value": "right", "label": "Direita" }
-      ],
-      "default": "left",
-      "visible_if": "{{ section.settings.lyss_header_style == 'modern' }}"
-    },
-    {
-      "type": "range",
-      "id": "lyss_desktop_logo_padding",
-      "label": "Distância da logo à margem no computador",
-      "info": "Em Esquerda/Direita, ajusta a distância da borda da cápsula; em Centro, desloca a logo a partir do eixo central.",
-      "min": 20,
-      "max": 200,
-      "step": 4,
-      "unit": "px",
-      "default": 48,
-      "visible_if": "{{ section.settings.lyss_header_style == 'modern' }}"
-    },
-    {
-      "type": "header",
-      "content": "Logo no celular"
-    },
-    {
-      "type": "select",
-      "id": "lyss_mobile_logo_alignment",
-      "label": "Alinhamento da logo",
-      "info": "Ao centralizar a logo, o menu fica à esquerda e a sacola à direita.",
-      "options": [
-        { "value": "left", "label": "Esquerda" },
-        { "value": "center", "label": "Centro" },
-        { "value": "right", "label": "Direita" }
-      ],
-      "default": "left"
-    },
-    {
-      "type": "range",
-      "id": "lyss_mobile_logo_padding",
-      "label": "Distância da logo à margem",
-      "info": "No modo moderno, ajusta a distância da logo à margem nos alinhamentos à esquerda ou à direita.",
-      "min": 20,
-      "max": 200,
-      "step": 4,
-      "unit": "px",
-      "default": 20
     },
     {
       "type": "range",

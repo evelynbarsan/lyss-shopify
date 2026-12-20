@@ -58,6 +58,31 @@
     "templates": ["collection"]
   },
   "settings": [
+    {"type":"header","content":"Computador"},
+    {
+      "type": "range",
+      "id": "height",
+      "label": "Altura no computador",
+      "info": "A altura exibida inclui 60 px para manter o banner igual nos dois estilos de cabeçalho.",
+      "min": 320,
+      "max": 720,
+      "step": 4,
+      "unit": "px",
+      "default": 320
+    },
+    {"type":"header","content":"Celular"},
+    {
+      "type": "range",
+      "id": "mobile_height",
+      "label": "Altura no celular",
+      "info": "A altura exibida inclui 60 px para manter o banner igual nos dois estilos de cabeçalho.",
+      "min": 320,
+      "max": 720,
+      "step": 4,
+      "unit": "px",
+      "default": 320
+    },
+    {"type":"header","content":"Ambos"},
     {
       "type": "paragraph",
       "content": "Este banner aparece no topo das páginas de coleção e também pode ser editado pelo personalizador do tema."
@@ -79,28 +104,6 @@
         { "value": "bottom", "label": "Base" }
       ],
       "default": "auto"
-    },
-    {
-      "type": "range",
-      "id": "height",
-      "label": "Altura no computador",
-      "info": "A altura exibida inclui 60 px para manter o banner igual nos dois estilos de cabeçalho.",
-      "min": 320,
-      "max": 720,
-      "step": 4,
-      "unit": "px",
-      "default": 320
-    },
-    {
-      "type": "range",
-      "id": "mobile_height",
-      "label": "Altura no celular",
-      "info": "A altura exibida inclui 60 px para manter o banner igual nos dois estilos de cabeçalho.",
-      "min": 320,
-      "max": 720,
-      "step": 4,
-      "unit": "px",
-      "default": 320
     },
     {
       "type": "text",

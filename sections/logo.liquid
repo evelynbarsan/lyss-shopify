@@ -131,38 +131,7 @@
     "groups": ["footer"]
   },
   "settings": [
-    {
-      "type": "checkbox",
-      "label": "t:settings.use_inverse_logo",
-      "id": "inverse",
-      "default": false,
-      "visible_if": "{{ settings.logo_inverse }}"
-    },
-    {
-      "type": "select",
-      "id": "font",
-      "label": "t:settings.font",
-      "options": [
-        {
-          "value": "body",
-          "label": "t:options.body"
-        },
-        {
-          "value": "subheading",
-          "label": "t:options.subheading"
-        },
-        {
-          "value": "heading",
-          "label": "t:options.heading"
-        },
-        {
-          "value": "accent",
-          "label": "t:options.accent"
-        }
-      ],
-      "default": "heading",
-      "visible_if": "{{ settings.logo == blank and settings.logo_inverse == blank or section.settings.inverse == false }}"
-    },
+    {"type":"header","content":"Computador"},
     {
       "type": "paragraph",
       "content": "t:content.edit_logo_in_theme_settings"
@@ -209,6 +178,7 @@
       "default": 100,
       "visible_if": "{{ section.settings.unit == 'percent' }}"
     },
+    {"type":"header","content":"Celular"},
     {
       "type": "checkbox",
       "id": "custom_mobile_size",
@@ -258,6 +228,39 @@
       "unit": "px",
       "default": 120,
       "visible_if": "{{ section.settings.unit_mobile == 'pixel' and section.settings.custom_mobile_size == true}}"
+    },
+    {"type":"header","content":"Ambos"},
+    {
+      "type": "checkbox",
+      "label": "t:settings.use_inverse_logo",
+      "id": "inverse",
+      "default": false,
+      "visible_if": "{{ settings.logo_inverse }}"
+    },
+    {
+      "type": "select",
+      "id": "font",
+      "label": "t:settings.font",
+      "options": [
+        {
+          "value": "body",
+          "label": "t:options.body"
+        },
+        {
+          "value": "subheading",
+          "label": "t:options.subheading"
+        },
+        {
+          "value": "heading",
+          "label": "t:options.heading"
+        },
+        {
+          "value": "accent",
+          "label": "t:options.accent"
+        }
+      ],
+      "default": "heading",
+      "visible_if": "{{ settings.logo == blank and settings.logo_inverse == blank or section.settings.inverse == false }}"
     },
     {
       "type": "header",

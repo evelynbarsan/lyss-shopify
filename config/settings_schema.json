@@ -10,6 +10,33 @@
   {
     "name": "t:names.logo_and_favicon",
     "settings": [
+      {"type":"header","content":"Computador"},
+      {
+        "type": "range",
+        "id": "logo_height",
+        "label": "t:settings.desktop_height",
+        "min": 12,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "default": 36,
+        "visible_if": "{{ settings.logo != blank or settings.logo_inverse != blank }}",
+        "info": "t:info.logo_height"
+      },
+      {"type":"header","content":"Celular"},
+      {
+        "type": "range",
+        "id": "logo_height_mobile",
+        "label": "t:settings.mobile_height",
+        "min": 12,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "default": 28,
+        "visible_if": "{{ settings.logo != blank or settings.logo_inverse != blank }}",
+        "info": "t:info.logo_height"
+      },
+      {"type":"header","content":"Ambos"},
       {
         "type": "paragraph",
         "content": "t:content.manage_store_name"
@@ -26,30 +53,6 @@
         "info": "t:content.inverse_logo_info"
       },
       {
-        "type": "range",
-        "id": "logo_height",
-        "label": "t:settings.desktop_height",
-        "min": 12,
-        "max": 100,
-        "step": 1,
-        "unit": "px",
-        "default": 36,
-        "visible_if": "{{ settings.logo != blank or settings.logo_inverse != blank }}",
-        "info": "t:info.logo_height"
-      },
-      {
-        "type": "range",
-        "id": "logo_height_mobile",
-        "label": "t:settings.mobile_height",
-        "min": 12,
-        "max": 100,
-        "step": 1,
-        "unit": "px",
-        "default": 28,
-        "visible_if": "{{ settings.logo != blank or settings.logo_inverse != blank }}",
-        "info": "t:info.logo_height"
-      },
-      {
         "type": "image_picker",
         "id": "favicon",
         "label": "t:settings.favicon"
@@ -59,6 +62,7 @@
   {
     "name": "t:names.colors",
     "settings": [
+      {"type":"header","content":"Ambos"},
       {
         "type": "color_palette",
         "id": "color_palette",
@@ -76,6 +80,7 @@
   {
     "name": "t:names.typography",
     "settings": [
+      {"type":"header","content":"Ambos"},
       {
         "type": "header",
         "content": "t:content.colors"
@@ -1104,6 +1109,7 @@
   {
     "name": "t:names.page_layout",
     "settings": [
+      {"type":"header","content":"Ambos"},
       {
         "type": "color",
         "id": "page_background_color",
@@ -1135,6 +1141,7 @@
   {
     "name": "t:names.animations",
     "settings": [
+      {"type":"header","content":"Ambos"},
       {
         "type": "checkbox",
         "id": "page_transition_enabled",
@@ -1183,6 +1190,7 @@
   {
     "name": "t:names.badges",
     "settings": [
+      {"type":"header","content":"Ambos"},
       {
         "type": "select",
         "id": "badge_position",
@@ -1289,6 +1297,7 @@
   {
     "name": "t:names.buttons",
     "settings": [
+      {"type":"header","content":"Ambos"},
       {
         "type": "header",
         "content": "t:options.button_primary"
@@ -1466,6 +1475,7 @@
   {
     "name": "t:names.cart",
     "settings": [
+      {"type":"header","content":"Ambos"},
       {
         "type": "select",
         "id": "cart_type",
@@ -1629,6 +1639,7 @@
   {
     "name": "t:names.drawers",
     "settings": [
+      {"type":"header","content":"Ambos"},
       {
         "type": "color",
         "id": "drawer_background_color",
@@ -1653,6 +1664,7 @@
   {
     "name": "t:names.icons",
     "settings": [
+      {"type":"header","content":"Ambos"},
       {
         "type": "select",
         "id": "icon_stroke",
@@ -1678,6 +1690,7 @@
   {
     "name": "t:names.input_fields",
     "settings": [
+      {"type":"header","content":"Ambos"},
       {
         "type": "color",
         "id": "palette_input_background",
@@ -1761,6 +1774,7 @@
   {
     "name": "t:names.popovers_and_modals",
     "settings": [
+      {"type":"header","content":"Ambos"},
       {
         "type": "color",
         "id": "popover_background_color",
@@ -1819,6 +1833,7 @@
   {
     "name": "t:names.prices",
     "settings": [
+      {"type":"header","content":"Ambos"},
       {
         "type": "header",
         "content": "t:settings.currency_code"
@@ -1852,12 +1867,14 @@
   {
     "name": "t:names.product_cards",
     "settings": [
+      {"type":"header","content":"Computador"},
       {
         "type": "checkbox",
         "id": "quick_add",
         "label": "t:settings.quick_add",
         "default": true
       },
+      {"type":"header","content":"Celular"},
       {
         "type": "checkbox",
         "id": "mobile_quick_add",
@@ -1865,6 +1882,7 @@
         "default": false,
         "visible_if": "{{ settings.quick_add == true }}"
       },
+      {"type":"header","content":"Ambos"},
       {
         "type": "color",
         "id": "quick_add_background",
@@ -1900,6 +1918,7 @@
   {
     "name": "t:names.search",
     "settings": [
+      {"type":"header","content":"Ambos"},
       {
         "type": "collection",
         "id": "empty_state_collection",
@@ -1951,6 +1970,7 @@
   {
     "name": "t:names.swatches",
     "settings": [
+      {"type":"header","content":"Ambos"},
       {
         "type": "checkbox",
         "id": "show_variant_image",
@@ -2030,6 +2050,7 @@
   {
     "name": "t:names.variant_pickers",
     "settings": [
+      {"type":"header","content":"Ambos"},
       {
         "type": "header",
         "content": "t:content.variant_settings"
@@ -2125,6 +2146,7 @@
   {
     "name": "Contato da landing page",
     "settings": [
+      {"type":"header","content":"Ambos"},
       {
         "type": "text",
         "id": "whatsapp_number",

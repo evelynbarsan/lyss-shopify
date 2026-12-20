@@ -805,6 +805,7 @@
     "groups": ["header"]
   },
   "settings": [
+    {"type":"header","content":"Computador"},
     {
       "type": "header",
       "content": "t:content.media_1"
@@ -869,6 +870,7 @@
       "label": "t:settings.video",
       "visible_if": "{{ section.settings.media_type_2 == 'video' }}"
     },
+    {"type":"header","content":"Celular"},
     {
       "type": "header",
       "content": "t:content.mobile_media"
@@ -954,6 +956,14 @@
       "visible_if": "{{ section.settings.custom_mobile_media and section.settings.media_type_2_mobile == 'video' }}"
     },
     {
+      "type": "checkbox",
+      "id": "vertical_on_mobile",
+      "label": "t:settings.vertical_on_mobile",
+      "default": true,
+      "visible_if": "{{ section.settings.content_direction == 'row' }}"
+    },
+    {"type":"header","content":"Ambos"},
+    {
       "type": "header",
       "content": "t:content.section_link"
     },
@@ -987,13 +997,6 @@
         }
       ],
       "default": "column"
-    },
-    {
-      "type": "checkbox",
-      "id": "vertical_on_mobile",
-      "label": "t:settings.vertical_on_mobile",
-      "default": true,
-      "visible_if": "{{ section.settings.content_direction == 'row' }}"
     },
     {
       "type": "select",

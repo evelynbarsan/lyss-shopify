@@ -8,6 +8,7 @@
   "name": "Diferenciais Lyss",
   "limit": 1,
   "settings": [
+    {"type":"header","content":"Ambos"},
     { "type": "paragraph", "content": "Edite os diferenciais e as fotos desta seção." },
     {
       "type": "text",
@@ -29,6 +30,7 @@
       "name": "Ícone padrão",
       "limit": 1,
       "settings": [
+        {"type":"header","content":"Ambos"},
         { "type": "image_picker", "id": "image", "label": "Imagem do ícone" }
       ]
     },
@@ -37,6 +39,7 @@
       "name": "Diferencial",
       "limit": 5,
       "settings": [
+        {"type":"header","content":"Ambos"},
         { "type": "image_picker", "id": "icon", "label": "Ícone" },
         { "type": "text", "id": "title", "label": "Título", "default": "Modelagem moderna" },
         {"type":"select","id":"title_font_choice","label":"Fonte: Título","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
@@ -45,15 +48,16 @@
           "id": "description",
           "label": "Descrição",
           "default": "Peças que valorizam o corpo, sem o modelo tradicional."
-        }
-      ,
-        {"type":"select","id":"description_font_choice","label":"Fonte: Descrição","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]}]
+        },
+        {"type":"select","id":"description_font_choice","label":"Fonte: Descrição","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]}
+        ]
     },
     {
       "type": "gallery_image",
       "name": "Foto do carrossel",
       "limit": 7,
       "settings": [
+        {"type":"header","content":"Ambos"},
         { "type": "image_picker", "id": "image", "label": "Foto" },
         {
           "type": "select",

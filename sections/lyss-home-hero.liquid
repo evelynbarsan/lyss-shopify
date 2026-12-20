@@ -25,14 +25,7 @@
   "name": "Banner inicial",
   "limit": 1,
   "settings": [
-    { "type": "paragraph", "content": "Edite o texto, o botão e as imagens do banner principal." },
-    {
-      "type": "text",
-      "id": "hero_heading",
-      "label": "Título",
-      "default": "Estilo e atitude para quem veste a própria profissão."
-    },
-    {"type":"select","id":"hero_heading_font_choice","label":"Fonte: Título","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
+    {"type":"header","content":"Computador"},
     {
       "type": "range",
       "id": "hero_heading_offset_desktop",
@@ -44,45 +37,9 @@
       "unit": "px",
       "default": 0
     },
-    {
-      "type": "range",
-      "id": "hero_heading_offset_mobile",
-      "label": "Posição vertical do bloco no celular",
-      "info": "Move o título, o texto de apoio e os botões juntos. Valores mais negativos movem o bloco para cima.",
-      "min": -200,
-      "max": -14,
-      "step": 2,
-      "unit": "px",
-      "default": -14
-    },
-    {
-      "type": "select",
-      "id": "hero_heading_font",
-      "label": "Fonte do título",
-      "options": [
-        { "value": "original", "label": "Original (Open Sans)" },
-        { "value": "calibri", "label": "Calibri" },
-        { "value": "glacial_regular", "label": "Glacial Indifference - Regular" },
-        { "value": "glacial_bold", "label": "Glacial Indifference - Bold" },
-        { "value": "body", "label": "Corpo" },
-        { "value": "heading", "label": "Título" },
-        { "value": "subheading", "label": "Subtítulo" },
-        { "value": "accent", "label": "Destaque" }
-      ],
-      "default": "original"
-    },
-    {
-      "type": "text",
-      "id": "hero_subheading",
-      "label": "Texto de apoio",
-      "default": "Peças com modelagem moderna, feitas para quem trabalha com presença."
-    },
-    {"type":"select","id":"hero_subheading_font_choice","label":"Fonte: Texto de apoio","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
     { "type": "header", "content": "Cores e alinhamento dos textos" },
     { "type": "color", "id": "hero_heading_color", "label": "Cor do título no computador" },
     { "type": "color", "id": "hero_subheading_color", "label": "Cor do texto de apoio no computador" },
-    { "type": "color", "id": "hero_heading_color_mobile", "label": "Cor do título no celular", "default": "#342d28" },
-    { "type": "color", "id": "hero_subheading_color_mobile", "label": "Cor do texto de apoio no celular", "default": "#342d28" },
     {
       "type": "select",
       "id": "hero_text_alignment_desktop",
@@ -93,17 +50,6 @@
         { "value": "right", "label": "Direita" }
       ],
       "default": "left"
-    },
-    {
-      "type": "select",
-      "id": "hero_text_alignment_mobile",
-      "label": "Alinhamento no celular",
-      "options": [
-        { "value": "left", "label": "Esquerda" },
-        { "value": "center", "label": "Centro" },
-        { "value": "right", "label": "Direita" }
-      ],
-      "default": "center"
     },
     { "type": "header", "content": "Sombra no computador" },
     { "type": "checkbox", "id": "hero_text_shadow", "label": "Mostrar sombra no texto", "default": true },
@@ -117,6 +63,31 @@
       "step": 5,
       "unit": "%",
       "default": 35
+    },
+    {"type":"header","content":"Celular"},
+    {
+      "type": "range",
+      "id": "hero_heading_offset_mobile",
+      "label": "Posição vertical do bloco no celular",
+      "info": "Move o título, o texto de apoio e os botões juntos. Valores mais negativos movem o bloco para cima.",
+      "min": -200,
+      "max": -14,
+      "step": 2,
+      "unit": "px",
+      "default": -14
+    },
+    { "type": "color", "id": "hero_heading_color_mobile", "label": "Cor do título no celular", "default": "#342d28" },
+    { "type": "color", "id": "hero_subheading_color_mobile", "label": "Cor do texto de apoio no celular", "default": "#342d28" },
+    {
+      "type": "select",
+      "id": "hero_text_alignment_mobile",
+      "label": "Alinhamento no celular",
+      "options": [
+        { "value": "left", "label": "Esquerda" },
+        { "value": "center", "label": "Centro" },
+        { "value": "right", "label": "Direita" }
+      ],
+      "default": "center"
     },
     { "type": "header", "content": "Sombra no celular" },
     { "type": "checkbox", "id": "hero_text_shadow_mobile", "label": "Mostrar sombra no texto", "default": true },
@@ -137,19 +108,6 @@
       "unit": "%",
       "default": 35,
       "visible_if": "{{ section.settings.hero_text_shadow_mobile }}"
-    },
-    { "type": "header", "content": "Degradê sobre a imagem" },
-    { "type": "checkbox", "id": "hero_gradient_enabled", "label": "Mostrar degradê", "default": false },
-    { "type": "color", "id": "hero_gradient_color", "label": "Cor do degradê", "default": "#000000" },
-    {
-      "type": "range",
-      "id": "hero_gradient_opacity",
-      "label": "Intensidade do degradê",
-      "min": 0,
-      "max": 100,
-      "step": 5,
-      "unit": "%",
-      "default": 50
     },
     { "type": "header", "content": "Degradê da base no celular" },
     { "type": "checkbox", "id": "hero_mobile_fade_enabled", "label": "Mostrar degradê da base", "default": true },
@@ -183,6 +141,57 @@
       "default": -14,
       "visible_if": "{{ section.settings.hero_mobile_fade_enabled }}"
     },
+    { "type": "header", "content": "Link da coleção no celular" },
+    { "type": "paragraph", "content": "Exibido no celular quando o botão principal estiver desativado." },
+    { "type": "checkbox", "id": "show_hero_mobile_link", "label": "Mostrar link da coleção", "default": true },
+    { "type": "text", "id": "hero_mobile_link_label", "label": "Texto do link", "default": "Explorar a coleção" },
+    {"type":"select","id":"hero_mobile_link_label_font_choice","label":"Fonte: Texto do link","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
+    { "type": "url", "id": "hero_mobile_link_url", "label": "Destino do link" },
+    {"type":"header","content":"Ambos"},
+    { "type": "paragraph", "content": "Edite o texto, o botão e as imagens do banner principal." },
+    {
+      "type": "text",
+      "id": "hero_heading",
+      "label": "Título",
+      "default": "Estilo e atitude para quem veste a própria profissão."
+    },
+    {"type":"select","id":"hero_heading_font_choice","label":"Fonte: Título","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
+    {
+      "type": "select",
+      "id": "hero_heading_font",
+      "label": "Fonte do título",
+      "options": [
+        { "value": "original", "label": "Original (Open Sans)" },
+        { "value": "calibri", "label": "Calibri" },
+        { "value": "glacial_regular", "label": "Glacial Indifference - Regular" },
+        { "value": "glacial_bold", "label": "Glacial Indifference - Bold" },
+        { "value": "body", "label": "Corpo" },
+        { "value": "heading", "label": "Título" },
+        { "value": "subheading", "label": "Subtítulo" },
+        { "value": "accent", "label": "Destaque" }
+      ],
+      "default": "original"
+    },
+    {
+      "type": "text",
+      "id": "hero_subheading",
+      "label": "Texto de apoio",
+      "default": "Peças com modelagem moderna, feitas para quem trabalha com presença."
+    },
+    {"type":"select","id":"hero_subheading_font_choice","label":"Fonte: Texto de apoio","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
+    { "type": "header", "content": "Degradê sobre a imagem" },
+    { "type": "checkbox", "id": "hero_gradient_enabled", "label": "Mostrar degradê", "default": false },
+    { "type": "color", "id": "hero_gradient_color", "label": "Cor do degradê", "default": "#000000" },
+    {
+      "type": "range",
+      "id": "hero_gradient_opacity",
+      "label": "Intensidade do degradê",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 50
+    },
     { "type": "header", "content": "Botão" },
     { "type": "checkbox", "id": "show_hero_button", "label": "Mostrar botão", "default": true },
     {
@@ -193,12 +202,6 @@
     },
     {"type":"select","id":"hero_button_label_font_choice","label":"Fonte: Texto do botão","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
     { "type": "url", "id": "hero_button_url", "label": "Link do botão" },
-    { "type": "header", "content": "Link da coleção no celular" },
-    { "type": "paragraph", "content": "Exibido no celular quando o botão principal estiver desativado." },
-    { "type": "checkbox", "id": "show_hero_mobile_link", "label": "Mostrar link da coleção", "default": true },
-    { "type": "text", "id": "hero_mobile_link_label", "label": "Texto do link", "default": "Explorar a coleção" },
-    {"type":"select","id":"hero_mobile_link_label_font_choice","label":"Fonte: Texto do link","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
-    { "type": "url", "id": "hero_mobile_link_url", "label": "Destino do link" },
     { "type": "header", "content": "Cores do botão" },
     { "type": "paragraph", "content": "Deixe as cores vazias para manter a aparência atual." },
     { "type": "color", "id": "button_background", "label": "Fundo do botão" },
@@ -212,6 +215,31 @@
       "name": "Imagem de fundo",
       "limit": 1,
       "settings": [
+        {"type":"header","content":"Computador"},
+        {
+          "type": "range",
+          "id": "desktop_height",
+          "label": "Altura no computador",
+          "info": "A altura exibida inclui 60 px para manter o banner igual nos dois estilos de cabeçalho.",
+          "min": 408,
+          "max": 808,
+          "step": 4,
+          "unit": "px",
+          "default": 500
+        },
+        {"type":"header","content":"Celular"},
+        {
+          "type": "range",
+          "id": "mobile_height",
+          "label": "Altura no celular",
+          "info": "A altura exibida inclui 60 px para manter o banner igual nos dois estilos de cabeçalho.",
+          "min": 337,
+          "max": 737,
+          "step": 4,
+          "unit": "px",
+          "default": 501
+        },
+        {"type":"header","content":"Ambos"},
         { "type": "image_picker", "id": "image", "label": "Imagem de fundo" },
         {
           "type": "select",
@@ -224,28 +252,6 @@
             { "value": "bottom", "label": "Base" }
           ],
           "default": "auto"
-        },
-        {
-          "type": "range",
-          "id": "desktop_height",
-          "label": "Altura no computador",
-          "info": "A altura exibida inclui 60 px para manter o banner igual nos dois estilos de cabeçalho.",
-          "min": 408,
-          "max": 808,
-          "step": 4,
-          "unit": "px",
-          "default": 500
-        },
-        {
-          "type": "range",
-          "id": "mobile_height",
-          "label": "Altura no celular",
-          "info": "A altura exibida inclui 60 px para manter o banner igual nos dois estilos de cabeçalho.",
-          "min": 337,
-          "max": 737,
-          "step": 4,
-          "unit": "px",
-          "default": 501
         }
       ]
     }

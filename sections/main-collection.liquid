@@ -98,28 +98,7 @@
     "templates": ["collection"]
   },
   "settings": [
-    {
-      "type": "checkbox",
-      "id": "swatches_on_image",
-      "label": "Mostrar cores sobre a imagem",
-      "default": true
-    },
-    {
-      "type": "select",
-      "id": "layout_type",
-      "label": "t:settings.type",
-      "options": [
-        {
-          "value": "grid",
-          "label": "t:options.grid"
-        },
-        {
-          "value": "organic",
-          "label": "t:options.editorial"
-        }
-      ],
-      "default": "grid"
-    },
+    {"type":"header","content":"Computador"},
     {
       "type": "select",
       "id": "product_card_size",
@@ -145,6 +124,7 @@
       "default": "medium",
       "visible_if": "{{ section.settings.layout_type == 'grid' }}"
     },
+    {"type":"header","content":"Celular"},
     {
       "type": "select",
       "id": "mobile_product_card_size",
@@ -160,6 +140,36 @@
         }
       ],
       "default": "small"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width_on_mobile",
+      "label": "t:settings.full_width_on_mobile",
+      "default": true,
+      "visible_if": "{{ section.settings.product_grid_width != 'full-width' }}"
+    },
+    {"type":"header","content":"Ambos"},
+    {
+      "type": "checkbox",
+      "id": "swatches_on_image",
+      "label": "Mostrar cores sobre a imagem",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "layout_type",
+      "label": "t:settings.type",
+      "options": [
+        {
+          "value": "grid",
+          "label": "t:options.grid"
+        },
+        {
+          "value": "organic",
+          "label": "t:options.editorial"
+        }
+      ],
+      "default": "grid"
     },
     {
       "type": "checkbox",
@@ -196,13 +206,6 @@
         }
       ],
       "default": "centered"
-    },
-    {
-      "type": "checkbox",
-      "id": "full_width_on_mobile",
-      "label": "t:settings.full_width_on_mobile",
-      "default": true,
-      "visible_if": "{{ section.settings.product_grid_width != 'full-width' }}"
     },
     {
       "type": "range",

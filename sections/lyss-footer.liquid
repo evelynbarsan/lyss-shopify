@@ -292,21 +292,23 @@
   "name": "Rodapé Lyss",
   "enabled_on": { "groups": ["footer"] },
   "settings": [
+    {"type":"header","content":"Ambos"},
     {
       "type": "text",
       "id": "whatsapp_number",
       "label": "Telefone do WhatsApp",
       "info": "Inclua o código do país e o DDD.",
       "default": "+55 47 98818-5859"
-    }
-  ,
-    {"type":"select","id":"whatsapp_number_font_choice","label":"Fonte: Telefone do WhatsApp","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]}],
+    },
+    {"type":"select","id":"whatsapp_number_font_choice","label":"Fonte: Telefone do WhatsApp","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]}
+    ],
   "blocks": [
     {
       "type": "logo",
       "name": "Logo",
       "limit": 1,
       "settings": [
+        {"type":"header","content":"Computador"},
         {
           "type": "range",
           "id": "width",
@@ -317,6 +319,7 @@
           "unit": "px",
           "default": 120
         },
+        {"type":"header","content":"Celular"},
         {
           "type": "range",
           "id": "width_mobile",
@@ -334,6 +337,7 @@
       "name": "Páginas",
       "limit": 1,
       "settings": [
+        {"type":"header","content":"Ambos"},
         { "type": "text", "id": "heading", "label": "Título", "default": "Informações" },
         {"type":"select","id":"heading_font_choice","label":"Fonte: Título","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
         { "type": "checkbox", "id": "show_about", "label": "Exibir Sobre nós", "default": false },
@@ -358,6 +362,7 @@
       "name": "Redes e contato",
       "limit": 1,
       "settings": [
+        {"type":"header","content":"Ambos"},
         { "type": "text", "id": "heading", "label": "Título", "default": "Fale com a gente" },
         {"type":"select","id":"heading_font_choice","label":"Fonte: Título","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
         { "type": "checkbox", "id": "show_whatsapp", "label": "Exibir WhatsApp", "default": true },
@@ -377,6 +382,7 @@
       "name": "Copyright",
       "limit": 1,
       "settings": [
+        {"type":"header","content":"Ambos"},
         { "type": "text", "id": "text", "label": "Texto após o ano", "default": "Lyss Jalecos. Todos os direitos reservados." },
         {"type":"select","id":"text_font_choice","label":"Fonte: Texto após o ano","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
         { "type": "color", "id": "text_color", "label": "Cor do texto" },

@@ -8,6 +8,7 @@
   "name": "Galeria de modelos",
   "limit": 1,
   "settings": [
+    {"type":"header","content":"Ambos"},
     { "type": "paragraph", "content": "Edite o texto e as imagens da galeria de modelos." },
     { "type": "text", "id": "collection_heading", "label": "Título", "default": "Conheça a coleção." },
     {"type":"select","id":"collection_heading_font_choice","label":"Fonte: Título","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
@@ -51,6 +52,7 @@
       "name": "Imagem de fundo",
       "limit": 1,
       "settings": [
+        {"type":"header","content":"Ambos"},
         { "type": "image_picker", "id": "image", "label": "Imagem de fundo" }
       ]
     },
@@ -59,7 +61,9 @@
       "name": "Imagens da galeria",
       "limit": 1,
       "settings": [
+        {"type":"header","content":"Computador"},
         { "type": "image_picker", "id": "image", "label": "Imagem no computador" },
+        {"type":"header","content":"Celular"},
         { "type": "image_picker", "id": "mobile_image_1", "label": "Primeira imagem no celular" },
         { "type": "image_picker", "id": "mobile_image_2", "label": "Segunda imagem no celular" }
       ]

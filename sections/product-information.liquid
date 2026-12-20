@@ -398,6 +398,24 @@
     "groups": ["header", "footer"]
   },
   "settings": [
+    {"type":"header","content":"Computador"},
+    {
+      "type": "select",
+      "id": "desktop_media_position",
+      "label": "t:settings.media_position",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:options.direction_start"
+        },
+        {
+          "value": "right",
+          "label": "t:options.direction_end"
+        }
+      ],
+      "default": "left"
+    },
+    {"type":"header","content":"Ambos"},
     {
       "type": "checkbox",
       "id": "show_breadcrumb",
@@ -430,22 +448,6 @@
         }
       ],
       "default": "content-center-aligned"
-    },
-    {
-      "type": "select",
-      "id": "desktop_media_position",
-      "label": "t:settings.media_position",
-      "options": [
-        {
-          "value": "left",
-          "label": "t:options.direction_start"
-        },
-        {
-          "value": "right",
-          "label": "t:options.direction_end"
-        }
-      ],
-      "default": "left"
     },
     {
       "type": "checkbox",

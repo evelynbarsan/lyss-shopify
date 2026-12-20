@@ -32,7 +32,7 @@
   "settings": [
     {
       "type": "header",
-      "content": "t:content.layout"
+      "content": "Computador"
     },
     {
       "type": "select",
@@ -51,11 +51,23 @@
       "default": "column"
     },
     {
+      "type": "header",
+      "content": "Celular"
+    },
+    {
       "type": "checkbox",
       "id": "vertical_on_mobile",
       "label": "t:settings.vertical_on_mobile",
       "default": true,
       "visible_if": "{{ section.settings.content_direction == 'row' }}"
+    },
+    {
+      "type": "header",
+      "content": "Ambos"
+    },
+    {
+      "type": "header",
+      "content": "t:content.layout"
     },
     {
       "type": "select",

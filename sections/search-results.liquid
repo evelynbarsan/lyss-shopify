@@ -81,26 +81,7 @@
 {
   "name": "t:names.search_results",
   "settings": [
-    {
-      "type": "paragraph",
-      "content": "t:content.edit_empty_state_collection_in_theme_settings"
-    },
-    {
-      "type": "select",
-      "id": "layout_type",
-      "label": "t:settings.type",
-      "options": [
-        {
-          "value": "grid",
-          "label": "t:options.grid"
-        },
-        {
-          "value": "organic",
-          "label": "t:options.editorial"
-        }
-      ],
-      "default": "grid"
-    },
+    {"type":"header","content":"Computador"},
     {
       "type": "select",
       "id": "product_card_size",
@@ -126,6 +107,7 @@
       "default": "medium",
       "visible_if": "{{ section.settings.layout_type == 'grid' }}"
     },
+    {"type":"header","content":"Celular"},
     {
       "type": "select",
       "id": "mobile_product_card_size",
@@ -141,6 +123,34 @@
         }
       ],
       "default": "small"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width_on_mobile",
+      "label": "t:settings.full_width_on_mobile",
+      "default": true,
+      "visible_if": "{{ section.settings.product_grid_width != 'full-width' }}"
+    },
+    {"type":"header","content":"Ambos"},
+    {
+      "type": "paragraph",
+      "content": "t:content.edit_empty_state_collection_in_theme_settings"
+    },
+    {
+      "type": "select",
+      "id": "layout_type",
+      "label": "t:settings.type",
+      "options": [
+        {
+          "value": "grid",
+          "label": "t:options.grid"
+        },
+        {
+          "value": "organic",
+          "label": "t:options.editorial"
+        }
+      ],
+      "default": "grid"
     },
     {
       "type": "checkbox",
@@ -177,13 +187,6 @@
         }
       ],
       "default": "centered"
-    },
-    {
-      "type": "checkbox",
-      "id": "full_width_on_mobile",
-      "label": "t:settings.full_width_on_mobile",
-      "default": true,
-      "visible_if": "{{ section.settings.product_grid_width != 'full-width' }}"
     },
     {
       "type": "range",

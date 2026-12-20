@@ -194,6 +194,15 @@
     "groups": ["header", "footer"]
   },
   "settings": [
+    {"type":"header","content":"Celular"},
+    {
+      "type": "checkbox",
+      "id": "full_frame_on_mobile",
+      "label": "t:settings.full_frame_on_mobile",
+      "default": false,
+      "visible_if": "{{ section.settings.display_mode == 'with_hints' }}"
+    },
+    {"type":"header","content":"Ambos"},
     {
       "type": "select",
       "id": "display_mode",
@@ -226,13 +235,6 @@
       ],
       "default": "full-width",
       "visible_if": "{{ section.settings.display_mode == 'full_frame' }}"
-    },
-    {
-      "type": "checkbox",
-      "id": "full_frame_on_mobile",
-      "label": "t:settings.full_frame_on_mobile",
-      "default": false,
-      "visible_if": "{{ section.settings.display_mode == 'with_hints' }}"
     },
     {
       "type": "range",
