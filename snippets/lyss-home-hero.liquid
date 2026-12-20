@@ -15,18 +15,18 @@
 {%- endcapture -%}
 {%- liquid
   assign hero_image_position_desktop = '76.7% 15.5%'
-  assign hero_image_position_mobile = '92.3% 30.9%'
+  assign hero_image_position_mobile = '87% 30.9%'
 
   case hero_background.settings.image_crop_position
     when 'center'
       assign hero_image_position_desktop = '76.7% 50%'
-      assign hero_image_position_mobile = '92.3% 50%'
+      assign hero_image_position_mobile = '87% 50%'
     when 'top'
       assign hero_image_position_desktop = '76.7% 0%'
-      assign hero_image_position_mobile = '92.3% 0%'
+      assign hero_image_position_mobile = '87% 0%'
     when 'bottom'
       assign hero_image_position_desktop = '76.7% 100%'
-      assign hero_image_position_mobile = '92.3% 100%'
+      assign hero_image_position_mobile = '87% 100%'
   endcase
 -%}
 

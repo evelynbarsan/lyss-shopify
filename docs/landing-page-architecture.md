@@ -14,6 +14,8 @@ O HTML de cada área fica no snippet de mesmo nome em `snippets/`. Os blocos den
 
 No **Banner inicial**, configure separadamente para computador e celular as cores e o alinhamento do título e do texto de apoio. As cores móveis vazias usam as cores do computador. Também é possível ajustar a sombra e o degradê sobre a imagem, além de ativar ou desativar e ajustar a cor e a opacidade do degradê na base do celular. A logo é exibida no cabeçalho, não no banner.
 
+No celular, o enquadramento do banner prioriza a área à esquerda da modelo. Aumentar a altura pode ampliar a imagem e cortar suas laterais, conforme a largura da tela.
+
 No celular, o link da coleção aparece quando o botão principal está desativado e pode ser alterado ou ocultado no editor. Ao centralizar a logo no cabeçalho, o menu fica à esquerda e a sacola à direita; o alinhamento à esquerda mantém o layout anterior.
 
 O carrossel **Nossos produtos** exibe o catálogo completo quando nenhuma coleção é selecionada. No editor é possível escolher uma coleção específica, alterar a quantidade de produtos e ajustar a centralização e as cores sobre as imagens.
