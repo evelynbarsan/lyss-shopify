@@ -40,12 +40,12 @@
         >
           <div
             class="conteudo imagem elemento_imagem c e_imagem"
-            style="z-index:15;border-color:var(--g-border-none-color);border-style:var(--g-border-none-style);border-width:var(--g-border-none-width);filter:saturate(0) brightness(2) contrast(2);opacity:1;border-radius:var(--g-border-none-radius)"
+            style="z-index:15;border-color:var(--g-border-none-color);border-style:var(--g-border-none-style);border-width:var(--g-border-none-width);filter:saturate(0) brightness(2) contrast(2);opacity:1;border-radius:0"
           ><picture>
             {% if cta_art.settings.image != blank %}
               {{ cta_art.settings.image | image_url: width: 2049 | image_tag: class: 'imagem_fundo', alt: cta_art.settings.image.alt }}
             {% else %}
-              <img src="{{ 'lyss-image-17.webp' | asset_url }}" class=imagem_fundo alt width=2049 height=1152>
+              <img src="{{ 'Lyss-Jalecos-branco.svg' | asset_url }}" class=imagem_fundo alt="{{ shop.name | escape }}" width=842 height=595>
             {% endif %}
           </picture></div>
         </div>

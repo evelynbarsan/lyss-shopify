@@ -1,3 +1,6 @@
+{% unless template.name == 'index' %}
+  {{ 'lyss-landing.css' | asset_url | stylesheet_tag }}
+{% endunless %}
 <div class="lyss-landing-section" {% render 'lyss-button-color-vars', section: section %}>
   <div class="gp-page gp-design-root">
     {% render 'lyss-home-cta', section: section %}
