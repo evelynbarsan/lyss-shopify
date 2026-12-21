@@ -64,7 +64,7 @@
           <div
             class="conteudo imagem elemento_imagem c e_imagem"
             style="z-index:15;border-color:var(--g-border-none-color);border-style:var(--g-border-none-style);border-width:var(--g-border-none-width);filter:saturate(0.83) brightness(0.99) contrast(1.1);opacity:1;border-radius:var(--g-border-none-radius)"
-          >{% if use_mosaic %}<div class="lyss-mosaic lyss-collection-art--desktop{% if section.settings.mosaic_expand %} lyss-mosaic--expand{% endif %}">
+          >{% if use_mosaic %}<div class="lyss-mosaic{% if section.settings.mosaic_expand %} lyss-mosaic--expand{% endif %}">
             {%- for index in (0..9) -%}
               {%- assign tile = mosaic_tiles[index] -%}
               {%- assign tile_image = tile.settings.image -%}
@@ -96,6 +96,7 @@
               <img src="{{ 'lyss-image-15.webp' | asset_url }}" alt class=imagem_fundo width=2049 height=1152>
             {% endif %}
           </picture>{% endif %}
+          {%- unless use_mosaic -%}
           <picture class="lyss-collection-art--mobile">
             {% assign mobile_collection_image = collection_art.settings.mobile_image_1 | default: collection_art.settings.image %}
             {% if mobile_collection_image != blank %}
@@ -103,9 +104,10 @@
             {% else %}
               <img src="{{ 'lyss-collection-mobile-1.webp' | asset_url }}" alt="" class="imagem_fundo" width="323" height="323">
             {% endif %}
-          </picture></div>
+          </picture>
+          {%- endunless -%}</div>
         </div>
-        {% if collection_art.settings.mobile_image_2 != blank or collection_art.settings.mobile_image_1 == blank and collection_art.settings.image == blank %}
+        {% if use_mosaic == false and collection_art.settings.mobile_image_2 != blank or use_mosaic == false and collection_art.settings.mobile_image_1 == blank and collection_art.settings.image == blank %}
         <div
           id=e_3647728_1_179064207284379619
           class="element gpc-blocos_bloco_elemento elemento_imagem gpc-e e_imagem e_3647728_1_179064207284379619 gpr33"

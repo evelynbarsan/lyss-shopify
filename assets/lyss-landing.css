@@ -2984,3 +2984,31 @@ body.lyss-home #b_3647728_1_mubnss3ffdqmds6a9e {
     transition: none;
   }
 }
+
+/*
+ * Celular: a mesma grade de 10 fotos do mosaico, em 2 colunas e sem a foto que abre ao passar o mouse.
+ */
+@media (max-width: 500px) {
+  #b_3647728_1_179002589237243521 .elemento_imagem .c:has(> .lyss-mosaic) {
+    height: auto;
+    background: transparent;
+    aspect-ratio: auto;
+  }
+
+  .lyss-mosaic {
+    position: static;
+    width: 100%;
+    height: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    gap: 16px;
+  }
+
+  .lyss-mosaic__tile {
+    aspect-ratio: 1 / 1;
+  }
+
+  .lyss-mosaic__full {
+    display: none;
+  }
+}
