@@ -2534,8 +2534,6 @@ body.lyss-home .gpc-lgpd-cor_ffffff {
 
 @media (max-width: 500px) {
   #b_3647728_1_179064158586504648 {
-    /* Contém a margem inferior negativa do texto para o fundo do banner não cobrir a próxima seção. */
-    display: flow-root;
     height: auto;
   }
 
@@ -2988,7 +2986,7 @@ body.lyss-home #b_3647728_1_mubnss3ffdqmds6a9e {
 }
 
 /*
- * Celular: a mesma grade de 10 fotos do mosaico, em 2 colunas, com a foto inteira dentro de cada bloco.
+ * Celular: a mesma grade de 10 fotos do mosaico, em 2 colunas e sem a foto que abre ao passar o mouse.
  */
 @media (max-width: 500px) {
   .lyss-landing-section--collection {
@@ -3013,12 +3011,6 @@ body.lyss-home #b_3647728_1_mubnss3ffdqmds6a9e {
 
   .lyss-mosaic__tile {
     aspect-ratio: 1 / 1;
-  }
-
-  .lyss-mosaic__img {
-    object-fit: contain;
-    object-position: center;
-    transform: none;
   }
 
   .lyss-mosaic__full {
