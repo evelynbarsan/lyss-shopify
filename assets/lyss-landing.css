@@ -2414,10 +2414,15 @@ body.lyss-home .gpc-lgpd-cor_ffffff {
 @media (max-width: 500px) {
   .lyss-landing-section--hero {
     position: relative;
-    z-index: 1;
+    z-index: 0;
     overflow: visible;
     width: 100%;
     min-width: 0;
+  }
+
+  /* As seções seguintes, incluindo seus fundos, ficam acima do banner. */
+  .content-for-layout > .shopify-section:has(> .lyss-landing-section--hero) ~ .shopify-section {
+    z-index: 1;
   }
 
   .lyss-landing-section--hero .gp-page,
@@ -2534,7 +2539,9 @@ body.lyss-home .gpc-lgpd-cor_ffffff {
 
 @media (max-width: 500px) {
   #b_3647728_1_179064158586504648 {
+    display: flow-root;
     height: auto;
+    min-height: 0;
   }
 
   #b_3647728_1_179064158586504648 > .center {
@@ -2543,9 +2550,10 @@ body.lyss-home .gpc-lgpd-cor_ffffff {
     flex-direction: column;
     align-items: center;
     gap: 12px;
-    padding: 0 16px 28px;
+    padding: 0 16px 12px;
+    /* A altura do fundo acompanha o deslocamento visual do texto. */
     transform: translateY(calc(-155px + var(--lyss-hero-offset-mobile, 0px)));
-    margin-bottom: -155px;
+    margin-bottom: calc(-155px + var(--lyss-hero-offset-mobile, 0px));
   }
 
   #b_3647728_1_179064158586504648 > .center > .element {
@@ -2989,11 +2997,6 @@ body.lyss-home #b_3647728_1_mubnss3ffdqmds6a9e {
  * Celular: a mesma grade de 10 fotos do mosaico, em 2 colunas e sem a foto que abre ao passar o mouse.
  */
 @media (max-width: 500px) {
-  .lyss-landing-section--collection {
-    position: relative;
-    z-index: 2;
-  }
-
   #b_3647728_1_179002589237243521 .elemento_imagem .c:has(> .lyss-mosaic) {
     height: auto;
     background: transparent;
