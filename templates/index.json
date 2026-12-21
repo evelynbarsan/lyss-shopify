@@ -24,6 +24,7 @@
         "hero_background"
       ],
       "settings": {
+        "hero_height_desktop": 608,
         "hero_heading_offset_desktop": -2,
         "hero_heading_color": "#714e1f",
         "hero_subheading_color": "#ffffff",
@@ -31,6 +32,7 @@
         "hero_text_shadow": false,
         "hero_shadow_color": "#684d2c",
         "hero_shadow_intensity": 30,
+        "hero_height_mobile": 561,
         "hero_heading_offset_mobile": -170,
         "hero_heading_color_mobile": "#714e1f",
         "hero_subheading_color_mobile": "#714e1f",

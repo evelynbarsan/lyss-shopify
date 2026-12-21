@@ -12,6 +12,8 @@
       --lyss-hero-mobile-fade-height: {{ section.settings.hero_mobile_fade_height | default: -14 }}px;
       --lyss-hero-align-desktop: {{ section.settings.hero_text_alignment_desktop | default: 'left' }};
       --lyss-hero-align-mobile: {{ section.settings.hero_text_alignment_mobile | default: 'center' }};
+      --lyss-hero-height-desktop: {{ section.settings.hero_height_desktop | default: 608 }}px;
+      --lyss-hero-height-mobile: {{ section.settings.hero_height_mobile | default: 561 }}px;
       {% if section.settings.hero_heading_color != blank %}--lyss-hero-heading-color: {{ section.settings.hero_heading_color }};{% endif %}
       {% if section.settings.hero_subheading_color != blank %}--lyss-hero-subheading-color: {{ section.settings.hero_subheading_color }};{% endif %}
       {% if section.settings.hero_heading_color_mobile != blank %}--lyss-hero-heading-color-mobile: {{ section.settings.hero_heading_color_mobile }};{% endif %}
@@ -27,6 +29,17 @@
   "limit": 1,
   "settings": [
     {"type":"header","content":"Computador"},
+    {
+      "type": "range",
+      "id": "hero_height_desktop",
+      "label": "Altura do bloco no computador",
+      "info": "Define a altura da imagem e do bloco principal do banner.",
+      "min": 320,
+      "max": 900,
+      "step": 4,
+      "unit": "px",
+      "default": 608
+    },
     {
       "type": "range",
       "id": "hero_heading_offset_desktop",
@@ -66,6 +79,17 @@
       "default": 35
     },
     {"type":"header","content":"Celular"},
+    {
+      "type": "range",
+      "id": "hero_height_mobile",
+      "label": "Altura do bloco no celular",
+      "info": "Define a altura da imagem e do bloco principal do banner.",
+      "min": 320,
+      "max": 900,
+      "step": 4,
+      "unit": "px",
+      "default": 561
+    },
     {
       "type": "range",
       "id": "hero_heading_offset_mobile",

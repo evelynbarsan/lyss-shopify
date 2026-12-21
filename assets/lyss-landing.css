@@ -2879,14 +2879,14 @@ body.lyss-home #b_3647728_1_mubnss3ffdqmds6a9e {
 
 @media (max-width: 359px) {
   body.lyss-home #b_3647728_1_mubnss3ffdqmds6a9e {
-    height: calc((100svh - var(--header-group-height, 60px)) / var(--lyss-mobile-scale, 1));
+    height: var(--lyss-hero-height-mobile, 561px);
   }
 
   #header-group:has(> .header-section > #header-component[transparent])
     ~ .content-for-layout
     > .shopify-section:first-child
     #b_3647728_1_mubnss3ffdqmds6a9e {
-    height: calc(100svh / var(--lyss-mobile-scale, 1));
+    height: var(--lyss-hero-height-mobile, 561px);
   }
 }
 
