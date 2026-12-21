@@ -38,7 +38,7 @@
             "measurements_label": "Medidas",
             "measurements_label_font_choice": "default",
             "measurements_link": "/pages/medidas",
-            "show_help": true,
+            "show_help": false,
             "help_label": "Central de ajuda",
             "help_label_font_choice": "default",
             "help_link": "/pages/central-de-ajuda",
