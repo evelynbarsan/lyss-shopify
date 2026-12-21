@@ -71,43 +71,93 @@
       "blocks": {
         "mosaic_1": {
           "type": "mosaic_tile",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/WhatsAppImage2026-09-14at16.29.19_1.jpg",
+            "crop_x": 20,
+            "crop_y": 7,
+            "crop_zoom": 100
+          }
         },
         "mosaic_2": {
           "type": "mosaic_tile",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/WhatsApp_Image_2026-12-12_at_09.45.25_1.jpg",
+            "crop_x": 50,
+            "crop_y": 82,
+            "crop_zoom": 100
+          }
         },
         "mosaic_3": {
           "type": "mosaic_tile",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/WhatsApp_Image_2026-12-12_at_09.45.25_2.jpg",
+            "crop_x": 30,
+            "crop_y": 54,
+            "crop_zoom": 175
+          }
         },
         "mosaic_4": {
           "type": "mosaic_tile",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/WhatsApp_Image_2026-12-12_at_09.45.24_2.jpg",
+            "crop_x": 50,
+            "crop_y": 69,
+            "crop_zoom": 135
+          }
         },
         "mosaic_5": {
           "type": "mosaic_tile",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/WhatsApp_Image_2026-12-12_at_09.45.33_1.jpg",
+            "crop_x": 50,
+            "crop_y": 85,
+            "crop_zoom": 120
+          }
         },
         "mosaic_6": {
           "type": "mosaic_tile",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/WhatsApp_Image_2026-12-12_at_09.45.28_2.jpg",
+            "crop_x": 50,
+            "crop_y": 50,
+            "crop_zoom": 100
+          }
         },
         "mosaic_7": {
           "type": "mosaic_tile",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/WhatsApp_Image_2026-12-12_at_09.45.30_2.jpg",
+            "crop_x": 41,
+            "crop_y": 55,
+            "crop_zoom": 160
+          }
         },
         "mosaic_8": {
           "type": "mosaic_tile",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/WhatsApp_Image_2026-12-12_at_09.45.27_3.jpg",
+            "crop_x": 50,
+            "crop_y": 50,
+            "crop_zoom": 100
+          }
         },
         "mosaic_9": {
           "type": "mosaic_tile",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/WhatsApp_Image_2026-12-12_at_09.45.32_3_4757fbf9-af63-41d0-95cd-c2804261fae3.jpg",
+            "crop_x": 50,
+            "crop_y": 50,
+            "crop_zoom": 140
+          }
         },
         "mosaic_10": {
           "type": "mosaic_tile",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/WhatsApp_Image_2026-12-12_at_09.45.24_1_db4c9482-a9a5-4038-a28b-f29fce90e132.jpg",
+            "crop_x": 50,
+            "crop_y": 75,
+            "crop_zoom": 130
+          }
         }
       },
       "block_order": [
@@ -123,8 +173,6 @@
         "mosaic_10"
       ],
       "settings": {
-        "mosaic_expand": true,
-        "mosaic_expand_size": 112,
         "collection_heading": "Conheça a coleção.",
         "collection_heading_font_choice": "default",
         "collection_heading_font": "open_sans_n4",
@@ -137,7 +185,9 @@
         "button_background": "#714e1f",
         "button_text": "{{ settings.color_palette.background }}",
         "button_hover_background": "#7a462e",
-        "button_hover_text": "{{ settings.color_palette.color4 }}"
+        "button_hover_text": "{{ settings.color_palette.color4 }}",
+        "mosaic_expand": true,
+        "mosaic_expand_size": 112
       }
     },
     "collection_list_czCMJM": {
