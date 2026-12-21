@@ -1,3 +1,4 @@
+{% render 'measure-header-heights', only_when_first_section: true %}
 {% assign hero_shadow_opacity_desktop = section.settings.hero_shadow_intensity | default: 35 | divided_by: 100.0 %}
 {% assign hero_shadow_opacity_mobile = section.settings.hero_shadow_intensity_mobile | default: 100 | divided_by: 100.0 %}
 {% assign hero_mobile_fade_opacity = section.settings.hero_mobile_fade_opacity | default: 50 | divided_by: 100.0 %}
@@ -215,30 +216,6 @@
       "name": "Imagem de fundo",
       "limit": 1,
       "settings": [
-        {"type":"header","content":"Computador"},
-        {
-          "type": "range",
-          "id": "desktop_height",
-          "label": "Altura no computador",
-          "info": "A altura exibida inclui 60 px para manter o banner igual nos dois estilos de cabeçalho.",
-          "min": 408,
-          "max": 808,
-          "step": 4,
-          "unit": "px",
-          "default": 500
-        },
-        {"type":"header","content":"Celular"},
-        {
-          "type": "range",
-          "id": "mobile_height",
-          "label": "Altura no celular",
-          "info": "A altura exibida inclui 60 px para manter o banner igual nos dois estilos de cabeçalho.",
-          "min": 337,
-          "max": 737,
-          "step": 4,
-          "unit": "px",
-          "default": 501
-        },
         {"type":"header","content":"Ambos"},
         { "type": "image_picker", "id": "image", "label": "Imagem de fundo" },
         {

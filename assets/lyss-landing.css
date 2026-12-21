@@ -2853,6 +2853,43 @@ body.lyss-home .gpc-lgpd-cor_ffffff {
   row-gap: 5.2854%;
 }
 
+body.lyss-home #b_3647728_1_mubnss3ffdqmds6a9e {
+  height: calc(100svh - var(--header-group-height, 60px));
+}
+
+#header-group:has(> .header-section > #header-component[transparent])
+  ~ .content-for-layout
+  > .shopify-section:first-child
+  #b_3647728_1_mubnss3ffdqmds6a9e {
+  height: 100svh;
+}
+
+@media (min-width: 501px) and (max-width: 989px) {
+  body.lyss-home #b_3647728_1_mubnss3ffdqmds6a9e {
+    height: calc((100svh - var(--header-group-height, 60px)) / var(--lyss-desktop-scale, 1));
+  }
+
+  #header-group:has(> .header-section > #header-component[transparent])
+    ~ .content-for-layout
+    > .shopify-section:first-child
+    #b_3647728_1_mubnss3ffdqmds6a9e {
+    height: calc(100svh / var(--lyss-desktop-scale, 1));
+  }
+}
+
+@media (max-width: 359px) {
+  body.lyss-home #b_3647728_1_mubnss3ffdqmds6a9e {
+    height: calc((100svh - var(--header-group-height, 60px)) / var(--lyss-mobile-scale, 1));
+  }
+
+  #header-group:has(> .header-section > #header-component[transparent])
+    ~ .content-for-layout
+    > .shopify-section:first-child
+    #b_3647728_1_mubnss3ffdqmds6a9e {
+    height: calc(100svh / var(--lyss-mobile-scale, 1));
+  }
+}
+
 .lyss-mosaic__tile {
   position: relative;
   z-index: 1;

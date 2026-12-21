@@ -3,6 +3,11 @@
   if page.handle contains 'ajuda' or page.title contains 'Ajuda'
     assign is_help_page = true
   endif
+
+  assign is_measurements_page = false
+  if page.handle == 'medidas'
+    assign is_measurements_page = true
+  endif
 %}
 
 {% unless page.handle == 'sobre-a-lyss' or page.handle == 'trocas-e-devolucoes' or page.handle == 'privacidade-e-cookies' %}
@@ -16,21 +21,92 @@
   class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
 ></div>
 <div class="section page-width-content{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}{% if is_help_page %} lyss-help-page{% endif %}">
-  <div
-    class="
-      spacing-style
-      layout-panel-flex
-      layout-panel-flex--column
-      section-content-wrapper
-      mobile-column
-    "
-    style="
-      {% render 'layout-panel-style', settings: section.settings %}
-      {% render 'spacing-style', settings: section.settings %}
-    "
-  >
-    {% content_for 'blocks' %}
-  </div>
+  {% if is_measurements_page %}
+    <div class="lyss-measurements">
+      <header class="lyss-measurements__header">
+        <p class="lyss-measurements__eyebrow">Guia Lyss</p>
+        <h1>{{ page.title | escape }}</h1>
+        <p>Encontre o tamanho ideal para você. Todas as medidas estão em centímetros.</p>
+        <p class="lyss-measurements__note">As medidas indicadas são do corpo da pessoa, não da peça.</p>
+      </header>
+
+      <div class="lyss-measurements__tables">
+        <section class="lyss-measurements__card" aria-labelledby="lyss-measurements-masculina">
+          <header class="lyss-measurements__card-header">
+            <h2 id="lyss-measurements-masculina">Modelagem masculina</h2>
+            <p>Medidas corporais (cm)</p>
+          </header>
+          <p class="lyss-measurements__scroll-hint">Deslize a tabela para ver todos os tamanhos.</p>
+          <div class="lyss-measurements__table-scroll" role="region" aria-label="Tabela de medidas masculina" tabindex="0">
+            <table>
+              <caption class="visually-hidden">Tabela de graduação masculina em centímetros</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Medidas</th>
+                  <th scope="col">PP</th>
+                  <th scope="col">P</th>
+                  <th scope="col">M</th>
+                  <th scope="col">G</th>
+                  <th scope="col">GG</th>
+                  <th scope="col">XG</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Tórax</th><td>88</td><td>92</td><td>98</td><td>104</td><td>110</td><td>116</td></tr>
+                <tr><th scope="row">Cintura</th><td>76</td><td>80</td><td>86</td><td>92</td><td>98</td><td>104</td></tr>
+                <tr><th scope="row">Quadril</th><td>90</td><td>94</td><td>100</td><td>106</td><td>112</td><td>118</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="lyss-measurements__card" aria-labelledby="lyss-measurements-feminina">
+          <header class="lyss-measurements__card-header">
+            <h2 id="lyss-measurements-feminina">Modelagem feminina</h2>
+            <p>Medidas corporais (cm)</p>
+          </header>
+          <p class="lyss-measurements__scroll-hint">Deslize a tabela para ver todos os tamanhos.</p>
+          <div class="lyss-measurements__table-scroll" role="region" aria-label="Tabela de medidas feminina" tabindex="0">
+            <table>
+              <caption class="visually-hidden">Tabela de graduação feminina em centímetros</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Medidas</th>
+                  <th scope="col">PP</th>
+                  <th scope="col">P</th>
+                  <th scope="col">M</th>
+                  <th scope="col">G</th>
+                  <th scope="col">GG</th>
+                  <th scope="col">XG</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Busto</th><td>84</td><td>88</td><td>94</td><td>100</td><td>106</td><td>112</td></tr>
+                <tr><th scope="row">Cintura</th><td>64</td><td>68</td><td>74</td><td>80</td><td>86</td><td>92</td></tr>
+                <tr><th scope="row">Quadril</th><td>92</td><td>96</td><td>102</td><td>108</td><td>114</td><td>120</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  {% else %}
+    <div
+      class="
+        spacing-style
+        layout-panel-flex
+        layout-panel-flex--column
+        section-content-wrapper
+        mobile-column
+      "
+      style="
+        {% render 'layout-panel-style', settings: section.settings %}
+        {% render 'spacing-style', settings: section.settings %}
+      "
+    >
+      {% content_for 'blocks' %}
+    </div>
+  {% endif %}
 </div>
 {% if is_help_page %}
   <script src="{{ 'lyss-help-page.js' | asset_url }}" defer></script>
@@ -164,6 +240,128 @@
     margin-bottom: 0;
   }
 
+  .lyss-measurements {
+    width: min(calc(100% - 48px), 1080px);
+    margin-inline: auto;
+    padding-block: 56px 80px;
+  }
+
+  .lyss-measurements__header {
+    max-width: 680px;
+    margin: 0 auto 40px;
+    text-align: center;
+  }
+
+  .lyss-measurements__eyebrow {
+    margin: 0 0 10px;
+    color: #806b3e;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .lyss-measurements__header h1 {
+    margin: 0 0 12px;
+    color: #714e1f;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .lyss-measurements__header > p:not(.lyss-measurements__eyebrow) {
+    line-height: 1.65;
+  }
+
+  .lyss-measurements__note {
+    margin: 20px 0 0;
+    padding: 14px 18px;
+    border-left: 3px solid #bba77e;
+    background: #f4efeA;
+    color: #5b5146;
+    font-size: 0.95rem;
+    text-align: left;
+  }
+
+  .lyss-measurements__tables {
+    display: grid;
+    gap: 24px;
+  }
+
+  .lyss-measurements__card {
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid rgb(97 77 31 / 16%);
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 10px 28px rgb(52 45 40 / 5%);
+  }
+
+  .lyss-measurements__card-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .lyss-measurements__card-header h2 {
+    margin: 0;
+    color: #714e1f;
+    font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+    line-height: 1.2;
+  }
+
+  .lyss-measurements__card-header p {
+    margin: 0;
+    color: #806b3e;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  .lyss-measurements__table-scroll {
+    overflow-x: auto;
+    border: 1px solid rgb(97 77 31 / 14%);
+    border-radius: 4px;
+    overscroll-behavior-inline: contain;
+  }
+
+  .lyss-measurements__table-scroll table {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+    text-align: center;
+  }
+
+  .lyss-measurements__table-scroll th,
+  .lyss-measurements__table-scroll td {
+    padding: 15px 18px;
+    border-bottom: 1px solid rgb(97 77 31 / 14%);
+  }
+
+  .lyss-measurements__table-scroll thead th {
+    background: #f4efeA;
+    color: #714e1f;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .lyss-measurements__table-scroll tbody th {
+    color: #5b5146;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  .lyss-measurements__table-scroll tbody tr:last-child th,
+  .lyss-measurements__table-scroll tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .lyss-measurements__scroll-hint {
+    display: none;
+  }
+
   @media screen and (max-width: 749px) {
     .lyss-help-page .section-content-wrapper {
       width: min(calc(100% - 36px), 760px);
@@ -176,6 +374,52 @@
     .lyss-help-page .lyss-help__topics {
       justify-content: flex-start;
       gap: 10px 18px;
+    }
+
+    .lyss-measurements {
+      width: min(calc(100% - 36px), 1080px);
+      padding-block: 40px 56px;
+    }
+
+    .lyss-measurements__header {
+      margin-bottom: 28px;
+      text-align: left;
+    }
+
+    .lyss-measurements__header h1 {
+      font-size: clamp(2.15rem, 10vw, 3rem);
+    }
+
+    .lyss-measurements__tables {
+      gap: 18px;
+    }
+
+    .lyss-measurements__card {
+      padding: 18px 14px;
+    }
+
+    .lyss-measurements__card-header {
+      display: block;
+    }
+
+    .lyss-measurements__card-header p {
+      margin-top: 6px;
+    }
+
+    .lyss-measurements__scroll-hint {
+      display: block;
+      margin: 0 0 8px;
+      color: #806b3e;
+      font-size: 0.8rem;
+    }
+
+    .lyss-measurements__table-scroll table {
+      min-width: 640px;
+    }
+
+    .lyss-measurements__table-scroll th,
+    .lyss-measurements__table-scroll td {
+      padding: 13px 15px;
     }
   }
 
