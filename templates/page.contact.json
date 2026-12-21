@@ -16,18 +16,19 @@
           "type": "text",
           "name": "t:names.title",
           "settings": {
-            "text": "<h1>{{ closest.page.title }}</h1>",
+            "text": "<h1>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;Fale conosco</h1>",
+            "text_font": "glacial",
             "width": "100%",
             "max_width": "normal",
             "alignment": "center",
             "type_preset": "custom",
-            "font": "var(--font-body--family)",
-            "font_size": "3.5rem",
+            "font": "\"Glacial Indifference\", sans-serif",
+            "font_size": "3rem",
             "line_height": "normal",
             "letter_spacing": "normal",
             "case": "none",
             "wrap": "pretty",
-            "text_color": "",
+            "text_color": "#684D2C",
             "background": false,
             "background_color": "#00000026",
             "corner_radius": 0,
@@ -43,6 +44,7 @@
           "name": "t:names.content",
           "settings": {
             "text": "{{ closest.page.content }}",
+            "text_font": "default",
             "width": "100%",
             "max_width": "narrow",
             "alignment": "center",
@@ -84,6 +86,7 @@
           "type": "text",
           "settings": {
             "text": "{{ closest.page.content }}",
+            "text_font": "default",
             "width": "100%",
             "max_width": "normal",
             "alignment": "left",
@@ -129,15 +132,16 @@
               "type": "contact-form-submit-button",
               "static": true,
               "settings": {
-                "label": "Send",
-                "style_class": "button",
-                "custom_button_background": "{{ settings.color_palette.foreground }}",
-                "custom_button_text": "{{ settings.color_palette.background }}",
-                "custom_button_border": "{{ settings.color_palette.background }}",
                 "width": "fit-content",
                 "custom_width": 100,
                 "width_mobile": "fit-content",
-                "custom_width_mobile": 100
+                "custom_width_mobile": 100,
+                "label": "Enviar",
+                "label_font": "default",
+                "style_class": "button",
+                "custom_button_background": "{{ settings.color_palette.foreground }}",
+                "custom_button_text": "{{ settings.color_palette.background }}",
+                "custom_button_border": "{{ settings.color_palette.background }}"
               },
               "blocks": {}
             }
@@ -192,10 +196,13 @@
       "name": "Chamada final Lyss",
       "settings": {
         "cta_heading": "Vista-se com estilo.",
+        "cta_heading_font_choice": "default",
         "cta_heading_font": "open_sans_n4",
         "cta_body": "Fale agora com a Lyss Jalecos e garanta o jaleco ou scrub da sua turma ou clínica. Condições especiais também para pedidos em atacado.",
+        "cta_body_font_choice": "default",
         "show_cta_button": true,
         "cta_button_label": "Quero fazer meu pedido",
+        "cta_button_label_font_choice": "default",
         "cta_button_url": "",
         "button_background": "",
         "button_text": "",
@@ -205,8 +212,8 @@
     }
   },
   "order": [
+    "lyss_home_cta_GYQJci",
     "main",
-    "section",
-    "lyss_home_cta_GYQJci"
+    "section"
   ]
 }
