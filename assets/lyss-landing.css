@@ -2722,6 +2722,7 @@ body.lyss-home .gpc-lgpd-cor_ffffff {
   /* Banner do catálogo: o título acompanha o mesmo eixo e escala do cabeçalho. */
   .lyss-catalog-hero__content {
     padding-left: var(--lyss-axis-left);
+    padding-right: 42%;
   }
 
   .lyss-catalog-hero__content h1 {
