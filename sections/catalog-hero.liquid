@@ -15,7 +15,21 @@
 
 <section
   class="lyss-catalog-hero{% if section.settings.font != 'default' and section.settings.font != blank %} lyss-catalog-hero--custom-font{% endif %}"
-  style="--catalog-hero-height: {{ section.settings.height }}px; --catalog-hero-mobile-height: {{ section.settings.mobile_height }}px; --catalog-hero-heading-size: {{ section.settings.heading_size_desktop | default: 80 }}px; --catalog-hero-image-vertical: {{ image_vertical_position }};{% if section.settings.text_color != blank %} --catalog-hero-text: {{ section.settings.text_color }};{% endif %}{% if section.settings.font != 'default' and section.settings.font != blank %} --catalog-hero-font: var(--font-{{ section.settings.font }}--family);{% endif %}{% if section.settings.overlay_color != blank %} --catalog-hero-overlay: {{ section.settings.overlay_color }};{% endif %}"
+  style="
+    --catalog-hero-height: {{ section.settings.height }}px;
+    --catalog-hero-mobile-height: {{ section.settings.mobile_height }}px;
+    --catalog-hero-heading-size: {{ section.settings.heading_size_desktop | default: 80 }}px;
+    --catalog-hero-image-vertical: {{ image_vertical_position }};
+    {% if section.settings.image_crop_position == 'custom' %}
+      --catalog-hero-image-position-desktop: {{ section.settings.crop_x_desktop | default: 50 }}% {{ section.settings.crop_y_desktop | default: 0 }}%;
+      --catalog-hero-image-position-mobile: {{ section.settings.crop_x_mobile | default: 68 }}% {{ section.settings.crop_y_mobile | default: 0 }}%;
+      --catalog-hero-image-zoom-desktop: {{ section.settings.crop_zoom_desktop | default: 100 | divided_by: 100.0 }};
+      --catalog-hero-image-zoom-mobile: {{ section.settings.crop_zoom_mobile | default: 100 | divided_by: 100.0 }};
+    {% endif %}
+    {% if section.settings.text_color != blank %}--catalog-hero-text: {{ section.settings.text_color }};{% endif %}
+    {% if section.settings.font != 'default' and section.settings.font != blank %}--catalog-hero-font: var(--font-{{ section.settings.font }}--family);{% endif %}
+    {% if section.settings.overlay_color != blank %}--catalog-hero-overlay: {{ section.settings.overlay_color }};{% endif %}
+  "
   aria-labelledby="CatalogHeroHeading-{{ section.id }}"
 >
   {% if section.settings.image != blank %}
@@ -58,6 +72,31 @@
     "templates": ["collection"]
   },
   "settings": [
+    {"type":"header","content":"Ambos"},
+    {
+      "type": "paragraph",
+      "content": "Este banner aparece no topo das páginas de coleção e também pode ser editado pelo personalizador do tema."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Imagem de fundo",
+      "info": "Imagem exibida atrás do título Produtos no topo do catálogo."
+    },
+    {
+      "type": "select",
+      "id": "image_crop_position",
+      "label": "Posição da imagem",
+      "info": "Escolha Personalizado para ajustar o corte e o zoom separadamente no computador e no celular.",
+      "options": [
+        { "value": "auto", "label": "Automática" },
+        { "value": "center", "label": "Centro" },
+        { "value": "top", "label": "Topo" },
+        { "value": "bottom", "label": "Base" },
+        { "value": "custom", "label": "Personalizado" }
+      ],
+      "default": "auto"
+    },
     {"type":"header","content":"Computador"},
     {
       "type": "range",
@@ -81,6 +120,42 @@
       "unit": "px",
       "default": 80
     },
+    {
+      "type": "range",
+      "id": "crop_x_desktop",
+      "label": "Corte: posição horizontal",
+      "info": "0% mostra a esquerda da foto; 100%, a direita.",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 50,
+      "visible_if": "{{ section.settings.image_crop_position == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "id": "crop_y_desktop",
+      "label": "Corte: posição vertical",
+      "info": "0% mostra o topo da foto; 100%, a base.",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 0,
+      "visible_if": "{{ section.settings.image_crop_position == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "id": "crop_zoom_desktop",
+      "label": "Corte: zoom",
+      "info": "Aproxima a imagem do ponto escolhido acima.",
+      "min": 100,
+      "max": 300,
+      "step": 5,
+      "unit": "%",
+      "default": 100,
+      "visible_if": "{{ section.settings.image_crop_position == 'custom' }}"
+    },
     {"type":"header","content":"Celular"},
     {
       "type": "range",
@@ -93,29 +168,43 @@
       "unit": "px",
       "default": 320
     },
+    {
+      "type": "range",
+      "id": "crop_x_mobile",
+      "label": "Corte: posição horizontal",
+      "info": "0% mostra a esquerda da foto; 100%, a direita.",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 68,
+      "visible_if": "{{ section.settings.image_crop_position == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "id": "crop_y_mobile",
+      "label": "Corte: posição vertical",
+      "info": "0% mostra o topo da foto; 100%, a base.",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 0,
+      "visible_if": "{{ section.settings.image_crop_position == 'custom' }}"
+    },
+    {
+      "type": "range",
+      "id": "crop_zoom_mobile",
+      "label": "Corte: zoom",
+      "info": "Aproxima a imagem do ponto escolhido acima.",
+      "min": 100,
+      "max": 300,
+      "step": 5,
+      "unit": "%",
+      "default": 100,
+      "visible_if": "{{ section.settings.image_crop_position == 'custom' }}"
+    },
     {"type":"header","content":"Ambos"},
-    {
-      "type": "paragraph",
-      "content": "Este banner aparece no topo das páginas de coleção e também pode ser editado pelo personalizador do tema."
-    },
-    {
-      "type": "image_picker",
-      "id": "image",
-      "label": "Imagem de fundo",
-      "info": "Imagem exibida atrás do título Produtos no topo do catálogo."
-    },
-    {
-      "type": "select",
-      "id": "image_crop_position",
-      "label": "Posição da imagem",
-      "options": [
-        { "value": "auto", "label": "Automática" },
-        { "value": "center", "label": "Centro" },
-        { "value": "top", "label": "Topo" },
-        { "value": "bottom", "label": "Base" }
-      ],
-      "default": "auto"
-    },
     {
       "type": "text",
       "id": "heading",

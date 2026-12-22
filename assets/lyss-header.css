@@ -855,9 +855,12 @@ body {
 }
 
 .lyss-catalog-hero__image {
-  --catalog-hero-image-position: center var(--catalog-hero-image-vertical, top);
+  --catalog-hero-image-position: var(--catalog-hero-image-position-desktop, center var(--catalog-hero-image-vertical, top));
+  --catalog-hero-image-zoom: var(--catalog-hero-image-zoom-desktop, 1);
   object-fit: cover;
   object-position: var(--catalog-hero-image-position);
+  transform: scale(var(--catalog-hero-image-zoom));
+  transform-origin: var(--catalog-hero-image-position);
 }
 
 .lyss-catalog-hero__overlay {
@@ -912,7 +915,8 @@ body {
   }
 
   .lyss-catalog-hero__image {
-    --catalog-hero-image-position: 68% var(--catalog-hero-image-vertical, top);
+    --catalog-hero-image-position: var(--catalog-hero-image-position-mobile, 68% var(--catalog-hero-image-vertical, top));
+    --catalog-hero-image-zoom: var(--catalog-hero-image-zoom-mobile, 1);
   }
 
   .lyss-catalog-hero__content {

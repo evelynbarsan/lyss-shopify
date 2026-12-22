@@ -450,11 +450,26 @@ body.lyss-home ::-webkit-scrollbar-thumb:hover {
   border-style: solid;
   border-color: var(--g-color-custom-0);
   overflow: visible;
+}
+.lyss-hero-image-crop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  --lyss-hero-image-position: var(--lyss-hero-image-position-desktop, 76.7% 15.5%);
+  --lyss-hero-image-zoom: var(--lyss-hero-image-zoom-desktop, 1);
+}
+.lyss-hero-image-crop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
   background-image: var(--sf-img-0);
   background-size: cover;
   background-repeat: no-repeat;
-  background-position: var(--lyss-hero-image-position-desktop, 76.7% 15.5%);
-  background-attachment: scroll
+  background-position: var(--lyss-hero-image-position);
+  transform: scale(var(--lyss-hero-image-zoom));
+  transform-origin: var(--lyss-hero-image-position);
 }
 #b_3647728_1_179064158586504648 {
   height: 690px;
@@ -1409,11 +1424,10 @@ body.lyss-home ::-webkit-scrollbar-thumb:hover {
     border-style: solid;
     border-color: var(--g-color-custom-0);
     overflow: visible;
-    background-image: var(--sf-img-0);
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: var(--lyss-hero-image-position-mobile, 87% 30.9%);
-    background-attachment: scroll
+  }
+  .lyss-hero-image-crop {
+    --lyss-hero-image-position: var(--lyss-hero-image-position-mobile, 87% 30.9%);
+    --lyss-hero-image-zoom: var(--lyss-hero-image-zoom-mobile, 1);
   }
   #b_3647728_1_179064158586504648 {
     height: 181px;
@@ -2437,7 +2451,6 @@ body.lyss-home .gpc-lgpd-cor_ffffff {
 
   #b_3647728_1_mubnss3ffdqmds6a9e {
     height: var(--lyss-hero-height-mobile, 561px);
-    background-size: cover;
   }
 
   #b_3647728_1_179064158586504648 > .center {
