@@ -11,9 +11,64 @@
   "type": "header",
   "name": "t:names.header",
   "sections": {
+    "header_announcements_zDwkcW": {
+      "type": "header-announcements",
+      "blocks": {
+        "announcement_dCFYLm": {
+          "type": "_announcement",
+          "name": "t:names.announcement",
+          "settings": {
+            "text": "&nbsp;Condições especiais para pedidos em atacado. Fale conosco pelo whatsapp.",
+            "text_font": "default",
+            "link": "https://wa.me/5547988185859",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.75rem",
+            "weight": "",
+            "letter_spacing": "normal",
+            "case": "none",
+            "text_color": ""
+          },
+          "blocks": {}
+        },
+        "announcement_ezWhWJ": {
+          "type": "_announcement",
+          "settings": {
+            "text": "&nbsp;Frete grátis a partir de R$500,00&nbsp;",
+            "text_font": "default",
+            "link": "",
+            "font": "var(--font-body--family)",
+            "font_size": "0.875rem",
+            "weight": "600",
+            "letter_spacing": "tight",
+            "case": "none",
+            "text_color": "#5D3C0F"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "announcement_dCFYLm",
+        "announcement_ezWhWJ"
+      ],
+      "name": "t:names.announcement_bar",
+      "settings": {
+        "speed": 5,
+        "section_width": "page-width",
+        "background_color": "#F1ECE7",
+        "divider_width": 0,
+        "divider_color": "",
+        "padding-block-start": 15,
+        "padding-block-end": 15
+      }
+    },
     "header_section": {
       "type": "header",
       "settings": {
+        "lyss_solid_header_height": 90,
+        "lyss_desktop_logo_alignment": "left",
+        "lyss_desktop_logo_padding": 48,
+        "lyss_mobile_logo_alignment": "center",
+        "lyss_mobile_logo_padding": 36,
         "lyss_header_style": "classic",
         "logo_position": "left",
         "menu_position": "left",
@@ -31,7 +86,6 @@
         "localization_row": "top",
         "section_width": "full-width",
         "section_height": "standard",
-        "lyss_solid_header_height": 90,
         "enable_sticky_header": "always",
         "divider_width": 0,
         "divider_size": "page-width",
@@ -57,10 +111,6 @@
         "lyss_modern_icon_gap": 8,
         "lyss_modern_logo_menu_gap": 68,
         "lyss_modern_menu_icons_gap": 32,
-        "lyss_desktop_logo_alignment": "left",
-        "lyss_desktop_logo_padding": 48,
-        "lyss_mobile_logo_alignment": "center",
-        "lyss_mobile_logo_padding": 36,
         "lyss_modern_shadow_size": 28,
         "lyss_modern_shadow_intensity": 16,
         "bubble_style": "default",
@@ -70,6 +120,7 @@
     }
   },
   "order": [
+    "header_announcements_zDwkcW",
     "header_section"
   ]
 }
