@@ -12,14 +12,15 @@
     "catalog_hero": {
       "type": "catalog-hero",
       "settings": {
-        "image": "shopify://shop_images/LP_Lyss_Jalecos_19_33eeb1de-096d-4dd6-85fc-70bf20fd0539.jpg",
-        "image_crop_position": "bottom",
         "height": 432,
         "mobile_height": 380,
+        "image": "shopify://shop_images/LP_Lyss_Jalecos_19_33eeb1de-096d-4dd6-85fc-70bf20fd0539.jpg",
+        "image_crop_position": "bottom",
         "heading": "Produtos",
+        "heading_font_choice": "glacial",
         "text_color": "",
         "overlay_color": "#483c3738",
-        "font": "default"
+        "font": "heading"
       }
     },
     "main": {
@@ -85,17 +86,17 @@
               "type": "_product-card-group",
               "settings": {
                 "content_direction": "column",
+                "width": "fill",
+                "custom_width": 100,
                 "vertical_on_mobile": true,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
                 "horizontal_alignment": "space-between",
                 "vertical_alignment": "center",
                 "align_baseline": false,
                 "horizontal_alignment_flex_direction_column": "flex-start",
                 "vertical_alignment_flex_direction_column": "center",
                 "gap": 4,
-                "width": "fill",
-                "custom_width": 100,
-                "width_mobile": "fill",
-                "custom_width_mobile": 100,
                 "height": "fit",
                 "custom_height": 100,
                 "background_media": "none",
@@ -195,14 +196,14 @@
         }
       },
       "settings": {
-        "swatches_on_image": true,
-        "layout_type": "grid",
         "product_card_size": "large",
         "mobile_product_card_size": "small",
+        "full_width_on_mobile": false,
+        "swatches_on_image": true,
+        "layout_type": "grid",
         "enable_infinite_scroll": false,
         "products_per_page": 24,
         "product_grid_width": "centered",
-        "full_width_on_mobile": false,
         "columns_gap_horizontal": 16,
         "columns_gap_vertical": 16,
         "padding-inline-start": 0,
