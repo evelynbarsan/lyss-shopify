@@ -1018,7 +1018,6 @@ body.lyss-home ::-webkit-scrollbar-thumb:hover {
   overflow: visible
 }
 #e_3647728_1_179003157066592445 {
-  left: 223px;
   top: 191px;
   z-index: 2;
   height: auto;
@@ -1027,7 +1026,7 @@ body.lyss-home ::-webkit-scrollbar-thumb:hover {
 }
 #e_3647728_1_179003157066592445 .gpr116 {
   z-index: 7;
-  text-align: left;
+  text-align: center;
   text-shadow: none;
   opacity: 1;
   font-weight: normal
@@ -1035,8 +1034,10 @@ body.lyss-home ::-webkit-scrollbar-thumb:hover {
 #e_3647728_1_179003157066592445 .gpr116 * {
   font-weight: normal
 }
+#e_3647728_1_179003157066592445 h2 {
+  text-align: center;
+}
 #e_3647728_1_179003161398496637 {
-  left: 251px;
   top: 265px;
   z-index: 2;
   height: auto;
@@ -1054,7 +1055,6 @@ body.lyss-home ::-webkit-scrollbar-thumb:hover {
   font-weight: normal
 }
 #e_3647728_1_179003163415253406 {
-  left: 223px;
   top: 364px;
   z-index: 4;
   height: 72px;
@@ -1090,7 +1090,6 @@ body.lyss-home ::-webkit-scrollbar-thumb:hover {
   object-fit: cover
 }
 #e_3647728_1_179064061367800696 {
-  left: 446px;
   top: 122px;
   z-index: 5;
   height: 50px;
@@ -1114,6 +1113,14 @@ body.lyss-home ::-webkit-scrollbar-thumb:hover {
   background-repeat: no-repeat;
   background-position: 56.2% 20.6%;
   background-attachment: scroll
+}
+#b_3647728_1_179003113323226941 > .center {
+  width: 100%;
+}
+#b_3647728_1_179003113323226941 > .center > .element {
+  inset-inline: 0;
+  max-width: 100%;
+  margin-inline: auto;
 }
 .lyss-landing-section .gpc-blocos_bloco_elemento.elemento_imagem .conteudo {
   overflow: hidden;
@@ -1906,7 +1913,6 @@ body.lyss-home ::-webkit-scrollbar-thumb:hover {
     overflow: visible
   }
   #e_3647728_1_179003157066592445 {
-    left: 30px;
     top: 80px;
     z-index: 2;
     height: auto;
@@ -1921,7 +1927,6 @@ body.lyss-home ::-webkit-scrollbar-thumb:hover {
     font-weight: normal
   }
   #e_3647728_1_179003161398496637 {
-    left: 28px;
     top: 122px;
     z-index: 2;
     height: auto;
@@ -1929,14 +1934,12 @@ body.lyss-home ::-webkit-scrollbar-thumb:hover {
     --gp-typo-scale: 0.45
   }
   #e_3647728_1_179003163415253406 {
-    left: 40px;
     top: 179px;
     z-index: 4;
     height: 49px;
     width: 280px
   }
   #e_3647728_1_179064061367800696 {
-    left: 142px;
     top: 23px;
     z-index: 5;
     height: 43px;
