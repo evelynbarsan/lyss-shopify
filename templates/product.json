@@ -132,7 +132,7 @@
               "settings": {
                 "show_sale_price_first": true,
                 "show_installments": true,
-                "show_tax_info": true,
+                "show_tax_info": false,
                 "type_preset": "h4",
                 "width": "100%",
                 "alignment": "left",
@@ -909,7 +909,7 @@
         "specifications": "",
         "specifications_font_choice": "default",
         "background_color": "#F4EFEA",
-        "text_color": "#242424",
+        "text_color": "#342106",
         "font": "body"
       }
     },
@@ -960,7 +960,7 @@
               "name": "t:names.collection_title",
               "settings": {
                 "text": "<p>Produtos Relacionados</p>",
-                "text_font": "default",
+                "text_font": "calibri",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -971,7 +971,7 @@
                 "letter_spacing": "normal",
                 "case": "none",
                 "wrap": "pretty",
-                "text_color": "",
+                "text_color": "#342106",
                 "background": false,
                 "background_color": "#00000026",
                 "corner_radius": 0,
