@@ -15,7 +15,7 @@
 
 <section
   class="lyss-catalog-hero{% if section.settings.font != 'default' and section.settings.font != blank %} lyss-catalog-hero--custom-font{% endif %}"
-  style="--catalog-hero-height: {{ section.settings.height }}px; --catalog-hero-mobile-height: {{ section.settings.mobile_height }}px; --catalog-hero-image-vertical: {{ image_vertical_position }};{% if section.settings.text_color != blank %} --catalog-hero-text: {{ section.settings.text_color }};{% endif %}{% if section.settings.font != 'default' and section.settings.font != blank %} --catalog-hero-font: var(--font-{{ section.settings.font }}--family);{% endif %}{% if section.settings.overlay_color != blank %} --catalog-hero-overlay: {{ section.settings.overlay_color }};{% endif %}"
+  style="--catalog-hero-height: {{ section.settings.height }}px; --catalog-hero-mobile-height: {{ section.settings.mobile_height }}px; --catalog-hero-heading-size: {{ section.settings.heading_size_desktop | default: 80 }}px; --catalog-hero-image-vertical: {{ image_vertical_position }};{% if section.settings.text_color != blank %} --catalog-hero-text: {{ section.settings.text_color }};{% endif %}{% if section.settings.font != 'default' and section.settings.font != blank %} --catalog-hero-font: var(--font-{{ section.settings.font }}--family);{% endif %}{% if section.settings.overlay_color != blank %} --catalog-hero-overlay: {{ section.settings.overlay_color }};{% endif %}"
   aria-labelledby="CatalogHeroHeading-{{ section.id }}"
 >
   {% if section.settings.image != blank %}
@@ -69,6 +69,17 @@
       "step": 4,
       "unit": "px",
       "default": 320
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "label": "Tamanho do título no computador",
+      "info": "O tamanho acompanha proporcionalmente a largura do eixo do cabeçalho.",
+      "min": 32,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 80
     },
     {"type":"header","content":"Celular"},
     {

@@ -2719,6 +2719,15 @@ body.lyss-home .gpc-lgpd-cor_ffffff {
     margin-right: 0;
   }
 
+  /* Banner do catálogo: o título acompanha o mesmo eixo e escala do cabeçalho. */
+  .lyss-catalog-hero__content {
+    padding-left: var(--lyss-axis-left);
+  }
+
+  .lyss-catalog-hero__content h1 {
+    font-size: calc(var(--catalog-hero-heading-size, 80px) * var(--lyss-axis-w) / 940);
+  }
+
   /* Galeria de modelos: as 10 fotos (1202px úteis dentro da arte de 1236px) ocupam o eixo. */
   #b_3647728_1_179002589237243521 {
     --lyss-s: calc(var(--lyss-axis-w) / 1202);
