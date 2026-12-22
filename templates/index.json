@@ -15,7 +15,7 @@
         "hero_background": {
           "type": "hero_background",
           "settings": {
-            "image": "shopify://shop_images/LP_Lyss_Jalecos_18.jpg",
+            "image": "shopify://shop_images/fundo_capa.jpg",
             "image_crop_position": "top"
           }
         }
@@ -411,7 +411,7 @@
         "section_width": "page-width",
         "horizontal_alignment": "flex-start",
         "gap": 21,
-        "background_color": "#F4EFEA",
+        "background_color": "#f4efea",
         "padding-block-start": 46,
         "padding-block-end": 59
       }
