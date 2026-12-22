@@ -66,9 +66,9 @@
     {%- if settings.weight != blank -%}
       --font-weight: {{ settings.weight }};
     {% else %}
-      --font-weight: {{ settings.font | replace: 'family', 'weight' }};
+      --font-weight: {{ settings.font | replace: 'family', 'weight' | escape }};
     {%- endif -%}
-    --font-family: {{ settings.font }};
+    --font-family: {{ settings.font | escape }};
     --text-transform: {{ settings.case }};
     --text-wrap: {{ settings.wrap | default: 'pretty' }};
     {% if settings.type_preset == 'custom' and settings.font_size == blank %}
@@ -80,5 +80,6 @@
     {% endif %}
     --letter-spacing: var(--letter-spacing--{{ type }}-{{ settings.letter_spacing }});
   {%- endif -%}
+  {%- render 'lyss-font-style', font_settings: settings, font_setting: 'text_font', include_presets: true -%}
 {%- endcapture -%}
 {{- variables | strip | strip_newlines -}}

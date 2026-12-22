@@ -61,12 +61,6 @@
   style="
     {% render 'spacing-padding', settings: block_settings %}
     {% render 'typography-style', settings: block_settings %}
-    {% render 'lyss-font-style', font_settings: block_settings, font_setting: 'text_font' %}
-    {% if block_settings.text_font == 'calibri' %}
-      --font-family: Calibri, sans-serif;
-    {% elsif block_settings.text_font == 'glacial' %}
-      --font-family: 'Glacial Indifference', sans-serif;
-    {% endif %}
     --width: {{ text_width }};
     --max-width: var(--max-width--{{ type }}-{{ block_settings.max_width }});
     {% if text_width == "100%" %}

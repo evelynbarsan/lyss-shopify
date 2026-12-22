@@ -1,7 +1,21 @@
 {%- assign selected_font = font_settings[font_setting] -%}
+{%- assign selected_font_family = '' -%}
 {%- case selected_font -%}
   {%- when 'calibri' -%}
-    font-family: Calibri, sans-serif;
+    {%- assign selected_font_family = 'Calibri, sans-serif' -%}
   {%- when 'glacial' -%}
-    font-family: "Glacial Indifference", sans-serif;
+    {%- assign selected_font_family = "'Glacial Indifference', sans-serif" -%}
 {%- endcase -%}
+{%- if selected_font_family != blank -%}
+  font-family: {{ selected_font_family }};
+  {%- if include_presets -%}
+    --font-family: {{ selected_font_family }};
+    --font-paragraph--family: var(--font-family);
+    --font-h1--family: var(--font-family);
+    --font-h2--family: var(--font-family);
+    --font-h3--family: var(--font-family);
+    --font-h4--family: var(--font-family);
+    --font-h5--family: var(--font-family);
+    --font-h6--family: var(--font-family);
+  {%- endif -%}
+{%- endif -%}
