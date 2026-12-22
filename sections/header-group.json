@@ -53,12 +53,12 @@
       "name": "t:names.announcement_bar",
       "settings": {
         "speed": 5,
-        "section_width": "page-width",
+        "section_width": "full-width",
         "background_color": "#f1ece7",
         "divider_width": 0,
         "divider_color": "",
-        "padding-block-start": 15,
-        "padding-block-end": 15
+        "padding-block-start": 9,
+        "padding-block-end": 9
       }
     },
     "header_section": {
