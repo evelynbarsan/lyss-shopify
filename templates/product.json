@@ -93,7 +93,7 @@
               "name": "t:names.title",
               "settings": {
                 "text": "<h1>{{ closest.product.title }}</h1>",
-                "text_font": "default",
+                "text_font": "calibri",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
@@ -238,7 +238,7 @@
               "name": "Calculadora de frete",
               "settings": {
                 "heading": "Calcule o frete",
-                "heading_font": "default",
+                "heading_font": "glacial",
                 "label": "Informe seu CEP",
                 "placeholder": "00000-000",
                 "placeholder_font": "default",
@@ -903,9 +903,9 @@
       "type": "lyss-product-description",
       "settings": {
         "description_heading": "Descrição do produto",
-        "description_heading_font_choice": "default",
+        "description_heading_font_choice": "glacial",
         "specifications_heading": "Especificações",
-        "specifications_heading_font_choice": "default",
+        "specifications_heading_font_choice": "calibri",
         "specifications": "",
         "specifications_font_choice": "default",
         "background_color": "#F4EFEA",
