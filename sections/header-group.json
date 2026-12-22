@@ -33,15 +33,15 @@
         "announcement_ezWhWJ": {
           "type": "_announcement",
           "settings": {
-            "text": "&nbsp;Frete grátis a partir de R$500,00&nbsp;",
+            "text": "&nbsp;Frete grátis para compras a partir de R$500,00.",
             "text_font": "default",
             "link": "",
-            "font": "var(--font-body--family)",
-            "font_size": "0.875rem",
+            "font": "var(--font-subheading--family)",
+            "font_size": "0.75rem",
             "weight": "600",
             "letter_spacing": "tight",
             "case": "none",
-            "text_color": "#5D3C0F"
+            "text_color": "#5d3c0f"
           },
           "blocks": {}
         }
@@ -54,7 +54,7 @@
       "settings": {
         "speed": 5,
         "section_width": "page-width",
-        "background_color": "#F1ECE7",
+        "background_color": "#f1ece7",
         "divider_width": 0,
         "divider_color": "",
         "padding-block-start": 15,
