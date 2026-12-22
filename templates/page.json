@@ -17,6 +17,7 @@
           "name": "t:names.title",
           "settings": {
             "text": "<h1>{{ closest.page.title }}</h1>",
+            "text_font": "default",
             "width": "100%",
             "max_width": "normal",
             "alignment": "left",
@@ -65,10 +66,14 @@
           "type": "intro",
           "settings": {
             "eyebrow": "À frente da Lyss",
+            "eyebrow_font_choice": "default",
             "heading": "Suhellen Rabello",
+            "heading_font_choice": "default",
             "text": "<p>Formada em Design de Moda, pós-graduada em Produção de Moda e Styling, com especialização em Gestão de Negócios de Moda (Fashion Business) pela Fundação Getulio Vargas (FGV).<br/></p>",
+            "text_font_choice": "default",
             "image": "shopify://shop_images/WhatsApp_Image_2026-12-12_at_09.45.24_1.jpg",
             "link_label": "",
+            "link_label_font_choice": "default",
             "link": "",
             "background_color": "#F4EFEA",
             "text_color": "",
@@ -80,9 +85,12 @@
           "type": "story",
           "settings": {
             "eyebrow": "Nossa essência",
+            "eyebrow_font_choice": "default",
             "heading": "Propósito de vestir quem cuida.",
+            "heading_font_choice": "default",
             "text": "<p>A Lyss Jalecos nasceu do sonho da designer de moda Suhellen Rabello, que, após anos de experiência criando para outras marcas, decidiu dar vida ao próprio projeto.</p><p>Apaixonada pela criação, pelo estilo e pela capacidade da moda de transmitir identidade, encontrou na área da saúde uma nova forma de expressar esse propósito.</p><p>Mais do que criar jalecos, queremos participar da realização dos sonhos de profissionais que amam o que fazem, idealizam sua trajetória e desejam transmitir, por meio da imagem, sua personalidade e a essência da profissão.</p><p>Acreditamos que o jaleco vai além de uma peça obrigatória de trabalho: ele também representa estilo, confiança e individualidade.</p><p>Por isso, cada detalhe importa. Da escolha dos tecidos à modelagem, dos acabamentos à personalização, tudo é pensado com carinho e cuidado, valorizando aquilo que torna cada profissional único.</p><p>Mais do que vestir profissões, vestir identidades.</p>",
-            "background_color": "#F1EFEC",
+            "text_font_choice": "default",
+            "background_color": "#f1efec",
             "text_color": "",
             "body_font": "default",
             "heading_font": "default"
@@ -92,11 +100,15 @@
           "type": "invitation",
           "settings": {
             "eyebrow": "Conheça a Lyss",
+            "eyebrow_font_choice": "default",
             "heading": "Vista a sua essência.",
+            "heading_font_choice": "default",
             "text": "<p>Jalecos que traduzem sua identidade profissional.</p>",
+            "text_font_choice": "default",
             "link_label": "Explore a coleção",
+            "link_label_font_choice": "default",
             "link": "shopify://collections/all",
-            "background_color": "#F4EFEA",
+            "background_color": "#f4efea",
             "text_color": "",
             "body_font": "default",
             "heading_font": "default"
@@ -116,7 +128,9 @@
       "name": "Páginas de políticas",
       "settings": {
         "eyebrow": "Informações Lyss",
+        "eyebrow_font_choice": "default",
         "intro": "",
+        "intro_font_choice": "default",
         "background_color": "",
         "header_color": "",
         "text_color": "",

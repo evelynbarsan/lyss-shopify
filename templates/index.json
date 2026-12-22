@@ -406,12 +406,12 @@
         "max_products": 8,
         "columns_gap": 12,
         "rows_gap": 24,
-        "icons_style": "arrow",
+        "icons_style": "chevron_large",
         "icons_shape": "circle",
         "section_width": "page-width",
         "horizontal_alignment": "flex-start",
         "gap": 21,
-        "background_color": "#e2ded5",
+        "background_color": "#F4EFEA",
         "padding-block-start": 46,
         "padding-block-end": 59
       }
