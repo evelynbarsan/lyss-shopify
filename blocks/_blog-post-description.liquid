@@ -41,10 +41,6 @@
   style="
     {% render 'spacing-padding', settings: block_settings %}
     {% render 'typography-style', settings: block_settings %}
-    {% if block_settings.text_color != blank %}
-      --color: {{ block_settings.text_color }};
-      --color-rgb: {{ block_settings.text_color.rgb }};
-    {% endif %}
   "
 
   {{ block.shopify_attributes }}

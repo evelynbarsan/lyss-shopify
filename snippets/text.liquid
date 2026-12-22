@@ -40,9 +40,9 @@
       if block_settings.font_size != ''
         echo ' custom-font-size '
       endif
-      if block_settings.color != ''
-        echo ' custom-color '
-      endif
+    endif
+    if block_settings.text_color != blank
+      echo ' custom-color '
     endif
     if block_settings.background
       echo ' text-block--background '
@@ -67,11 +67,6 @@
     {% elsif block_settings.text_font == 'glacial' %}
       --font-family: 'Glacial Indifference', sans-serif;
     {% endif %}
-    {% if block_settings.text_color != blank %}
-      --color: {{ block_settings.text_color }};
-      --color-rgb: {{ block_settings.text_color.rgb }};
-    {% endif %}
-
     --width: {{ text_width }};
     --max-width: var(--max-width--{{ type }}-{{ block_settings.max_width }});
     {% if text_width == "100%" %}

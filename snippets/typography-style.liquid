@@ -15,6 +15,13 @@
 {% assign preset = preset | default: settings.type_preset %}
 
 {%- capture variables -%}
+  {%- if settings.text_color != blank -%}
+    --color: {{ settings.text_color }};
+    --color-rgb: {{ settings.text_color.rgb }};
+    --color-foreground: var(--color);
+    --color-foreground-rgb: var(--color-rgb);
+    color: var(--color);
+  {%- endif -%}
   {%- if preset == 'custom' -%}
     {% liquid
       unless type

@@ -66,6 +66,7 @@ class ProductRecommendations extends Component {
     super.disconnectedCallback();
     this.#intersectionObserver.disconnect();
     this.#mutationObserver.disconnect();
+    this.#activeFetch?.abort();
   }
 
   /**
@@ -86,6 +87,8 @@ class ProductRecommendations extends Component {
 
     this.#fetchCachedRecommendations(productId, sectionId, intent)
       .then((result) => {
+        if (!this.isConnected) return;
+
         if (!result.success) {
           // The Theme Editor will place a section element element in the DOM whose section_id is not available
           // to the Section Renderer API. In this case, we can safely ignore the error.
@@ -103,7 +106,7 @@ class ProductRecommendations extends Component {
         }
       })
       .catch((e) => {
-        this.#handleError(e);
+        if (e.name !== 'AbortError') this.#handleError(e);
       });
   }
 
@@ -117,25 +120,27 @@ class ProductRecommendations extends Component {
   async #fetchCachedRecommendations(productId, sectionId, intent) {
     const url = `${this.dataset.url}&product_id=${productId}&section_id=${sectionId}&intent=${intent}`;
 
-    const cachedResponse = this.#cachedRecommendations[url];
+    const useCache = !Shopify.designMode;
+    const cachedResponse = useCache ? this.#cachedRecommendations[url] : undefined;
     if (cachedResponse) {
       return { success: true, data: cachedResponse };
     }
 
     this.#activeFetch?.abort();
-    this.#activeFetch = new AbortController();
+    const controller = new AbortController();
+    this.#activeFetch = controller;
 
     try {
-      const response = await fetch(url, { signal: this.#activeFetch.signal });
+      const response = await fetch(url, { signal: controller.signal });
       if (!response.ok) {
         return { success: false, status: response.status };
       }
 
       const text = await response.text();
-      this.#cachedRecommendations[url] = text;
+      if (useCache) this.#cachedRecommendations[url] = text;
       return { success: true, data: text };
     } finally {
-      this.#activeFetch = null;
+      if (this.#activeFetch === controller) this.#activeFetch = null;
     }
   }
 

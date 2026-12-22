@@ -25,7 +25,7 @@
       if block_settings.font_size != ''
         echo ' custom-font-size'
       endif
-      if block_settings.color != ''
+      if block_settings.text_color != blank
         echo ' custom-color'
       endif
     endif
@@ -45,10 +45,6 @@
   style="
     {% render 'typography-style', settings: block_settings %}
     {% render 'spacing-style', settings: block_settings %}
-    {% if block_settings.text_color != blank %}
-      --color: {{ block_settings.text_color }};
-      --color-rgb: {{ block_settings.text_color.rgb }};
-    {% endif %}
     --width: {{ block_settings.width }};
   "
   {{ block.shopify_attributes }}
