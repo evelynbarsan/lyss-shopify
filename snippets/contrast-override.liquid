@@ -95,8 +95,8 @@
       assign effective_border_color = effective_text_color
       assign effective_border_color_rgb = effective_text_color_rgb
     else
-      assign effective_border_color = contrast_var
-      assign effective_border_color_rgb = contrast_rgb_var
+      assign effective_border_color = settings.color_palette.color1
+      assign effective_border_color_rgb = settings.color_palette.color1.rgb
     endif
   endif
 %}

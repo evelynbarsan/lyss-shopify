@@ -1,4 +1,4 @@
-{% if page.handle == 'trocas-e-devolucoes' or page.handle == 'privacidade-e-cookies' %}
+{% if page.handle == 'trocas-e-devolucoes' or page.handle == 'privacidade-e-cookies' or page.handle == 'termos-de-uso' %}
   <div class="lyss-legal" style="{% if section.settings.background_color != blank %}--lyss-legal-background: {{ section.settings.background_color }};{% endif %}{% if section.settings.header_color != blank %}--lyss-legal-header-background: {{ section.settings.header_color }};{% endif %}{% if section.settings.text_color != blank %}--lyss-legal-text: {{ section.settings.text_color }};{% endif %}{% if section.settings.body_font != 'default' and section.settings.body_font != blank %}--lyss-legal-body-font: var(--font-{{ section.settings.body_font }}--family);{% endif %}{% if section.settings.heading_font != 'default' and section.settings.heading_font != blank %}--lyss-legal-heading-font: var(--font-{{ section.settings.heading_font }}--family);{% endif %}">
     <header class="lyss-legal__header">
       {% if section.settings.eyebrow != blank %}<p class="lyss-typography-subtitle" style="{% render 'lyss-font-style', font_settings: section.settings, font_setting: 'eyebrow_font_choice' %}">{{ section.settings.eyebrow | escape }}</p>{% endif %}
@@ -11,7 +11,7 @@
 
 {% stylesheet %}
   .lyss-legal {
-    background: var(--lyss-legal-background, #f7f5f0);
+    background: var(--lyss-legal-background, #f4efea);
     color: var(--lyss-legal-text, #342d28);
     font-family: var(--lyss-legal-body-font, var(--font-body--family, sans-serif));
     font-size: 16px;

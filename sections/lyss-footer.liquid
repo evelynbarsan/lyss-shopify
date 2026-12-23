@@ -104,6 +104,8 @@
           {% assign terms_url = block.settings.terms_link %}
           {% if terms_url == blank and pages['termos-de-uso'].published_at != blank %}
             {% assign terms_url = pages['termos-de-uso'].url %}
+          {% elsif terms_url == blank and shop.terms_of_service != blank %}
+            {% assign terms_url = shop.terms_of_service.url %}
           {% elsif terms_url == blank %}
             {% assign terms_url = '/pages/termos-de-uso' %}
           {% endif %}
@@ -184,7 +186,7 @@
 
 {% stylesheet %}
   .lyss-footer {
-    background: var(--lyss-footer-background, #f7f5f0);
+    background: var(--lyss-footer-background, #f4efea);
     color: #483914;
     font-family: var(--font-body--family, sans-serif);
     font-size: 14px;
@@ -320,7 +322,7 @@
 
   .lyss-footer__copyright {
     grid-column: 1 / -1;
-    border-top: 1px solid #cec7b8;
+    border-top: 1px solid #b5a78a;
     padding-top: 20px;
     font-size: 12.8px;
     text-align: center;
