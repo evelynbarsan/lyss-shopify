@@ -28,74 +28,7 @@
   "name": "Banner inicial",
   "limit": 1,
   "settings": [
-    { "type": "header", "content": "Corte da imagem no computador" },
-    {
-      "type": "range",
-      "id": "crop_x_desktop",
-      "label": "Corte: posição horizontal",
-      "info": "0% mostra a esquerda da foto; 100%, a direita.",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "%",
-      "default": 77
-    },
-    {
-      "type": "range",
-      "id": "crop_y_desktop",
-      "label": "Corte: posição vertical",
-      "info": "0% mostra o topo da foto; 100%, a base.",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "%",
-      "default": 16
-    },
-    {
-      "type": "range",
-      "id": "crop_zoom_desktop",
-      "label": "Corte: zoom",
-      "info": "Aproxima a foto mantendo o ponto escolhido acima.",
-      "min": 100,
-      "max": 300,
-      "step": 5,
-      "unit": "%",
-      "default": 100
-    },
-    { "type": "header", "content": "Corte da imagem no celular" },
-    {
-      "type": "range",
-      "id": "crop_x_mobile",
-      "label": "Corte: posição horizontal",
-      "info": "0% mostra a esquerda da foto; 100%, a direita.",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "%",
-      "default": 87
-    },
-    {
-      "type": "range",
-      "id": "crop_y_mobile",
-      "label": "Corte: posição vertical",
-      "info": "0% mostra o topo da foto; 100%, a base.",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "%",
-      "default": 31
-    },
-    {
-      "type": "range",
-      "id": "crop_zoom_mobile",
-      "label": "Corte: zoom",
-      "info": "Aproxima a foto mantendo o ponto escolhido acima.",
-      "min": 100,
-      "max": 300,
-      "step": 5,
-      "unit": "%",
-      "default": 100
-    },
+    { "type": "paragraph", "content": "Para ajustar a posição horizontal, a posição vertical e o zoom da foto no computador ou no celular, abra o bloco Imagem de fundo dentro do Banner inicial." },
     {"type":"header","content":"Computador"},
     {
       "type": "range",
@@ -309,7 +242,75 @@
       "limit": 1,
       "settings": [
         {"type":"header","content":"Ambos"},
-        { "type": "image_picker", "id": "image", "label": "Imagem de fundo", "info": "Ajuste o corte e o zoom no menu da seção Banner inicial." }
+        { "type": "image_picker", "id": "image", "label": "Imagem de fundo" },
+        { "type": "header", "content": "Corte da imagem no computador" },
+        {
+          "type": "range",
+          "id": "crop_x_desktop",
+          "label": "Corte: posição horizontal",
+          "info": "0% mostra a esquerda da foto; 100%, a direita.",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 77
+        },
+        {
+          "type": "range",
+          "id": "crop_y_desktop",
+          "label": "Corte: posição vertical",
+          "info": "0% mostra o topo da foto; 100%, a base.",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 16
+        },
+        {
+          "type": "range",
+          "id": "crop_zoom_desktop",
+          "label": "Corte: zoom",
+          "info": "Aproxima a foto mantendo o ponto escolhido acima.",
+          "min": 100,
+          "max": 300,
+          "step": 5,
+          "unit": "%",
+          "default": 100
+        },
+        { "type": "header", "content": "Corte da imagem no celular" },
+        {
+          "type": "range",
+          "id": "crop_x_mobile",
+          "label": "Corte: posição horizontal",
+          "info": "0% mostra a esquerda da foto; 100%, a direita.",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 87
+        },
+        {
+          "type": "range",
+          "id": "crop_y_mobile",
+          "label": "Corte: posição vertical",
+          "info": "0% mostra o topo da foto; 100%, a base.",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 31
+        },
+        {
+          "type": "range",
+          "id": "crop_zoom_mobile",
+          "label": "Corte: zoom",
+          "info": "Aproxima a foto mantendo o ponto escolhido acima.",
+          "min": 100,
+          "max": 300,
+          "step": 5,
+          "unit": "%",
+          "default": 100
+        }
       ]
     }
   ],
