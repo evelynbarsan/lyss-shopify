@@ -242,21 +242,7 @@
       "settings": [
         {"type":"header","content":"Ambos"},
         { "type": "image_picker", "id": "image", "label": "Imagem de fundo" },
-        {
-          "type": "select",
-          "id": "image_crop_position",
-          "label": "Posição da imagem",
-          "info": "Escolha Personalizado para ajustar o corte e o zoom no computador e no celular.",
-          "options": [
-            { "value": "auto", "label": "Automática" },
-            { "value": "center", "label": "Centro" },
-            { "value": "top", "label": "Topo" },
-            { "value": "bottom", "label": "Base" },
-            { "value": "custom", "label": "Personalizado" }
-          ],
-          "default": "auto"
-        },
-        { "type": "header", "content": "Computador", "visible_if": "{{ block.settings.image_crop_position == 'custom' }}" },
+        { "type": "header", "content": "Computador" },
         {
           "type": "range",
           "id": "crop_x_desktop",
@@ -266,8 +252,7 @@
           "max": 100,
           "step": 1,
           "unit": "%",
-          "default": 77,
-          "visible_if": "{{ block.settings.image_crop_position == 'custom' }}"
+          "default": 77
         },
         {
           "type": "range",
@@ -278,8 +263,7 @@
           "max": 100,
           "step": 1,
           "unit": "%",
-          "default": 16,
-          "visible_if": "{{ block.settings.image_crop_position == 'custom' }}"
+          "default": 16
         },
         {
           "type": "range",
@@ -290,10 +274,9 @@
           "max": 300,
           "step": 5,
           "unit": "%",
-          "default": 100,
-          "visible_if": "{{ block.settings.image_crop_position == 'custom' }}"
+          "default": 100
         },
-        { "type": "header", "content": "Celular", "visible_if": "{{ block.settings.image_crop_position == 'custom' }}" },
+        { "type": "header", "content": "Celular" },
         {
           "type": "range",
           "id": "crop_x_mobile",
@@ -303,8 +286,7 @@
           "max": 100,
           "step": 1,
           "unit": "%",
-          "default": 87,
-          "visible_if": "{{ block.settings.image_crop_position == 'custom' }}"
+          "default": 87
         },
         {
           "type": "range",
@@ -315,8 +297,7 @@
           "max": 100,
           "step": 1,
           "unit": "%",
-          "default": 31,
-          "visible_if": "{{ block.settings.image_crop_position == 'custom' }}"
+          "default": 31
         },
         {
           "type": "range",
@@ -327,8 +308,7 @@
           "max": 300,
           "step": 5,
           "unit": "%",
-          "default": 100,
-          "visible_if": "{{ block.settings.image_crop_position == 'custom' }}"
+          "default": 100
         }
       ]
     }

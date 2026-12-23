@@ -3,14 +3,6 @@
   if collection.handle != 'all'
     assign heading = collection.title
   endif
-
-  assign image_vertical_position = 'top'
-  case section.settings.image_crop_position
-    when 'center'
-      assign image_vertical_position = 'center'
-    when 'bottom'
-      assign image_vertical_position = 'bottom'
-  endcase
 %}
 
 <section
@@ -19,13 +11,10 @@
     --catalog-hero-height: {{ section.settings.height }}px;
     --catalog-hero-mobile-height: {{ section.settings.mobile_height }}px;
     --catalog-hero-heading-size: {{ section.settings.heading_size_desktop | default: 80 }}px;
-    --catalog-hero-image-vertical: {{ image_vertical_position }};
-    {% if section.settings.image_crop_position == 'custom' %}
-      --catalog-hero-image-position-desktop: {{ section.settings.crop_x_desktop | default: 50 }}% {{ section.settings.crop_y_desktop | default: 0 }}%;
-      --catalog-hero-image-position-mobile: {{ section.settings.crop_x_mobile | default: 68 }}% {{ section.settings.crop_y_mobile | default: 0 }}%;
-      --catalog-hero-image-zoom-desktop: {{ section.settings.crop_zoom_desktop | default: 100 | divided_by: 100.0 }};
-      --catalog-hero-image-zoom-mobile: {{ section.settings.crop_zoom_mobile | default: 100 | divided_by: 100.0 }};
-    {% endif %}
+    --catalog-hero-image-position-desktop: {{ section.settings.crop_x_desktop | default: 50 }}% {{ section.settings.crop_y_desktop | default: 0 }}%;
+    --catalog-hero-image-position-mobile: {{ section.settings.crop_x_mobile | default: 68 }}% {{ section.settings.crop_y_mobile | default: 0 }}%;
+    --catalog-hero-image-zoom-desktop: {{ section.settings.crop_zoom_desktop | default: 100 | divided_by: 100.0 }};
+    --catalog-hero-image-zoom-mobile: {{ section.settings.crop_zoom_mobile | default: 100 | divided_by: 100.0 }};
     {% if section.settings.text_color != blank %}--catalog-hero-text: {{ section.settings.text_color }};{% endif %}
     {% if section.settings.font != 'default' and section.settings.font != blank %}--catalog-hero-font: var(--font-{{ section.settings.font }}--family);{% endif %}
     {% if section.settings.overlay_color != blank %}--catalog-hero-overlay: {{ section.settings.overlay_color }};{% endif %}
@@ -83,20 +72,6 @@
       "label": "Imagem de fundo",
       "info": "Imagem exibida atrás do título Produtos no topo do catálogo."
     },
-    {
-      "type": "select",
-      "id": "image_crop_position",
-      "label": "Posição da imagem",
-      "info": "Escolha Personalizado para ajustar o corte e o zoom separadamente no computador e no celular.",
-      "options": [
-        { "value": "auto", "label": "Automática" },
-        { "value": "center", "label": "Centro" },
-        { "value": "top", "label": "Topo" },
-        { "value": "bottom", "label": "Base" },
-        { "value": "custom", "label": "Personalizado" }
-      ],
-      "default": "auto"
-    },
     {"type":"header","content":"Computador"},
     {
       "type": "range",
@@ -129,8 +104,7 @@
       "max": 100,
       "step": 1,
       "unit": "%",
-      "default": 50,
-      "visible_if": "{{ section.settings.image_crop_position == 'custom' }}"
+      "default": 50
     },
     {
       "type": "range",
@@ -141,8 +115,7 @@
       "max": 100,
       "step": 1,
       "unit": "%",
-      "default": 0,
-      "visible_if": "{{ section.settings.image_crop_position == 'custom' }}"
+      "default": 0
     },
     {
       "type": "range",
@@ -153,8 +126,7 @@
       "max": 300,
       "step": 5,
       "unit": "%",
-      "default": 100,
-      "visible_if": "{{ section.settings.image_crop_position == 'custom' }}"
+      "default": 100
     },
     {"type":"header","content":"Celular"},
     {
@@ -177,8 +149,7 @@
       "max": 100,
       "step": 1,
       "unit": "%",
-      "default": 68,
-      "visible_if": "{{ section.settings.image_crop_position == 'custom' }}"
+      "default": 68
     },
     {
       "type": "range",
@@ -189,8 +160,7 @@
       "max": 100,
       "step": 1,
       "unit": "%",
-      "default": 0,
-      "visible_if": "{{ section.settings.image_crop_position == 'custom' }}"
+      "default": 0
     },
     {
       "type": "range",
@@ -201,8 +171,7 @@
       "max": 300,
       "step": 5,
       "unit": "%",
-      "default": 100,
-      "visible_if": "{{ section.settings.image_crop_position == 'custom' }}"
+      "default": 100
     },
     {"type":"header","content":"Ambos"},
     {

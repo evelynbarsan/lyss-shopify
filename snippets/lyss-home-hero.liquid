@@ -15,33 +15,6 @@
       font-family: var(--font-{{ section.settings.hero_heading_font }}--family);
   {%- endcase -%}
 {%- endcapture -%}
-{%- liquid
-  assign hero_image_position_desktop = '76.7% 15.5%'
-  assign hero_image_position_mobile = '87% 30.9%'
-  assign hero_image_zoom_desktop = 1
-  assign hero_image_zoom_mobile = 1
-
-  case hero_background.settings.image_crop_position
-    when 'center'
-      assign hero_image_position_desktop = '76.7% 50%'
-      assign hero_image_position_mobile = '87% 50%'
-    when 'top'
-      assign hero_image_position_desktop = '76.7% 0%'
-      assign hero_image_position_mobile = '87% 0%'
-    when 'bottom'
-      assign hero_image_position_desktop = '76.7% 100%'
-      assign hero_image_position_mobile = '87% 100%'
-    when 'custom'
-      assign crop_x_desktop = hero_background.settings.crop_x_desktop | default: 77
-      assign crop_y_desktop = hero_background.settings.crop_y_desktop | default: 16
-      assign crop_x_mobile = hero_background.settings.crop_x_mobile | default: 87
-      assign crop_y_mobile = hero_background.settings.crop_y_mobile | default: 31
-      assign hero_image_position_desktop = crop_x_desktop | append: '% ' | append: crop_y_desktop | append: '%'
-      assign hero_image_position_mobile = crop_x_mobile | append: '% ' | append: crop_y_mobile | append: '%'
-      assign hero_image_zoom_desktop = hero_background.settings.crop_zoom_desktop | default: 100 | divided_by: 100.0
-      assign hero_image_zoom_mobile = hero_background.settings.crop_zoom_mobile | default: 100 | divided_by: 100.0
-  endcase
--%}
 
     <div
       id=b_3647728_1_mubnss3ffdqmds6a9e
@@ -49,10 +22,10 @@
       style="
         --lyss-hero-offset-desktop: {{ section.settings.hero_heading_offset_desktop | default: 0 }}px;
         --lyss-hero-offset-mobile: {{ section.settings.hero_heading_offset_mobile | default: 0 }}px;
-        --lyss-hero-image-position-desktop: {{ hero_image_position_desktop }};
-        --lyss-hero-image-position-mobile: {{ hero_image_position_mobile }};
-        --lyss-hero-image-zoom-desktop: {{ hero_image_zoom_desktop }};
-        --lyss-hero-image-zoom-mobile: {{ hero_image_zoom_mobile }};
+        --lyss-hero-image-position-desktop: {{ hero_background.settings.crop_x_desktop | default: 77 }}% {{ hero_background.settings.crop_y_desktop | default: 16 }}%;
+        --lyss-hero-image-position-mobile: {{ hero_background.settings.crop_x_mobile | default: 87 }}% {{ hero_background.settings.crop_y_mobile | default: 31 }}%;
+        --lyss-hero-image-zoom-desktop: {{ hero_background.settings.crop_zoom_desktop | default: 100 | divided_by: 100.0 }};
+        --lyss-hero-image-zoom-mobile: {{ hero_background.settings.crop_zoom_mobile | default: 100 | divided_by: 100.0 }};
         {% if hero_background.settings.image != blank %}--sf-img-0: url('{{ hero_background.settings.image | image_url: width: 2400 }}');{% endif %}
       "
       {{ hero_background.shopify_attributes }}
