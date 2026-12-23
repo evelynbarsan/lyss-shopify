@@ -13,6 +13,8 @@
     "logo_height_mobile": 28,
     "page_background_color": "{{ settings.color_palette.background }}",
     "page_text_color": "{{ settings.color_palette.foreground }}",
+    "lyss_title_font_choice": "glacial",
+    "lyss_subtitle_font_choice": "open_sans",
     "type_body_font": "open_sans_n4",
     "type_subheading_font": "open_sans_n4",
     "type_heading_font": "open_sans_n4",
@@ -71,7 +73,7 @@
     "popover_border_color": "{{ settings.color_palette.color1 }}",
     "color_palette": {
       "background": "#f4efea",
-      "foreground": "#242424",
+      "foreground": "#342106",
       "color1": "#b5a78a",
       "color2": "#cec7b8",
       "color3": "#94583c",

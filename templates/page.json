@@ -142,10 +142,10 @@
         "eyebrow_font_choice": "default",
         "intro": "",
         "intro_font_choice": "default",
-        "background_color": "",
+        "background_color": "#f4efea",
         "header_color": "",
-        "text_color": "",
-        "body_font": "default",
+        "text_color": "#342106",
+        "body_font": "body",
         "heading_font": "default"
       }
     }

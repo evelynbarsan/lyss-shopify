@@ -120,6 +120,11 @@
         --color-foreground-rgb: {{ effective_text_color_rgb }};
         --color-foreground-muted: rgb({{ effective_text_color_rgb }} / var(--opacity-muted-text));
         --color-foreground-subdued: rgb({{ effective_text_color_rgb }} / var(--opacity-subdued-text));
+        {% if text_color != blank or bg_brightness <= 128 %}
+          --color-heading: {{ effective_text_color }};
+        {% else %}
+          --color-heading: #5d3c0f;
+        {% endif %}
         --color-border: {{ effective_border_color }};
         --color-border-rgb: {{ effective_border_color_rgb }};
       {% endunless %}

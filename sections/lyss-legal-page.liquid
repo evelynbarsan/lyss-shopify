@@ -12,8 +12,8 @@
 {% stylesheet %}
   .lyss-legal {
     background: var(--lyss-legal-background, #f4efea);
-    color: var(--lyss-legal-text, #342d28);
-    font-family: var(--lyss-legal-body-font, var(--font-body--family, sans-serif));
+    color: var(--lyss-legal-text, #342106);
+    font-family: var(--lyss-legal-body-font, var(--font-body--family, "Open Sans", sans-serif));
     font-size: 16px;
     line-height: 1.75;
   }
@@ -24,7 +24,7 @@
   }
   .lyss-legal__header > p {
     margin: 0 0 12px;
-    color: var(--lyss-legal-text, #806533);
+    color: var(--lyss-legal-text, #342106);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.16em;
@@ -32,8 +32,8 @@
   }
   .lyss-legal__header h1 {
     margin: 0;
-    color: inherit;
-    font-family: var(--lyss-legal-heading-font, "Open Sans", sans-serif);
+    color: var(--lyss-legal-heading-color, #5d3c0f);
+    font-family: var(--lyss-legal-heading-font, "Glacial Indifference", sans-serif);
     font-size: clamp(38px, 5vw, 60px);
     font-weight: 400;
     letter-spacing: -0.035em;
@@ -43,14 +43,14 @@
   .lyss-legal__body { width: min(100% - 48px, 800px); margin: 0 auto; padding: 56px 0 80px; }
   .lyss-legal__body h2, .lyss-legal__body h3 {
     margin: 40px 0 16px;
-    color: var(--lyss-legal-text, #714e1f);
-    font-family: var(--lyss-legal-heading-font, "Open Sans", sans-serif);
+    color: var(--lyss-legal-heading-color, #5d3c0f);
+    font-family: var(--lyss-legal-heading-font, "Glacial Indifference", sans-serif);
     font-size: 26px;
     font-weight: 400;
     line-height: 1.2;
   }
   .lyss-legal__body p { margin: 0 0 20px; }
-  .lyss-legal__body a { color: var(--lyss-legal-text, #714e1f); text-decoration: underline; overflow-wrap: anywhere; }
+  .lyss-legal__body a { color: var(--lyss-legal-heading-color, #5d3c0f); text-decoration: underline; overflow-wrap: anywhere; }
   @media screen and (max-width: 749px) {
     .lyss-legal__header { padding: 48px 24px; }
     .lyss-legal__body { padding: 40px 0 56px; }
