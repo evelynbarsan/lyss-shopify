@@ -1364,9 +1364,9 @@ summary:hover {
 }
 
 .shopify-policy__container {
-  max-width: 920px;
+  max-width: min(1200px, 100%);
   margin-inline: auto;
-  padding: clamp(2rem, 5vw, 4rem) 24px;
+  padding: clamp(2rem, 5vw, 4rem) clamp(24px, 5vw, 48px);
 }
 
 .shopify-policy__title {
@@ -1376,8 +1376,10 @@ summary:hover {
 
 .shopify-policy__title h1 {
   margin: 0;
-  font-size: clamp(1.75rem, 3vw, 2.25rem);
-  font-weight: 600;
+  color: var(--color-heading, #5d3c0f);
+  font-family: var(--lyss-title-font-family, "Glacial Indifference", sans-serif);
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 400;
   line-height: 1.2;
 }
 
@@ -1386,6 +1388,7 @@ summary:hover {
   line-height: 1.7;
   text-align: justify;
   text-justify: inter-word;
+  overflow-wrap: break-word;
 }
 
 .shopify-policy__body h1:first-of-type {
@@ -1395,7 +1398,8 @@ summary:hover {
 .shopify-policy__body :is(h1, h2, h3, h4, h5, h6) {
   margin-block: 2rem 0.75rem;
   color: var(--color-heading, #5d3c0f);
-  font-weight: 700;
+  font-family: var(--lyss-title-font-family, "Glacial Indifference", sans-serif);
+  font-weight: 400;
   line-height: 1.3;
   text-align: start;
 }
