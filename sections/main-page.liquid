@@ -31,6 +31,35 @@
       </header>
 
       <div class="lyss-measurements__tables">
+      <section class="lyss-measurements__card" aria-labelledby="lyss-measurements-feminina">
+          <header class="lyss-measurements__card-header">
+            <h2 id="lyss-measurements-feminina">Modelagem feminina</h2>
+            <p>Medidas corporais (cm)</p>
+          </header>
+          <p class="lyss-measurements__scroll-hint">Deslize a tabela para ver todos os tamanhos.</p>
+          <div class="lyss-measurements__table-scroll" role="region" aria-label="Tabela de medidas feminina" tabindex="0">
+            <table>
+              <caption class="visually-hidden">Tabela de graduação feminina em centímetros</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Medidas</th>
+                  <th scope="col">PP</th>
+                  <th scope="col">P</th>
+                  <th scope="col">M</th>
+                  <th scope="col">G</th>
+                  <th scope="col">GG</th>
+                  <th scope="col">XG</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Busto</th><td>84</td><td>88</td><td>94</td><td>100</td><td>106</td><td>112</td></tr>
+                <tr><th scope="row">Cintura</th><td>64</td><td>68</td><td>74</td><td>80</td><td>86</td><td>92</td></tr>
+                <tr><th scope="row">Quadril</th><td>92</td><td>96</td><td>102</td><td>108</td><td>114</td><td>120</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        
         <section class="lyss-measurements__card" aria-labelledby="lyss-measurements-masculina">
           <header class="lyss-measurements__card-header">
             <h2 id="lyss-measurements-masculina">Modelagem masculina</h2>
@@ -60,34 +89,7 @@
           </div>
         </section>
 
-        <section class="lyss-measurements__card" aria-labelledby="lyss-measurements-feminina">
-          <header class="lyss-measurements__card-header">
-            <h2 id="lyss-measurements-feminina">Modelagem feminina</h2>
-            <p>Medidas corporais (cm)</p>
-          </header>
-          <p class="lyss-measurements__scroll-hint">Deslize a tabela para ver todos os tamanhos.</p>
-          <div class="lyss-measurements__table-scroll" role="region" aria-label="Tabela de medidas feminina" tabindex="0">
-            <table>
-              <caption class="visually-hidden">Tabela de graduação feminina em centímetros</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Medidas</th>
-                  <th scope="col">PP</th>
-                  <th scope="col">P</th>
-                  <th scope="col">M</th>
-                  <th scope="col">G</th>
-                  <th scope="col">GG</th>
-                  <th scope="col">XG</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><th scope="row">Busto</th><td>84</td><td>88</td><td>94</td><td>100</td><td>106</td><td>112</td></tr>
-                <tr><th scope="row">Cintura</th><td>64</td><td>68</td><td>74</td><td>80</td><td>86</td><td>92</td></tr>
-                <tr><th scope="row">Quadril</th><td>92</td><td>96</td><td>102</td><td>108</td><td>114</td><td>120</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
+        
       </div>
     </div>
   {% else %}
