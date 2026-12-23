@@ -22,7 +22,42 @@
 ></div>
 <div class="section page-width-content{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}{% if is_help_page %} lyss-help-page{% endif %}">
   {% if is_measurements_page %}
-    <div class="lyss-measurements">
+    {% if section.settings.measurements_font_choice == 'shopify' and section.settings.measurements_font != blank %}
+      {% assign measurements_font = section.settings.measurements_font %}
+      {% assign measurements_font_upright = measurements_font | font_modify: 'style', 'normal' | default: measurements_font %}
+      {% assign measurements_font_regular = measurements_font_upright | font_modify: 'weight', 'normal' | default: measurements_font_upright %}
+      {% assign measurements_font_bold = measurements_font_regular | font_modify: 'weight', 'bold' %}
+      {% style %}
+        {{ measurements_font | font_face: font_display: 'swap' }}
+        {% if measurements_font_regular != blank and measurements_font_regular != measurements_font %}
+          {{ measurements_font_regular | font_face: font_display: 'swap' }}
+        {% endif %}
+        {% if measurements_font_bold != blank and measurements_font_bold != measurements_font %}
+          {{ measurements_font_bold | font_face: font_display: 'swap' }}
+        {% endif %}
+      {% endstyle %}
+    {% endif %}
+    <div
+      class="lyss-measurements"
+      style="
+        {% if section.settings.measurements_font_choice == 'shopify' and measurements_font != blank %}
+          --font-family: {{ measurements_font.family | escape }}, {{ measurements_font.fallback_families | escape }};
+          font-family: var(--font-family);
+          --font-paragraph--family: var(--font-family);
+          --font-h1--family: var(--font-family);
+          --font-h2--family: var(--font-family);
+        {% else %}
+          {% render 'lyss-font-style', font_settings: section.settings, font_setting: 'measurements_font_choice', include_presets: true %}
+        {% endif %}
+        {% if section.settings.measurements_heading_color != blank %}--lyss-measurements-heading-color: {{ section.settings.measurements_heading_color }};{% endif %}
+        {% if section.settings.measurements_subtitle_color != blank %}--lyss-measurements-subtitle-color: {{ section.settings.measurements_subtitle_color }};{% endif %}
+        {% if section.settings.measurements_text_color != blank %}--lyss-measurements-text-color: {{ section.settings.measurements_text_color }};{% endif %}
+        {% if section.settings.measurements_note_color != blank %}--lyss-measurements-note-color: {{ section.settings.measurements_note_color }};{% endif %}
+        {% if section.settings.measurements_table_header_color != blank %}--lyss-measurements-table-header-color: {{ section.settings.measurements_table_header_color }};{% endif %}
+        {% if section.settings.measurements_table_label_color != blank %}--lyss-measurements-table-label-color: {{ section.settings.measurements_table_label_color }};{% endif %}
+        {% if section.settings.measurements_table_value_color != blank %}--lyss-measurements-table-value-color: {{ section.settings.measurements_table_value_color }};{% endif %}
+      "
+    >
       <header class="lyss-measurements__header">
         <p class="lyss-measurements__eyebrow">Guia Lyss</p>
         <h1>{{ page.title | escape }}</h1>
@@ -47,7 +82,6 @@
                   <th scope="col">M</th>
                   <th scope="col">G</th>
                   <th scope="col">GG</th>
-                  <th scope="col">XG</th>
                 </tr>
               </thead>
               <tbody>
@@ -75,7 +109,6 @@
                   <th scope="col">M</th>
                   <th scope="col">G</th>
                   <th scope="col">GG</th>
-                  <th scope="col">XG</th>
                 </tr>
               </thead>
               <tbody>
@@ -254,7 +287,7 @@
 
   .lyss-measurements__eyebrow {
     margin: 0 0 10px;
-    color: #806b3e;
+    color: var(--lyss-measurements-subtitle-color, #806b3e);
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.16em;
@@ -263,7 +296,7 @@
 
   .lyss-measurements__header h1 {
     margin: 0 0 12px;
-    color: #714e1f;
+    color: var(--lyss-measurements-heading-color, #714e1f);
     font-size: clamp(2.4rem, 5vw, 3.8rem);
     line-height: 1.05;
     letter-spacing: -0.035em;
@@ -274,12 +307,16 @@
     line-height: 1.65;
   }
 
+  .lyss-measurements__header > p:not(.lyss-measurements__eyebrow, .lyss-measurements__note) {
+    color: var(--lyss-measurements-text-color, inherit);
+  }
+
   .lyss-measurements__note {
     margin: 20px 0 0;
     padding: 14px 18px;
     border-left: 3px solid #bba77e;
     background: #f4efeA;
-    color: #5b5146;
+    color: var(--lyss-measurements-note-color, #5b5146);
     font-size: 0.95rem;
     text-align: left;
   }
@@ -308,14 +345,14 @@
 
   .lyss-measurements__card-header h2 {
     margin: 0;
-    color: #714e1f;
+    color: var(--lyss-measurements-heading-color, #714e1f);
     font-size: clamp(1.25rem, 2.5vw, 1.65rem);
     line-height: 1.2;
   }
 
   .lyss-measurements__card-header p {
     margin: 0;
-    color: #806b3e;
+    color: var(--lyss-measurements-subtitle-color, #806b3e);
     font-size: 0.9rem;
     white-space: nowrap;
   }
@@ -346,15 +383,19 @@
 
   .lyss-measurements__table thead th {
     background: #f4efeA;
-    color: #714e1f;
+    color: var(--lyss-measurements-table-header-color, #714e1f);
     font-size: 0.9rem;
     font-weight: 700;
   }
 
   .lyss-measurements__table tbody th {
-    color: #5b5146;
+    color: var(--lyss-measurements-table-label-color, #5b5146);
     font-weight: 600;
     text-align: left;
+  }
+
+  .lyss-measurements__table tbody td {
+    color: var(--lyss-measurements-table-value-color, inherit);
   }
 
   .lyss-measurements__table tbody tr:last-child th,
@@ -447,6 +488,35 @@
     "groups": ["header"]
   },
   "settings": [
+    { "type": "header", "content": "Tipografia da página de medidas" },
+    { "type": "paragraph", "content": "Estes ajustes são aplicados à página Medidas, incluindo as tabelas feminina e masculina." },
+    {
+      "type": "select",
+      "id": "measurements_font_choice",
+      "label": "Fonte da página e das tabelas",
+      "default": "default",
+      "options": [
+        { "value": "default", "label": "Padrão do tema" },
+        { "value": "calibri", "label": "Calibri" },
+        { "value": "glacial", "label": "Glacial Indifference" },
+        { "value": "shopify", "label": "Biblioteca de fontes da Shopify" }
+      ]
+    },
+    {
+      "type": "font_picker",
+      "id": "measurements_font",
+      "label": "Escolher fonte",
+      "default": "open_sans_n4",
+      "visible_if": "{{ section.settings.measurements_font_choice == 'shopify' }}"
+    },
+    { "type": "color", "id": "measurements_heading_color", "label": "Cor dos títulos", "default": "#714e1f" },
+    { "type": "color", "id": "measurements_subtitle_color", "label": "Cor das chamadas e subtítulos", "default": "#806b3e" },
+    { "type": "color", "id": "measurements_text_color", "label": "Cor do texto de introdução" },
+    { "type": "color", "id": "measurements_note_color", "label": "Cor do texto da observação", "default": "#5b5146" },
+    { "type": "header", "content": "Cores dos textos das tabelas" },
+    { "type": "color", "id": "measurements_table_header_color", "label": "Cor dos cabeçalhos (PP, P, M...)", "default": "#714e1f" },
+    { "type": "color", "id": "measurements_table_label_color", "label": "Cor dos nomes das medidas", "default": "#5b5146" },
+    { "type": "color", "id": "measurements_table_value_color", "label": "Cor dos valores das medidas" },
     {"type":"header","content":"Ambos"},
     {
       "type": "select",
