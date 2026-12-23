@@ -1,0 +1,326 @@
+{% render 'measure-header-heights', only_when_first_section: true %}
+{% assign hero_shadow_opacity_desktop = section.settings.hero_shadow_intensity | default: 35 | divided_by: 100.0 %}
+{% assign hero_shadow_opacity_mobile = section.settings.hero_shadow_intensity_mobile | default: 100 | divided_by: 100.0 %}
+{% assign hero_mobile_fade_opacity = section.settings.hero_mobile_fade_opacity | default: 50 | divided_by: 100.0 %}
+<div class="lyss-landing-section lyss-landing-section--hero" {% render 'lyss-button-color-vars', section: section %}>
+  <div
+    class="gp-page gp-design-root"
+    style="
+      --lyss-hero-shadow-color-desktop: {{ section.settings.hero_shadow_color | default: '#000000' | color_modify: 'alpha', hero_shadow_opacity_desktop }};
+      --lyss-hero-shadow-color-mobile: {{ section.settings.hero_shadow_color_mobile | default: section.settings.hero_shadow_color | default: '#684D2C' | color_modify: 'alpha', hero_shadow_opacity_mobile }};
+      --lyss-hero-mobile-fade-color: {{ section.settings.hero_mobile_fade_color | default: '#4f2815' | color_modify: 'alpha', hero_mobile_fade_opacity }};
+      --lyss-hero-mobile-fade-height: {{ section.settings.hero_mobile_fade_height | default: -14 }}px;
+      --lyss-hero-align-desktop: {{ section.settings.hero_text_alignment_desktop | default: 'left' }};
+      --lyss-hero-align-mobile: {{ section.settings.hero_text_alignment_mobile | default: 'center' }};
+      --lyss-hero-height-desktop: {{ section.settings.hero_height_desktop | default: 608 }}px;
+      --lyss-hero-height-mobile: {{ section.settings.hero_height_mobile | default: 561 }}px;
+      {% if section.settings.hero_heading_color != blank %}--lyss-hero-heading-color: {{ section.settings.hero_heading_color }};{% endif %}
+      {% if section.settings.hero_subheading_color != blank %}--lyss-hero-subheading-color: {{ section.settings.hero_subheading_color }};{% endif %}
+      {% if section.settings.hero_heading_color_mobile != blank %}--lyss-hero-heading-color-mobile: {{ section.settings.hero_heading_color_mobile }};{% endif %}
+      {% if section.settings.hero_subheading_color_mobile != blank %}--lyss-hero-subheading-color-mobile: {{ section.settings.hero_subheading_color_mobile }};{% endif %}
+    "
+  >
+    {% render 'lyss-home-hero', section: section %}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Banner principal",
+  "limit": 1,
+  "settings": [
+    { "type": "paragraph", "content": "Para ajustar a posição horizontal, a posição vertical e o zoom da foto no computador ou no celular, abra o bloco Imagem de fundo e corte dentro do Banner principal." },
+    {"type":"header","content":"Computador"},
+    {
+      "type": "range",
+      "id": "hero_height_desktop",
+      "label": "Altura do bloco no computador",
+      "info": "Define a altura da imagem e do bloco principal do banner.",
+      "min": 320,
+      "max": 896,
+      "step": 6,
+      "unit": "px",
+      "default": 608
+    },
+    {
+      "type": "range",
+      "id": "hero_heading_offset_desktop",
+      "label": "Posição vertical do bloco no computador",
+      "info": "Move o título, o texto de apoio e os botões juntos. Valores positivos movem o bloco para baixo; negativos, para cima.",
+      "min": -100,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    { "type": "header", "content": "Cores e alinhamento dos textos" },
+    { "type": "color", "id": "hero_heading_color", "label": "Cor do título no computador" },
+    { "type": "color", "id": "hero_subheading_color", "label": "Cor do texto de apoio no computador" },
+    {
+      "type": "select",
+      "id": "hero_text_alignment_desktop",
+      "label": "Alinhamento no computador",
+      "options": [
+        { "value": "left", "label": "Esquerda" },
+        { "value": "center", "label": "Centro" },
+        { "value": "right", "label": "Direita" }
+      ],
+      "default": "left"
+    },
+    { "type": "header", "content": "Sombra no computador" },
+    { "type": "checkbox", "id": "hero_text_shadow", "label": "Mostrar sombra no texto", "default": true },
+    { "type": "color", "id": "hero_shadow_color", "label": "Cor da sombra", "default": "#000000" },
+    {
+      "type": "range",
+      "id": "hero_shadow_intensity",
+      "label": "Intensidade da sombra",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 35
+    },
+    {"type":"header","content":"Celular"},
+    {
+      "type": "range",
+      "id": "hero_height_mobile",
+      "label": "Altura do bloco no celular",
+      "info": "Define a altura da imagem e do bloco principal do banner.",
+      "min": 321,
+      "max": 897,
+      "step": 6,
+      "unit": "px",
+      "default": 561
+    },
+    {
+      "type": "range",
+      "id": "hero_heading_offset_mobile",
+      "label": "Posição vertical do bloco no celular",
+      "info": "Move o título, o texto de apoio e os botões juntos. Valores mais negativos movem o bloco para cima.",
+      "min": -200,
+      "max": -14,
+      "step": 2,
+      "unit": "px",
+      "default": -14
+    },
+    { "type": "color", "id": "hero_heading_color_mobile", "label": "Cor do título no celular", "default": "#342d28" },
+    { "type": "color", "id": "hero_subheading_color_mobile", "label": "Cor do texto de apoio no celular", "default": "#342d28" },
+    {
+      "type": "select",
+      "id": "hero_text_alignment_mobile",
+      "label": "Alinhamento no celular",
+      "options": [
+        { "value": "left", "label": "Esquerda" },
+        { "value": "center", "label": "Centro" },
+        { "value": "right", "label": "Direita" }
+      ],
+      "default": "center"
+    },
+    { "type": "header", "content": "Sombra no celular" },
+    { "type": "checkbox", "id": "hero_text_shadow_mobile", "label": "Mostrar sombra no texto", "default": true },
+    {
+      "type": "color",
+      "id": "hero_shadow_color_mobile",
+      "label": "Cor da sombra",
+      "default": "#000000",
+      "visible_if": "{{ section.settings.hero_text_shadow_mobile }}"
+    },
+    {
+      "type": "range",
+      "id": "hero_shadow_intensity_mobile",
+      "label": "Intensidade da sombra",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 35,
+      "visible_if": "{{ section.settings.hero_text_shadow_mobile }}"
+    },
+    { "type": "header", "content": "Degradê da base no celular" },
+    { "type": "checkbox", "id": "hero_mobile_fade_enabled", "label": "Mostrar degradê da base", "default": true },
+    {
+      "type": "color",
+      "id": "hero_mobile_fade_color",
+      "label": "Cor do degradê",
+      "default": "#4f2815",
+      "visible_if": "{{ section.settings.hero_mobile_fade_enabled }}"
+    },
+    {
+      "type": "range",
+      "id": "hero_mobile_fade_opacity",
+      "label": "Opacidade do degradê",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 50,
+      "visible_if": "{{ section.settings.hero_mobile_fade_enabled }}"
+    },
+    {
+      "type": "range",
+      "id": "hero_mobile_fade_height",
+      "label": "Altura do degradê",
+      "info": "Valores mais negativos estendem o degradê para cima.",
+      "min": -300,
+      "max": -14,
+      "step": 11,
+      "unit": "px",
+      "default": -14,
+      "visible_if": "{{ section.settings.hero_mobile_fade_enabled }}"
+    },
+    { "type": "header", "content": "Link da coleção no celular" },
+    { "type": "paragraph", "content": "Exibido no celular quando o botão principal estiver desativado." },
+    { "type": "checkbox", "id": "show_hero_mobile_link", "label": "Mostrar link da coleção", "default": true },
+    { "type": "text", "id": "hero_mobile_link_label", "label": "Texto do link", "default": "Explorar a coleção" },
+    {"type":"select","id":"hero_mobile_link_label_font_choice","label":"Fonte: Texto do link","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
+    { "type": "url", "id": "hero_mobile_link_url", "label": "Destino do link" },
+    {"type":"header","content":"Ambos"},
+    { "type": "paragraph", "content": "Edite o texto, o botão e as imagens do banner principal." },
+    {
+      "type": "text",
+      "id": "hero_heading",
+      "label": "Título",
+      "default": "Estilo e atitude para quem veste a própria profissão."
+    },
+    {"type":"select","id":"hero_heading_font_choice","label":"Fonte: Título","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
+    {
+      "type": "select",
+      "id": "hero_heading_font",
+      "label": "Fonte do título",
+      "options": [
+        { "value": "original", "label": "Original (Open Sans)" },
+        { "value": "calibri", "label": "Calibri" },
+        { "value": "glacial_regular", "label": "Glacial Indifference - Regular" },
+        { "value": "glacial_bold", "label": "Glacial Indifference - Bold" },
+        { "value": "body", "label": "Corpo" },
+        { "value": "heading", "label": "Título" },
+        { "value": "subheading", "label": "Subtítulo" },
+        { "value": "accent", "label": "Destaque" }
+      ],
+      "default": "original"
+    },
+    {
+      "type": "text",
+      "id": "hero_subheading",
+      "label": "Texto de apoio",
+      "default": "Peças com modelagem moderna, feitas para quem trabalha com presença."
+    },
+    {"type":"select","id":"hero_subheading_font_choice","label":"Fonte: Texto de apoio","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
+    { "type": "header", "content": "Degradê sobre a imagem" },
+    { "type": "checkbox", "id": "hero_gradient_enabled", "label": "Mostrar degradê", "default": false },
+    { "type": "color", "id": "hero_gradient_color", "label": "Cor do degradê", "default": "#000000" },
+    {
+      "type": "range",
+      "id": "hero_gradient_opacity",
+      "label": "Intensidade do degradê",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 50
+    },
+    { "type": "header", "content": "Botão" },
+    { "type": "checkbox", "id": "show_hero_button", "label": "Mostrar botão", "default": true },
+    {
+      "type": "text",
+      "id": "hero_button_label",
+      "label": "Texto do botão",
+      "default": "Quero fazer meu orçamento"
+    },
+    {"type":"select","id":"hero_button_label_font_choice","label":"Fonte: Texto do botão","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
+    { "type": "url", "id": "hero_button_url", "label": "Link do botão" },
+    { "type": "header", "content": "Cores do botão" },
+    { "type": "paragraph", "content": "Deixe as cores vazias para manter a aparência atual." },
+    { "type": "color", "id": "button_background", "label": "Fundo do botão" },
+    { "type": "color", "id": "button_text", "label": "Texto do botão" },
+    { "type": "color", "id": "button_hover_background", "label": "Fundo ao passar o mouse" },
+    { "type": "color", "id": "button_hover_text", "label": "Texto ao passar o mouse" }
+  ],
+  "blocks": [
+    {
+      "type": "hero_background",
+      "name": "Imagem de fundo e corte",
+      "limit": 1,
+      "settings": [
+        {"type":"header","content":"Ambos"},
+        { "type": "image_picker", "id": "image", "label": "Imagem de fundo" },
+        { "type": "header", "content": "Corte da imagem no computador" },
+        {
+          "type": "range",
+          "id": "crop_x_desktop",
+          "label": "Corte: posição horizontal",
+          "info": "0% mostra a esquerda da foto; 100%, a direita.",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 77
+        },
+        {
+          "type": "range",
+          "id": "crop_y_desktop",
+          "label": "Corte: posição vertical",
+          "info": "0% mostra o topo da foto; 100%, a base.",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 16
+        },
+        {
+          "type": "range",
+          "id": "crop_zoom_desktop",
+          "label": "Corte: zoom",
+          "info": "Aproxima a foto mantendo o ponto escolhido acima.",
+          "min": 100,
+          "max": 300,
+          "step": 5,
+          "unit": "%",
+          "default": 100
+        },
+        { "type": "header", "content": "Corte da imagem no celular" },
+        {
+          "type": "range",
+          "id": "crop_x_mobile",
+          "label": "Corte: posição horizontal",
+          "info": "0% mostra a esquerda da foto; 100%, a direita.",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 87
+        },
+        {
+          "type": "range",
+          "id": "crop_y_mobile",
+          "label": "Corte: posição vertical",
+          "info": "0% mostra o topo da foto; 100%, a base.",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 31
+        },
+        {
+          "type": "range",
+          "id": "crop_zoom_mobile",
+          "label": "Corte: zoom",
+          "info": "Aproxima a foto mantendo o ponto escolhido acima.",
+          "min": 100,
+          "max": 300,
+          "step": 5,
+          "unit": "%",
+          "default": 100
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Banner principal",
+      "blocks": [
+        { "type": "hero_background" }
+      ]
+    }
+  ]
+}
+{% endschema %}
