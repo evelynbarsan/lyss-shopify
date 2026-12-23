@@ -317,4 +317,20 @@
       name: '{{ template }}',
     },
   };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.shopify-policy__body, .lyss-legal__body').forEach((body) => {
+      body.querySelectorAll('p').forEach((p) => {
+        const text = p.textContent.replace(/\u00a0/g, '').trim();
+        if (!text && !p.querySelector('img, video, iframe')) {
+          p.remove();
+          return;
+        }
+        const onlyChild = p.children.length === 1 && p.childNodes.length === 1 ? p.firstElementChild : null;
+        if (onlyChild && (onlyChild.tagName === 'STRONG' || onlyChild.tagName === 'B') && text.length <= 80 && !text.includes(':')) {
+          p.classList.add('lyss-policy-subheading');
+        }
+      });
+    });
+  });
 </script>

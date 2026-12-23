@@ -1385,6 +1385,8 @@ summary:hover {
 }
 
 .shopify-policy__body {
+  color: var(--color-foreground, #342106);
+  font-family: var(--lyss-subtitle-font-family, "Open Sans", sans-serif);
   font-size: 1rem;
   line-height: 1.7;
   text-align: justify;
@@ -1396,7 +1398,8 @@ summary:hover {
   display: none;
 }
 
-.shopify-policy__body :is(h1, h2, h3, h4, h5, h6) {
+.shopify-policy__body :is(h1, h2, h3, h4, h5, h6),
+.shopify-policy__body .lyss-policy-subheading {
   margin-block: 1.75rem 0.5rem;
   color: var(--color-heading, #5d3c0f);
   font-family: var(--lyss-title-font-family, "Glacial Indifference", sans-serif);
@@ -1405,15 +1408,17 @@ summary:hover {
   text-align: start;
 }
 
-.shopify-policy__body :is(h1, h2) {
+.shopify-policy__body :is(h1, h2, h3, h4),
+.shopify-policy__body .lyss-policy-subheading {
   font-size: clamp(1.5rem, 2.2vw, 1.85rem);
 }
 
-.shopify-policy__body h3 {
-  font-size: clamp(1.3rem, 1.8vw, 1.55rem);
+.shopify-policy__body .lyss-policy-subheading strong,
+.shopify-policy__body .lyss-policy-subheading b {
+  font-weight: 400;
 }
 
-.shopify-policy__body :is(h4, h5, h6) {
+.shopify-policy__body :is(h5, h6) {
   font-size: 1.25rem;
 }
 
