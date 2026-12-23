@@ -21,6 +21,7 @@
             "width": "100%",
             "max_width": "normal",
             "alignment": "left",
+            "typography_role": "auto",
             "type_preset": "h2",
             "font": "var(--font-body--family)",
             "font_size": "1rem",
@@ -52,9 +53,18 @@
         "page-content"
       ],
       "settings": {
+        "measurements_font_choice": "glacial",
+        "measurements_font": "open_sans_n4",
+        "measurements_heading_color": "#5d3c0f",
+        "measurements_subtitle_color": "#342106",
+        "measurements_text_color": "#5d3c0f",
+        "measurements_note_color": "#342106",
+        "measurements_table_header_color": "#714e1f",
+        "measurements_table_label_color": "#5b5146",
+        "measurements_table_value_color": "",
         "content_direction": "column",
         "gap": 32,
-        "background_color": "#F4EFEA",
+        "background_color": "#f4efea",
         "padding-block-start": 0,
         "padding-block-end": 80
       }
