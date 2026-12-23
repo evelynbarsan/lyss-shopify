@@ -12,19 +12,20 @@
     "catalog_hero": {
       "type": "catalog-hero",
       "settings": {
-        "height": 432,
-        "mobile_height": 380,
         "image": "shopify://shop_images/LP_Lyss_Jalecos_19_33eeb1de-096d-4dd6-85fc-70bf20fd0539.jpg",
+        "height": 432,
+        "heading_size_desktop": 80,
         "crop_x_desktop": 50,
         "crop_y_desktop": 100,
         "crop_zoom_desktop": 100,
+        "mobile_height": 380,
         "crop_x_mobile": 68,
         "crop_y_mobile": 100,
         "crop_zoom_mobile": 100,
-        "heading": "Propósito de vestir quem cuida.",
+        "heading": "",
         "heading_font_choice": "glacial",
-        "text_color": "",
-        "overlay_color": "#483c3738",
+        "text_color": "#FFFFFF",
+        "overlay_color": "#CEC7B826",
         "font": "heading"
       }
     },
