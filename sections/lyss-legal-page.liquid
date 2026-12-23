@@ -42,14 +42,16 @@
   .lyss-legal__header > div { max-width: 620px; margin: 16px auto 0; }
   .lyss-legal__body { width: min(100% - 48px, 1120px); margin: 0 auto; padding: 56px 0 80px; }
   .lyss-legal__body h2, .lyss-legal__body h3 {
-    margin: 40px 0 16px;
+    margin: 32px 0 10px;
     color: var(--lyss-legal-heading-color, #5d3c0f);
     font-family: var(--lyss-legal-heading-font, "Glacial Indifference", sans-serif);
     font-size: clamp(26px, 2.4vw, 32px);
     font-weight: 400;
     line-height: 1.2;
   }
-  .lyss-legal__body p { margin: 0 0 20px; }
+  .lyss-legal__body p { margin: 0 0 10px; }
+  .lyss-legal__body p:empty,
+  .lyss-legal__body p:has(> br:only-child) { display: none; }
   .lyss-legal__body a { color: var(--lyss-legal-heading-color, #5d3c0f); text-decoration: underline; overflow-wrap: anywhere; }
   @media screen and (max-width: 749px) {
     .lyss-legal__header { padding: 48px 24px; }

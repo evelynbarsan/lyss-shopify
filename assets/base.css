@@ -1397,7 +1397,7 @@ summary:hover {
 }
 
 .shopify-policy__body :is(h1, h2, h3, h4, h5, h6) {
-  margin-block: 2rem 0.75rem;
+  margin-block: 1.75rem 0.5rem;
   color: var(--color-heading, #5d3c0f);
   font-family: var(--lyss-title-font-family, "Glacial Indifference", sans-serif);
   font-weight: 400;
@@ -1418,7 +1418,12 @@ summary:hover {
 }
 
 .shopify-policy__body p {
-  margin-block: 0 1rem;
+  margin-block: 0 0.55rem;
+}
+
+.shopify-policy__body p:empty,
+.shopify-policy__body p:has(> br:only-child) {
+  display: none;
 }
 
 @media screen and (max-width: 749px) {
