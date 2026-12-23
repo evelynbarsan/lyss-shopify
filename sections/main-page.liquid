@@ -36,8 +36,7 @@
             <h2 id="lyss-measurements-feminina">Modelagem feminina</h2>
             <p>Medidas corporais (cm)</p>
           </header>
-          <p class="lyss-measurements__scroll-hint">Deslize a tabela para ver todos os tamanhos.</p>
-          <div class="lyss-measurements__table-scroll" role="region" aria-label="Tabela de medidas feminina" tabindex="0">
+          <div class="lyss-measurements__table">
             <table>
               <caption class="visually-hidden">Tabela de graduação feminina em centímetros</caption>
               <thead>
@@ -65,8 +64,7 @@
             <h2 id="lyss-measurements-masculina">Modelagem masculina</h2>
             <p>Medidas corporais (cm)</p>
           </header>
-          <p class="lyss-measurements__scroll-hint">Deslize a tabela para ver todos os tamanhos.</p>
-          <div class="lyss-measurements__table-scroll" role="region" aria-label="Tabela de medidas masculina" tabindex="0">
+          <div class="lyss-measurements__table">
             <table>
               <caption class="visually-hidden">Tabela de graduação masculina em centímetros</caption>
               <thead>
@@ -322,46 +320,46 @@
     white-space: nowrap;
   }
 
-  .lyss-measurements__table-scroll {
-    overflow-x: auto;
+  .lyss-measurements__table {
+    min-width: 0;
+    overflow: clip;
     border: 1px solid rgb(97 77 31 / 14%);
     border-radius: 4px;
-    overscroll-behavior-inline: contain;
   }
 
-  .lyss-measurements__table-scroll table {
+  .lyss-measurements__table table {
     width: 100%;
-    min-width: 680px;
+    table-layout: fixed;
     border-collapse: collapse;
     text-align: center;
   }
 
-  .lyss-measurements__table-scroll th,
-  .lyss-measurements__table-scroll td {
+  .lyss-measurements__table th,
+  .lyss-measurements__table td {
     padding: 15px 18px;
     border-bottom: 1px solid rgb(97 77 31 / 14%);
   }
 
-  .lyss-measurements__table-scroll thead th {
+  .lyss-measurements__table thead th:first-child {
+    width: 23%;
+  }
+
+  .lyss-measurements__table thead th {
     background: #f4efeA;
     color: #714e1f;
     font-size: 0.9rem;
     font-weight: 700;
   }
 
-  .lyss-measurements__table-scroll tbody th {
+  .lyss-measurements__table tbody th {
     color: #5b5146;
     font-weight: 600;
     text-align: left;
   }
 
-  .lyss-measurements__table-scroll tbody tr:last-child th,
-  .lyss-measurements__table-scroll tbody tr:last-child td {
+  .lyss-measurements__table tbody tr:last-child th,
+  .lyss-measurements__table tbody tr:last-child td {
     border-bottom: 0;
-  }
-
-  .lyss-measurements__scroll-hint {
-    display: none;
   }
 
   @media screen and (max-width: 749px) {
@@ -379,7 +377,7 @@
     }
 
     .lyss-measurements {
-      width: min(calc(100% - 36px), 1080px);
+      width: 100%;
       padding-block: 40px 56px;
     }
 
@@ -397,7 +395,7 @@
     }
 
     .lyss-measurements__card {
-      padding: 18px 14px;
+      padding: 18px clamp(6px, 2.8vw, 14px);
     }
 
     .lyss-measurements__card-header {
@@ -408,20 +406,18 @@
       margin-top: 6px;
     }
 
-    .lyss-measurements__scroll-hint {
-      display: block;
-      margin: 0 0 8px;
-      color: #806b3e;
-      font-size: 0.8rem;
+    .lyss-measurements__table table {
+      font-size: clamp(0.75rem, 3.4vw, 0.95rem);
     }
 
-    .lyss-measurements__table-scroll table {
-      min-width: 640px;
+    .lyss-measurements__table thead th {
+      font-size: inherit;
     }
 
-    .lyss-measurements__table-scroll th,
-    .lyss-measurements__table-scroll td {
-      padding: 13px 15px;
+    .lyss-measurements__table th,
+    .lyss-measurements__table td {
+      padding: 12px clamp(2px, 0.8vw, 10px);
+      overflow-wrap: anywhere;
     }
   }
 
