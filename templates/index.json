@@ -15,8 +15,14 @@
         "hero_background": {
           "type": "hero_background",
           "settings": {
-            "image": "shopify://shop_images/fundo_capa.jpg",
-            "image_crop_position": "top"
+            "image": "shopify://shop_images/fundo_capa_f6457ee4-62a2-4f26-a923-bd90d445ccd3.jpg",
+            "image_crop_position": "top",
+            "crop_x_desktop": 77,
+            "crop_y_desktop": 16,
+            "crop_zoom_desktop": 100,
+            "crop_x_mobile": 87,
+            "crop_y_mobile": 31,
+            "crop_zoom_mobile": 100
           }
         }
       },
@@ -24,6 +30,7 @@
         "hero_background"
       ],
       "settings": {
+        "hero_height_desktop": 608,
         "hero_heading_offset_desktop": -2,
         "hero_heading_color": "#714e1f",
         "hero_subheading_color": "#ffffff",
@@ -31,6 +38,7 @@
         "hero_text_shadow": false,
         "hero_shadow_color": "#684d2c",
         "hero_shadow_intensity": 30,
+        "hero_height_mobile": 561,
         "hero_heading_offset_mobile": -48,
         "hero_heading_color_mobile": "#714e1f",
         "hero_subheading_color_mobile": "#714e1f",
