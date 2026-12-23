@@ -22,10 +22,10 @@
       style="
         --lyss-hero-offset-desktop: {{ section.settings.hero_heading_offset_desktop | default: 0 }}px;
         --lyss-hero-offset-mobile: {{ section.settings.hero_heading_offset_mobile | default: 0 }}px;
-        --lyss-hero-image-position-desktop: {{ hero_background.settings.crop_x_desktop | default: 77 }}% {{ hero_background.settings.crop_y_desktop | default: 16 }}%;
-        --lyss-hero-image-position-mobile: {{ hero_background.settings.crop_x_mobile | default: 87 }}% {{ hero_background.settings.crop_y_mobile | default: 31 }}%;
-        --lyss-hero-image-zoom-desktop: {{ hero_background.settings.crop_zoom_desktop | default: 100 | divided_by: 100.0 }};
-        --lyss-hero-image-zoom-mobile: {{ hero_background.settings.crop_zoom_mobile | default: 100 | divided_by: 100.0 }};
+        --lyss-hero-image-position-desktop: {{ section.settings.crop_x_desktop | default: 77 }}% {{ section.settings.crop_y_desktop | default: 16 }}%;
+        --lyss-hero-image-position-mobile: {{ section.settings.crop_x_mobile | default: 87 }}% {{ section.settings.crop_y_mobile | default: 31 }}%;
+        --lyss-hero-image-zoom-desktop: {{ section.settings.crop_zoom_desktop | default: 100 | divided_by: 100.0 }};
+        --lyss-hero-image-zoom-mobile: {{ section.settings.crop_zoom_mobile | default: 100 | divided_by: 100.0 }};
         {% if hero_background.settings.image != blank %}--sf-img-0: url('{{ hero_background.settings.image | image_url: width: 2400 }}');{% endif %}
       "
       {{ hero_background.shopify_attributes }}
