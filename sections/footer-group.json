@@ -76,7 +76,7 @@
             "email_label": "E-mail",
             "show_instagram": true,
             "instagram_label": "Instagram",
-            "instagram_url": "https://www.instagram.com/suhellen_rabello",
+            "instagram_url": "https://www.instagram.com/lyss.jalecos",
             "show_google": true,
             "google_url": "https://share.google/XncEdE1RdlbeFcK5R",
             "google_label": "Avalie no Google",
@@ -104,7 +104,8 @@
       ],
       "settings": {
         "whatsapp_number": "+55 47 98818-5859",
-        "whatsapp_number_font_choice": "default"
+        "whatsapp_number_font_choice": "default",
+        "background_color": "#f7f5f0"
       }
     }
   },
