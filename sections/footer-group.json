@@ -58,7 +58,7 @@
             "show_terms": true,
             "terms_label": "Termos de uso",
             "terms_label_font_choice": "default",
-            "terms_link": "/pages/termos-de-uso",
+            "terms_link": "",
             "text_color": "",
             "font": "default"
           }

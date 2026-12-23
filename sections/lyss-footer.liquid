@@ -102,12 +102,14 @@
             {% assign privacy_url = '/pages/privacidade-e-cookies' %}
           {% endif %}
           {% assign terms_url = block.settings.terms_link %}
-          {% if terms_url == blank and pages['termos-de-uso'].published_at != blank %}
-            {% assign terms_url = pages['termos-de-uso'].url %}
-          {% elsif terms_url == blank and shop.terms_of_service != blank %}
-            {% assign terms_url = shop.terms_of_service.url %}
-          {% elsif terms_url == blank %}
-            {% assign terms_url = '/pages/termos-de-uso' %}
+          {% if terms_url == blank or terms_url == '/pages/termos-de-uso' %}
+            {% if shop.terms_of_service != blank %}
+              {% assign terms_url = shop.terms_of_service.url %}
+            {% elsif pages['termos-de-uso'].published_at != blank %}
+              {% assign terms_url = pages['termos-de-uso'].url %}
+            {% elsif terms_url == blank %}
+              {% assign terms_url = '/pages/termos-de-uso' %}
+            {% endif %}
           {% endif %}
           <nav class="lyss-footer__column lyss-footer__column--legal{% if block.settings.font != 'default' and block.settings.font != blank %} lyss-footer__column--custom-font{% endif %}" style="{{ block_style | strip }}" aria-label="{{ block.settings.heading | escape }}" {{ block.shopify_attributes }}>
             <h2 class="lyss-typography-title" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'heading_font_choice' %}">{{ block.settings.heading | escape }}</h2>
@@ -186,7 +188,7 @@
 
 {% stylesheet %}
   .lyss-footer {
-    background: var(--lyss-footer-background, #f4efea);
+    background: var(--lyss-footer-background, #f7f5f0);
     color: #483914;
     font-family: var(--font-body--family, sans-serif);
     font-size: 14px;
@@ -586,7 +588,13 @@
       "info": "Inclua o código do país e o DDD.",
       "default": "+55 47 98818-5859"
     },
-    {"type":"select","id":"whatsapp_number_font_choice","label":"Fonte: Telefone do WhatsApp","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]}
+    {"type":"select","id":"whatsapp_number_font_choice","label":"Fonte: Telefone do WhatsApp","default":"default","options":[{"value":"default","label":"Padrão"},{"value":"calibri","label":"Calibri"},{"value":"glacial","label":"Glacial Indifference"}]},
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Cor de fundo",
+      "default": "#f7f5f0"
+    }
     ],
   "blocks": [
     {
