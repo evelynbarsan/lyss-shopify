@@ -1,8 +1,8 @@
 <div class="lyss-information-page{% if page.handle == 'trocas-e-devolucoes' %} lyss-information-page--returns{% endif %}">
   {% if page.handle == 'trocas-e-devolucoes' %}
-    <p class="lyss-information-page__eyebrow">Ajuda</p>
+    <p class="lyss-information-page__eyebrow lyss-typography-subtitle">Ajuda</p>
   {% endif %}
-  <h1>{{ page.title | escape }}</h1>
+  <h1 class="lyss-typography-title">{{ page.title | escape }}</h1>
   <div class="lyss-information-page__divider" aria-hidden="true"></div>
   <div class="rte">
     {% if page.content != blank %}

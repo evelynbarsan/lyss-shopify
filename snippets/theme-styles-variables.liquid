@@ -1,5 +1,28 @@
 {% style %}
   {%- liquid
+    assign lyss_title_font_choice = settings.lyss_title_font_choice | default: 'glacial'
+    assign lyss_subtitle_font_choice = settings.lyss_subtitle_font_choice | default: 'open_sans'
+    assign lyss_title_font_family = ''
+    assign lyss_subtitle_font_family = ''
+
+    case lyss_title_font_choice
+      when 'glacial'
+        assign lyss_title_font_family = '"Glacial Indifference", sans-serif'
+      when 'open_sans'
+        assign lyss_title_font_family = '"Open Sans", sans-serif'
+      when 'calibri'
+        assign lyss_title_font_family = 'Calibri, sans-serif'
+    endcase
+
+    case lyss_subtitle_font_choice
+      when 'glacial'
+        assign lyss_subtitle_font_family = '"Glacial Indifference", sans-serif'
+      when 'open_sans'
+        assign lyss_subtitle_font_family = '"Open Sans", sans-serif'
+      when 'calibri'
+        assign lyss_subtitle_font_family = 'Calibri, sans-serif'
+    endcase
+
     assign rendered_fonts = ''
 
     assign primary_font = settings.type_body_font
@@ -124,6 +147,13 @@
   %}
 
   :root {
+    {% if lyss_title_font_family != blank %}
+      --lyss-title-font-family: {{ lyss_title_font_family }};
+    {% endif %}
+    {% if lyss_subtitle_font_family != blank %}
+      --lyss-subtitle-font-family: {{ lyss_subtitle_font_family }};
+    {% endif %}
+
     /* Safe area insets — non-zero on notched devices because meta-tags.liquid sets viewport-fit=cover */
     --safe-area-inset-top: env(safe-area-inset-top, 0px);
     --safe-area-inset-right: env(safe-area-inset-right, 0px);
@@ -669,6 +699,41 @@
     --quick-add-background: {{ settings.quick_add_background }};
     --quick-add-foreground: {{ settings.quick_add_text }};
   }
+
+  /* As fontes gerais substituem a família dos títulos e subtítulos quando selecionadas. */
+  {% if lyss_title_font_family != blank %}
+    :is(
+      h1, h2, h3, h4, h5, h6, [role='heading'],
+      jumbo-text:not(:where(.logo-section *, .logo-block *)),
+      .resource-card__title,
+      .hotspot-dialog__product-title,
+      .theme-drawer__title,
+      .cart-disclosure-modal__heading,
+      .disclosures__summary-item-title,
+      .menu__heading__default,
+      .menu__heading__accordion,
+      .product-card-gallery__title-placeholder .title-text,
+      .cart-items__title,
+      .sticky-add-to-cart__title,
+      .menu-drawer__title,
+      .email-signup__heading,
+      .view-product-title,
+      .view-product-title a,
+      .text-block:is(.h1, .h2, .h3, .h4, .h5, .h6):not(:where(product-price, product-sku-component)),
+      .text-block:is(.h1, .h2, .h3, .h4, .h5, .h6):not(:where(product-price, product-sku-component)) > *
+    ):not(:where(.lyss-typography-subtitle, .lyss-typography-subtitle *, .lyss-typography-body, .lyss-typography-body *)),
+    .lyss-typography-title,
+    .lyss-typography-title :is(h1, h2, h3, h4, h5, h6, p, span, a, em, strong, small, b, i):not(:where(.lyss-typography-subtitle, .lyss-typography-title .lyss-typography-subtitle *, .lyss-typography-body, .lyss-typography-title .lyss-typography-body *)) {
+      font-family: var(--lyss-title-font-family) !important;
+    }
+  {% endif %}
+
+  {% if lyss_subtitle_font_family != blank %}
+    .lyss-typography-subtitle,
+    .lyss-typography-subtitle :is(h1, h2, h3, h4, h5, h6, p, span, a, em, strong, small, b, i):not(:where(.lyss-typography-title, .lyss-typography-subtitle .lyss-typography-title *, .lyss-typography-body, .lyss-typography-subtitle .lyss-typography-body *)) {
+      font-family: var(--lyss-subtitle-font-family) !important;
+    }
+  {% endif %}
 {% endstyle %}
 
 {% render 'contrast-override',

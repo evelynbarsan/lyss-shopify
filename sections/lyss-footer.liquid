@@ -57,7 +57,7 @@
           %}
           {% if show_pages %}
             <nav class="lyss-footer__column lyss-footer__column--pages{% if block.settings.font != 'default' and block.settings.font != blank %} lyss-footer__column--custom-font{% endif %}" style="{{ block_style | strip }}" aria-label="{{ block.settings.heading | escape }}" {{ block.shopify_attributes }}>
-              <h2 style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'heading_font_choice' %}">{{ block.settings.heading | escape }}</h2>
+              <h2 class="lyss-typography-title" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'heading_font_choice' %}">{{ block.settings.heading | escape }}</h2>
               {% if block.settings.show_about %}
                 {% if about_url != blank %}
                   <a href="{{ about_url }}" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'about_label_font_choice' %}">{{ block.settings.about_label | escape }}</a>
@@ -108,7 +108,7 @@
             {% assign terms_url = '/pages/termos-de-uso' %}
           {% endif %}
           <nav class="lyss-footer__column lyss-footer__column--legal{% if block.settings.font != 'default' and block.settings.font != blank %} lyss-footer__column--custom-font{% endif %}" style="{{ block_style | strip }}" aria-label="{{ block.settings.heading | escape }}" {{ block.shopify_attributes }}>
-            <h2 style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'heading_font_choice' %}">{{ block.settings.heading | escape }}</h2>
+            <h2 class="lyss-typography-title" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'heading_font_choice' %}">{{ block.settings.heading | escape }}</h2>
             {% if block.settings.show_privacy %}
               <a href="{{ privacy_url | escape }}" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'privacy_label_font_choice' %}">{{ block.settings.privacy_label | escape }}</a>
             {% endif %}
@@ -118,7 +118,7 @@
           </nav>
         {% when 'social' %}
           <div class="lyss-footer__column lyss-footer__column--contact{% if block.settings.font != 'default' and block.settings.font != blank %} lyss-footer__column--custom-font{% endif %}" style="{{ block_style | strip }}" {{ block.shopify_attributes }}>
-            <h2 style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'heading_font_choice' %}">{{ block.settings.heading | escape }}</h2>
+            <h2 class="lyss-typography-title" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'heading_font_choice' %}">{{ block.settings.heading | escape }}</h2>
             {% capture social_links %}
               {% if block.settings.show_email and block.settings.email_address != blank %}
                 <a class="lyss-footer__email" href="mailto:{{ block.settings.email_address | escape }}" aria-label="{{ block.settings.email_label | escape }}: {{ block.settings.email_address | escape }}">

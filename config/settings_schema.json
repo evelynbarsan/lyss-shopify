@@ -80,6 +80,36 @@
   {
     "name": "t:names.typography",
     "settings": [
+      {
+        "type": "header",
+        "content": "Tipografia geral Lyss"
+      },
+      {
+        "type": "select",
+        "id": "lyss_title_font_choice",
+        "label": "Fonte de todos os títulos",
+        "info": "Altera os títulos da loja na pré-visualização. A opção Individual usa a fonte configurada em cada bloco.",
+        "options": [
+          { "value": "glacial", "label": "Glacial Indifference" },
+          { "value": "open_sans", "label": "Open Sans" },
+          { "value": "calibri", "label": "Calibri" },
+          { "value": "individual", "label": "Individual" }
+        ],
+        "default": "glacial"
+      },
+      {
+        "type": "select",
+        "id": "lyss_subtitle_font_choice",
+        "label": "Fonte de todos os subtítulos",
+        "info": "Altera os subtítulos e textos de apoio na pré-visualização. A opção Individual usa a fonte configurada em cada bloco.",
+        "options": [
+          { "value": "open_sans", "label": "Open Sans" },
+          { "value": "glacial", "label": "Glacial Indifference" },
+          { "value": "calibri", "label": "Calibri" },
+          { "value": "individual", "label": "Individual" }
+        ],
+        "default": "open_sans"
+      },
       {"type":"header","content":"Ambos"},
       {
         "type": "header",

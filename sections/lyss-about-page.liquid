@@ -11,9 +11,9 @@
         {% when 'intro' %}
           <section class="lyss-about__intro lyss-about__inset" style="{{ block_style | strip }}" {{ block.shopify_attributes }}>
             <div class="lyss-about__intro-copy">
-              {% if block.settings.eyebrow != blank %}<p class="lyss-about__eyebrow" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'eyebrow_font_choice' %}">{{ block.settings.eyebrow | escape }}</p>{% endif %}
-              <h1 style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'heading_font_choice' %}">{{ block.settings.heading | escape }}</h1>
-              {% if block.settings.text != blank %}<div class="lyss-about__lead" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'text_font_choice' %}">{{ block.settings.text }}</div>{% endif %}
+              {% if block.settings.eyebrow != blank %}<p class="lyss-about__eyebrow lyss-typography-subtitle" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'eyebrow_font_choice' %}">{{ block.settings.eyebrow | escape }}</p>{% endif %}
+              <h1 class="lyss-typography-title" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'heading_font_choice' %}">{{ block.settings.heading | escape }}</h1>
+              {% if block.settings.text != blank %}<div class="lyss-about__lead lyss-typography-subtitle" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'text_font_choice' %}">{{ block.settings.text }}</div>{% endif %}
               {% if block.settings.link_label != blank and block.settings.link != blank %}
                 <a class="lyss-about__text-link" href="{{ block.settings.link }}" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'link_label_font_choice' %}">{{ block.settings.link_label | escape }} <span aria-hidden="true">↗</span></a>
               {% endif %}
@@ -29,8 +29,8 @@
         {% when 'story' %}
           <section class="lyss-about__story lyss-about__inset" style="{{ block_style | strip }}" {{ block.shopify_attributes }}>
             <div>
-              {% if block.settings.eyebrow != blank %}<p class="lyss-about__eyebrow" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'eyebrow_font_choice' %}">{{ block.settings.eyebrow | escape }}</p>{% endif %}
-              <h2 style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'heading_font_choice' %}">{{ block.settings.heading | escape }}</h2>
+              {% if block.settings.eyebrow != blank %}<p class="lyss-about__eyebrow lyss-typography-subtitle" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'eyebrow_font_choice' %}">{{ block.settings.eyebrow | escape }}</p>{% endif %}
+              <h2 class="lyss-typography-title" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'heading_font_choice' %}">{{ block.settings.heading | escape }}</h2>
               <div class="lyss-about__story-image">
                 {% if block.settings.image != blank %}
                   {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '375, 550, 750, 900' }}
@@ -49,27 +49,27 @@
           </section>
         {% when 'purpose' %}
           <section class="lyss-about__purpose" style="{{ block_style | strip }}" {{ block.shopify_attributes }}>
-            {% if block.settings.eyebrow != blank %}<p class="lyss-about__eyebrow" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'eyebrow_font_choice' %}">{{ block.settings.eyebrow | escape }}</p>{% endif %}
-            <h2 style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'heading_font_choice' %}">{{ block.settings.heading | escape }}</h2>
-            {% if block.settings.text != blank %}<div style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'text_font_choice' %}">{{ block.settings.text }}</div>{% endif %}
+            {% if block.settings.eyebrow != blank %}<p class="lyss-about__eyebrow lyss-typography-subtitle" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'eyebrow_font_choice' %}">{{ block.settings.eyebrow | escape }}</p>{% endif %}
+            <h2 class="lyss-typography-title" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'heading_font_choice' %}">{{ block.settings.heading | escape }}</h2>
+            {% if block.settings.text != blank %}<div class="lyss-typography-subtitle" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'text_font_choice' %}">{{ block.settings.text }}</div>{% endif %}
           </section>
         {% when 'values' %}
           <section class="lyss-about__values lyss-about__inset" style="{{ block_style | strip }}" {{ block.shopify_attributes }}>
-            {% if block.settings.eyebrow != blank %}<p class="lyss-about__eyebrow" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'eyebrow_font_choice' %}">{{ block.settings.eyebrow | escape }}</p>{% endif %}
-            <h2 style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'heading_font_choice' %}">{{ block.settings.heading | escape }}</h2>
+            {% if block.settings.eyebrow != blank %}<p class="lyss-about__eyebrow lyss-typography-subtitle" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'eyebrow_font_choice' %}">{{ block.settings.eyebrow | escape }}</p>{% endif %}
+            <h2 class="lyss-typography-title" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'heading_font_choice' %}">{{ block.settings.heading | escape }}</h2>
             <div class="lyss-about__value-grid">
-              {% if block.settings.value_1 != blank %}<div style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'value_1_font_choice' %}">{{ block.settings.value_1 | escape }}</div>{% endif %}
-              {% if block.settings.value_2 != blank %}<div style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'value_2_font_choice' %}">{{ block.settings.value_2 | escape }}</div>{% endif %}
-              {% if block.settings.value_3 != blank %}<div style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'value_3_font_choice' %}">{{ block.settings.value_3 | escape }}</div>{% endif %}
-              {% if block.settings.value_4 != blank %}<div style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'value_4_font_choice' %}">{{ block.settings.value_4 | escape }}</div>{% endif %}
+              {% if block.settings.value_1 != blank %}<div class="lyss-typography-title" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'value_1_font_choice' %}">{{ block.settings.value_1 | escape }}</div>{% endif %}
+              {% if block.settings.value_2 != blank %}<div class="lyss-typography-title" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'value_2_font_choice' %}">{{ block.settings.value_2 | escape }}</div>{% endif %}
+              {% if block.settings.value_3 != blank %}<div class="lyss-typography-title" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'value_3_font_choice' %}">{{ block.settings.value_3 | escape }}</div>{% endif %}
+              {% if block.settings.value_4 != blank %}<div class="lyss-typography-title" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'value_4_font_choice' %}">{{ block.settings.value_4 | escape }}</div>{% endif %}
             </div>
           </section>
         {% when 'invitation' %}
           <section class="lyss-about__invitation lyss-about__inset" style="{{ block_style | strip }}" {{ block.shopify_attributes }}>
             <div>
-              {% if block.settings.eyebrow != blank %}<p class="lyss-about__eyebrow" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'eyebrow_font_choice' %}">{{ block.settings.eyebrow | escape }}</p>{% endif %}
-              <h2 style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'heading_font_choice' %}">{{ block.settings.heading | escape }}</h2>
-              {% if block.settings.text != blank %}<div class="lyss-about__invitation-text" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'text_font_choice' %}">{{ block.settings.text }}</div>{% endif %}
+              {% if block.settings.eyebrow != blank %}<p class="lyss-about__eyebrow lyss-typography-subtitle" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'eyebrow_font_choice' %}">{{ block.settings.eyebrow | escape }}</p>{% endif %}
+              <h2 class="lyss-typography-title" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'heading_font_choice' %}">{{ block.settings.heading | escape }}</h2>
+              {% if block.settings.text != blank %}<div class="lyss-about__invitation-text lyss-typography-subtitle" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'text_font_choice' %}">{{ block.settings.text }}</div>{% endif %}
             </div>
             {% if block.settings.link_label != blank and block.settings.link != blank %}
               <a class="lyss-about__button" href="{{ block.settings.link }}" style="{% render 'lyss-font-style', font_settings: block.settings, font_setting: 'link_label_font_choice' %}">{{ block.settings.link_label | escape }} <span aria-hidden="true">↗</span></a>

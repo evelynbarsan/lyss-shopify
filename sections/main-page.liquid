@@ -37,18 +37,16 @@
         {% endif %}
       {% endstyle %}
     {% endif %}
+    {% capture measurements_table_font_style %}
+      {% if section.settings.measurements_font_choice == 'shopify' and measurements_font != blank %}
+        font-family: {{ measurements_font.family | escape }}, {{ measurements_font.fallback_families | escape }};
+      {% else %}
+        {% render 'lyss-font-style', font_settings: section.settings, font_setting: 'measurements_font_choice' %}
+      {% endif %}
+    {% endcapture %}
     <div
       class="lyss-measurements"
       style="
-        {% if section.settings.measurements_font_choice == 'shopify' and measurements_font != blank %}
-          --font-family: {{ measurements_font.family | escape }}, {{ measurements_font.fallback_families | escape }};
-          font-family: var(--font-family);
-          --font-paragraph--family: var(--font-family);
-          --font-h1--family: var(--font-family);
-          --font-h2--family: var(--font-family);
-        {% else %}
-          {% render 'lyss-font-style', font_settings: section.settings, font_setting: 'measurements_font_choice', include_presets: true %}
-        {% endif %}
         {% if section.settings.measurements_heading_color != blank %}--lyss-measurements-heading-color: {{ section.settings.measurements_heading_color }};{% endif %}
         {% if section.settings.measurements_subtitle_color != blank %}--lyss-measurements-subtitle-color: {{ section.settings.measurements_subtitle_color }};{% endif %}
         {% if section.settings.measurements_text_color != blank %}--lyss-measurements-text-color: {{ section.settings.measurements_text_color }};{% endif %}
@@ -59,19 +57,19 @@
       "
     >
       <header class="lyss-measurements__header">
-        <p class="lyss-measurements__eyebrow">Guia Lyss</p>
-        <h1>{{ page.title | escape }}</h1>
-        <p>Encontre o tamanho ideal para você. Todas as medidas estão em centímetros.</p>
+        <p class="lyss-measurements__eyebrow lyss-typography-subtitle">Guia Lyss</p>
+        <h1 class="lyss-typography-title">{{ page.title | escape }}</h1>
+        <p class="lyss-typography-subtitle">Encontre o tamanho ideal para você. Todas as medidas estão em centímetros.</p>
         
       </header>
 
       <div class="lyss-measurements__tables">
       <section class="lyss-measurements__card" aria-labelledby="lyss-measurements-feminina">
           <header class="lyss-measurements__card-header">
-            <h2 id="lyss-measurements-feminina">Modelagem feminina</h2>
-            <p>Medidas corporais (cm)</p>
+            <h2 id="lyss-measurements-feminina" class="lyss-typography-title">Modelagem feminina</h2>
+            <p class="lyss-typography-subtitle">Medidas corporais (cm)</p>
           </header>
-          <div class="lyss-measurements__table">
+          <div class="lyss-measurements__table" style="{{ measurements_table_font_style | strip }}">
             <table>
               <caption class="visually-hidden">Tabela de graduação feminina em centímetros</caption>
               <thead>
@@ -95,10 +93,10 @@
         
         <section class="lyss-measurements__card" aria-labelledby="lyss-measurements-masculina">
           <header class="lyss-measurements__card-header">
-            <h2 id="lyss-measurements-masculina">Modelagem masculina</h2>
-            <p>Medidas corporais (cm)</p>
+            <h2 id="lyss-measurements-masculina" class="lyss-typography-title">Modelagem masculina</h2>
+            <p class="lyss-typography-subtitle">Medidas corporais (cm)</p>
           </header>
-          <div class="lyss-measurements__table">
+          <div class="lyss-measurements__table" style="{{ measurements_table_font_style | strip }}">
             <table>
               <caption class="visually-hidden">Tabela de graduação masculina em centímetros</caption>
               <thead>
@@ -120,7 +118,7 @@
           </div>
         </section>
 
-        <p class="lyss-measurements__note">As medidas apresentadas referem-se às medidas corporais.</p>
+        <p class="lyss-measurements__note lyss-typography-subtitle">As medidas apresentadas referem-se às medidas corporais.</p>
       </div>
     </div>
   {% else %}
@@ -489,11 +487,11 @@
   },
   "settings": [
     { "type": "header", "content": "Tipografia da página de medidas" },
-    { "type": "paragraph", "content": "Estes ajustes são aplicados à página Medidas, incluindo as tabelas feminina e masculina." },
+    { "type": "paragraph", "content": "Títulos e subtítulos acompanham as fontes gerais em Configurações do tema → Tipografia. Aqui você ajusta a fonte das medidas e as cores da página." },
     {
       "type": "select",
       "id": "measurements_font_choice",
-      "label": "Fonte da página e das tabelas",
+      "label": "Fonte dos nomes e valores das tabelas",
       "default": "default",
       "options": [
         { "value": "default", "label": "Padrão do tema" },

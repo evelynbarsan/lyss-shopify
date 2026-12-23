@@ -14,6 +14,24 @@
   assign plain_text = block_settings.text | strip_newlines | strip
   assign visible_text = plain_text | strip_html
   assign text_width = width | default: block_settings.width
+  assign typography_role = block_settings.typography_role | default: 'auto'
+  if typography_role == 'auto'
+    case block.type
+      when 'product-title', 'collection-title', '_heading', '_blog-post-title', '_featured-blog-posts-title', '_product-list-text'
+        assign typography_role = 'title'
+      when 'text'
+        assign heading_presets = 'h1,h2,h3,h4,h5,h6' | split: ','
+        if block_settings.type_preset == 'h6' and plain_text contains '<p'
+          assign typography_role = 'subtitle'
+        elsif block_settings.type_preset == 'custom' and block_settings.font == 'var(--font-subheading--family)'
+          assign typography_role = 'subtitle'
+        elsif heading_presets contains block_settings.type_preset
+          assign typography_role = 'title'
+        elsif block_settings.type_preset == 'custom' and block_settings.font == 'var(--font-heading--family)'
+          assign typography_role = 'title'
+        endif
+    endcase
+  endif
 
   assign font_size_value = block_settings.font_size | split: 'rem' | first | times: 1.0
 
@@ -29,6 +47,9 @@
   endif
 
   capture text_block_classes
+    unless typography_role == 'auto'
+      echo ' lyss-typography-' | append: typography_role | append: ' '
+    endunless
     if text_width == '100%'
       echo 'text-block--align-' | append: block_settings.alignment
       if block_settings.max_width == 'none'

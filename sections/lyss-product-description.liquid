@@ -6,13 +6,13 @@
     <div class="lyss-product-description">
       {% if product.description != blank %}
         <details class="lyss-product-description__panel" open>
-          <summary style="{% render 'lyss-font-style', font_settings: section.settings, font_setting: 'description_heading_font_choice' %}">{{ section.settings.description_heading | escape }}</summary>
+          <summary class="lyss-typography-title" style="{% render 'lyss-font-style', font_settings: section.settings, font_setting: 'description_heading_font_choice' %}">{{ section.settings.description_heading | escape }}</summary>
           <div class="lyss-product-description__content rte">{{ product.description }}</div>
         </details>
       {% endif %}
       {% if section.settings.specifications != blank %}
         <details class="lyss-product-description__panel" open>
-          <summary style="{% render 'lyss-font-style', font_settings: section.settings, font_setting: 'specifications_heading_font_choice' %}">{{ section.settings.specifications_heading | escape }}</summary>
+          <summary class="lyss-typography-title" style="{% render 'lyss-font-style', font_settings: section.settings, font_setting: 'specifications_heading_font_choice' %}">{{ section.settings.specifications_heading | escape }}</summary>
           <div class="lyss-product-description__content rte" style="{% render 'lyss-font-style', font_settings: section.settings, font_setting: 'specifications_font_choice' %}">{{ section.settings.specifications }}</div>
         </details>
       {% endif %}
